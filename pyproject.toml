@@ -1,0 +1,34 @@
+[project]
+name = "mmc"
+version = "0.1.0"
+description = "Motor de Memoria Cognitiva — memoria tipo humano para agentes LLM"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Javier Vargas", email = "jvargas@curadeuda.com" }]
+dependencies = [
+    "sentence-transformers>=3.0",
+    "numpy>=1.26",
+    "streamlit>=1.38",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6", "black>=24.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mmc", "baselines", "banco_pruebas", "demo"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: carga el modelo real de sentence-transformers"]
