@@ -3,13 +3,16 @@ from __future__ import annotations
 from datetime import date, datetime
 
 import streamlit as st
+import streamlit.components.v1 as components
 
 from banco_pruebas.evaluador import ejecutar_escenario_mmc, ejecutar_escenario_rag
 from banco_pruebas.generador import generar_escenario
 from banco_pruebas.metricas import precision, tabla_comparativa, tokens_promedio
 from baselines.rag_vectorial import RAGVectorial
+from demo.grafo import grafo_a_html
 from mmc.embeddings import ProveedorEmbeddings
 from mmc.motor import MotorMemoria
+from mmc.visualizacion import construir_grafo_memoria
 
 st.set_page_config(page_title="MMC — Motor de Memoria Cognitiva", layout="wide")
 
@@ -36,7 +39,9 @@ st.caption(
     "Fase 0 + Fase 1: memoria episódica, semántica versionada, saliencia simple y olvido simple — sin LLM todavía."
 )
 
-tab_memoria, tab_comparacion = st.tabs(["Memoria en vivo", "MMC vs RAG"])
+tab_memoria, tab_grafo, tab_comparacion = st.tabs(
+    ["Memoria en vivo", "Grafo de memoria", "MMC vs RAG"]
+)
 
 with tab_memoria:
     col_escribir, col_recordar = st.columns(2)
@@ -124,6 +129,21 @@ with tab_memoria:
         st.markdown("**Frío**")
         for registro in motor.frio.listar():
             st.write(f"- {registro['contenido']} _(motivo: {registro['motivo']})_")
+
+with tab_grafo:
+    st.subheader("Grafo de memoria")
+    st.caption(
+        "Vista ligera de cómo se relacionan las entidades (con su historial de versiones) "
+        "y los episodios en el tiempo. Es solo una visualización — todavía no es la "
+        "recuperación por grafo real de Fase 2+."
+    )
+
+    grafo = construir_grafo_memoria(motor)
+    if grafo.number_of_nodes() == 0:
+        st.info("Todavía no hay memoria guardada. Ve a 'Memoria en vivo' y escribe algo primero.")
+    else:
+        components.html(grafo_a_html(grafo), height=620, scrolling=True)
+        st.caption("🟠 Entidad (clave) · 🔵 Hecho vigente · ⚫ Hecho superado · 🟢 Episodio")
 
 with tab_comparacion:
     st.subheader("Comparación MMC vs RAG vectorial")
