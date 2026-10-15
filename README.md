@@ -6,7 +6,7 @@ Proyecto de Temas Selectos de IA · ESCOM IPN.
 
 ## Estado del proyecto
 
-**Fase 0 (Arranque) + Fase 1 (MVP sin LLM), completas.** Todavía no hay LLM en el controlador: el clasificador de tipo, la saliencia completa (novedad + utilidad + prioridad) y la resolución de contradicciones por NLI llegan en fases posteriores. Ver `docs/decisiones.md`.
+**Fase 0 (Arranque) + Fase 1 (MVP sin LLM), completas. Fase 2 en curso:** ya hay un agente conversacional (Gemini) con clasificador de tipo hecho/episodio. Faltan la saliencia completa (novedad + utilidad + prioridad), el tool calling de las 5 herramientas y la resolución de contradicciones por NLI. Ver `docs/decisiones.md`.
 
 Lo que ya funciona:
 - Memoria episódica (SQLite + embeddings, búsqueda por similitud).
@@ -15,7 +15,8 @@ Lo que ya funciona:
 - Olvido simple: episodios sin uso en N días se mueven a almacén frío (auditable, fuera de búsqueda).
 - Baseline de RAG vectorial con el mismo modelo de embeddings, para comparación justa.
 - Generador de escenarios de 30 días con hechos que cambian y preguntas de respuesta conocida.
-- Demo en Streamlit para ver la memoria funcionando en vivo.
+- Agente conversacional: clasifica cada mensaje en hechos y episodios, los escribe y responde usando lo que recuerda.
+- Demo en Streamlit para ver la memoria funcionando en vivo, con chat y grafo lado a lado.
 
 ## Instalación
 
@@ -33,8 +34,10 @@ mmc/
   embeddings.py        # ProveedorEmbeddings (sentence-transformers)
   utilidades.py         # similitud_coseno, estimar_tokens
   motor.py              # MotorMemoria: escribir/recordar/olvidar/verificar/consolidar
+  llm.py                # ClienteLLM (contrato) y ClienteGemini
+  agente.py             # Agente: clasifica, escribe, recuerda y responde
   almacenes/             # episodica.py, semantica.py, frio.py
-  controlador/            # saliencia.py (solo novedad por ahora)
+  controlador/            # saliencia.py (solo novedad por ahora), clasificador.py
   olvido/                  # retencion.py
 baselines/
   rag_vectorial.py          # baseline de comparación
@@ -50,7 +53,7 @@ docs/
   decisiones.md                      # decisiones técnicas por fase
 ```
 
-Carpetas que todavía no existen (`consolidacion/`, `contradicciones/`, `recuperacion/`, `almacenes/procedimental.py`, `controlador/clasificador.py`) se crean cuando empiece la fase que las necesita, para no tener código sin usar en el repo.
+Carpetas que todavía no existen (`consolidacion/`, `contradicciones/`, `recuperacion/`, `almacenes/procedimental.py`) se crean cuando empiece la fase que las necesita, para no tener código sin usar en el repo.
 
 ## Uso rápido
 
@@ -82,8 +85,13 @@ python -m banco_pruebas.ejecutar_comparacion
 ## Correr la demo
 
 ```bash
+export GEMINI_API_KEY="tu-api-key"   # se saca gratis en https://aistudio.google.com/apikey
 streamlit run demo/app.py
 ```
+
+La pestaña "Chat con memoria" necesita la API key (también se puede pegar en la barra lateral). Las demás pestañas funcionan sin ella.
+
+La memoria de la demo se guarda en `mmc.db` (en la raíz del repo, ignorado por git), así que sobrevive entre sesiones. Para usar otro archivo: `export MMC_DB=/ruta/otra.db`. Para empezar de cero, usa "Borrar memoria" en la barra lateral.
 
 ## Convenciones
 
@@ -94,7 +102,7 @@ streamlit run demo/app.py
 
 ## Roadmap
 
-- **Fase 2** — clasificador con LLM, saliencia completa, tool calling de las 5 herramientas.
+- **Fase 2** — clasificador con LLM (hecho), saliencia completa, tool calling de las 5 herramientas.
 - **Fase 3** — consolidación nocturna, destilación de procedimientos, olvido con curva de retención.
 - **Fase 4** — contradicciones con NLI, experimento completo con ablaciones.
 - **Fase 5** — informe experimental, documentación final, demo pulida.

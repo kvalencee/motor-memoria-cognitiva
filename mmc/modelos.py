@@ -44,3 +44,29 @@ class ResultadoEscritura:
     id: str | None
     saliencia: float | None
     motivo: str
+
+
+@dataclass(kw_only=True)
+class CandidatoRecuperado:
+    recuerdo: Recuerdo
+    similitud: float
+    seleccionado: bool
+    motivo: str
+
+
+@dataclass(kw_only=True)
+class TrazaRecuperacion:
+    """Cómo llegó `recordar` a sus resultados: con cuántas memorias comparó,
+    qué candidatos salieron, con qué similitud y por qué se usó o descartó
+    cada uno."""
+
+    consulta: str
+    candidatos: list[CandidatoRecuperado]
+    episodios_comparados: int
+    hechos_comparados: int
+    hechos_superados_omitidos: list[Hecho]
+    tokens_usados: int
+
+    @property
+    def seleccionados(self) -> list[Recuerdo]:
+        return [c.recuerdo for c in self.candidatos if c.seleccionado]

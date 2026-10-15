@@ -120,3 +120,54 @@ def test_verificar_id_inexistente_devuelve_none(proveedor_fake):
 def test_consolidar_no_falla_y_no_hace_nada(proveedor_fake):
     motor = _motor(proveedor_fake)
     assert motor.consolidar() is None
+
+
+def test_vaciar_borra_los_tres_almacenes(proveedor_fake):
+    motor = _motor(proveedor_fake, dias_sin_uso=14)
+    motor.escribir("evento viejo sin uso", fecha=datetime(2024, 1, 1))
+    motor.olvidar(ahora=datetime(2024, 2, 1))
+    motor.escribir("evento reciente", fecha=datetime(2024, 2, 1))
+    motor.escribir("vive en CDMX", tipo="hecho", clave="ciudad_usuario", fecha=datetime(2024, 2, 1))
+
+    motor.vaciar()
+
+    assert motor.episodica.todos() == []
+    assert motor.semantica.claves() == []
+    assert motor.frio.listar() == []
+
+
+def test_la_memoria_persiste_al_reabrir_el_archivo(proveedor_fake, tmp_path):
+    ruta = str(tmp_path / "mmc.db")
+    motor = MotorMemoria(proveedor_fake, ruta_db=ruta)
+    motor.escribir("vive en CDMX", tipo="hecho", clave="ciudad_usuario", fecha=datetime(2024, 1, 3))
+    motor.escribir("fue al cine", fecha=datetime(2024, 1, 4))
+
+    reabierto = MotorMemoria(proveedor_fake, ruta_db=ruta)
+
+    assert reabierto.semantica.obtener_vigente("ciudad_usuario").contenido == "vive en CDMX"
+    assert [e.contenido for e in reabierto.episodica.todos()] == ["fue al cine"]
+
+
+def test_recordar_con_traza_explica_que_comparo_y_por_que_eligio(proveedor_fake):
+    motor = _motor(proveedor_fake, umbral_saliencia=0.0)
+    motor.escribir("vive en CDMX", tipo="hecho", clave="ciudad_usuario", fecha=datetime(2024, 1, 3))
+    motor.escribir(
+        "vive en Monterrey", tipo="hecho", clave="ciudad_usuario", fecha=datetime(2024, 1, 20)
+    )
+    for i, texto in enumerate(["fue al cine", "salió a correr", "leyó un libro"]):
+        motor.escribir(texto, fecha=datetime(2024, 1, i + 1))
+
+    traza = motor.recordar_con_traza("en qué ciudad vive", k=2)
+
+    assert traza.episodios_comparados == 3
+    assert traza.hechos_comparados == 1
+    assert [h.contenido for h in traza.hechos_superados_omitidos] == ["vive en CDMX"]
+    assert len(traza.seleccionados) == 2
+    assert [c.similitud for c in traza.candidatos] == sorted(
+        (c.similitud for c in traza.candidatos), reverse=True
+    )
+    descartados = [c for c in traza.candidatos if not c.seleccionado]
+    assert descartados and all(c.motivo == "fuera de los k más similares" for c in descartados)
+    assert [r.id for r in traza.seleccionados] == [
+        r.id for r in motor.recordar("en qué ciudad vive", k=2)
+    ]

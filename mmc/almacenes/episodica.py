@@ -108,6 +108,10 @@ class AlmacenEpisodico:
         self._con.execute("DELETE FROM episodios WHERE id = ?", (id,))
         self._con.commit()
 
+    def vaciar(self) -> None:
+        self._con.execute("DELETE FROM episodios")
+        self._con.commit()
+
     def no_usados_desde(self, fecha_corte: datetime) -> list[Episodio]:
         filas = self._con.execute(
             "SELECT * FROM episodios WHERE ultimo_acceso < ?", (fecha_corte.isoformat(),)

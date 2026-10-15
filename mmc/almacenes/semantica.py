@@ -101,6 +101,18 @@ class AlmacenSemantico:
         ).fetchone()
         return _fila_a_hecho(fila) if fila else None
 
+    def vigentes(self) -> list[Hecho]:
+        filas = self._con.execute(
+            "SELECT * FROM hechos WHERE vigente = 1 ORDER BY clave"
+        ).fetchall()
+        return [_fila_a_hecho(f) for f in filas]
+
+    def superados(self) -> list[Hecho]:
+        filas = self._con.execute(
+            "SELECT * FROM hechos WHERE vigente = 0 ORDER BY clave, valido_desde"
+        ).fetchall()
+        return [_fila_a_hecho(f) for f in filas]
+
     def historial(self, clave: str) -> list[Hecho]:
         filas = self._con.execute(
             "SELECT * FROM hechos WHERE clave = ? ORDER BY valido_desde", (clave,)
@@ -110,6 +122,10 @@ class AlmacenSemantico:
     def obtener(self, id: str) -> Hecho | None:
         fila = self._con.execute("SELECT * FROM hechos WHERE id = ?", (id,)).fetchone()
         return _fila_a_hecho(fila) if fila else None
+
+    def vaciar(self) -> None:
+        self._con.execute("DELETE FROM hechos")
+        self._con.commit()
 
     def buscar_por_similitud(
         self, embedding_consulta: np.ndarray, k: int = 5, solo_vigentes: bool = True
