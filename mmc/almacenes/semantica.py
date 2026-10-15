@@ -111,6 +111,10 @@ class AlmacenSemantico:
         fila = self._con.execute("SELECT * FROM hechos WHERE id = ?", (id,)).fetchone()
         return _fila_a_hecho(fila) if fila else None
 
+    def vaciar(self) -> None:
+        self._con.execute("DELETE FROM hechos")
+        self._con.commit()
+
     def buscar_por_similitud(
         self, embedding_consulta: np.ndarray, k: int = 5, solo_vigentes: bool = True
     ) -> list[tuple[Hecho, float]]:

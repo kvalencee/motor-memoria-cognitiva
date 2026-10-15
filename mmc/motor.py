@@ -11,7 +11,14 @@ from mmc.almacenes.frio import AlmacenFrio
 from mmc.almacenes.semantica import AlmacenSemantico
 from mmc.controlador.saliencia import UMBRAL_SALIENCIA_DEFECTO, calcular_saliencia
 from mmc.embeddings import ProveedorEmbeddings
-from mmc.modelos import Episodio, Hecho, Recuerdo, ResultadoEscritura
+from mmc.modelos import (
+    CandidatoRecuperado,
+    Episodio,
+    Hecho,
+    Recuerdo,
+    ResultadoEscritura,
+    TrazaRecuperacion,
+)
 from mmc.olvido.retencion import DIAS_SIN_USO_DEFECTO, identificar_candidatos_olvido
 from mmc.utilidades import estimar_tokens
 
@@ -112,35 +119,82 @@ class MotorMemoria:
         incluir_semantica: bool = True,
         ahora: datetime | None = None,
     ) -> list[Recuerdo]:
+        return self.recordar_con_traza(
+            consulta,
+            k=k,
+            presupuesto_tokens=presupuesto_tokens,
+            incluir_semantica=incluir_semantica,
+            ahora=ahora,
+        ).seleccionados
+
+    def recordar_con_traza(
+        self,
+        consulta: str,
+        *,
+        k: int = 5,
+        presupuesto_tokens: int | None = None,
+        incluir_semantica: bool = True,
+        ahora: datetime | None = None,
+    ) -> TrazaRecuperacion:
+        """Igual que `recordar`, pero devuelve también el proceso: qué se
+        comparó, la similitud de cada candidato y por qué se usó o no."""
         embedding_consulta = self.embeddings.codificar(consulta)
 
         candidatos: list[tuple[Recuerdo, float]] = list(
             self.episodica.buscar_por_similitud(embedding_consulta, k=k)
         )
+        hechos_comparados = 0
+        superados: list[Hecho] = []
         if incluir_semantica:
             candidatos += self.semantica.buscar_por_similitud(
                 embedding_consulta, k=k, solo_vigentes=True
             )
+            for clave in self.semantica.claves():
+                for hecho in self.semantica.historial(clave):
+                    if hecho.vigente:
+                        hechos_comparados += 1
+                    else:
+                        superados.append(hecho)
 
         candidatos.sort(key=lambda par: par[1], reverse=True)
 
-        seleccionados: list[Recuerdo] = []
+        evaluados: list[CandidatoRecuperado] = []
+        n_seleccionados = 0
         tokens_usados = 0
-        for recuerdo, _score in candidatos:
-            if len(seleccionados) >= k:
-                break
+        for recuerdo, similitud in candidatos:
             costo = estimar_tokens(recuerdo.contenido)
-            if presupuesto_tokens is not None and tokens_usados + costo > presupuesto_tokens:
-                continue
-            seleccionados.append(recuerdo)
-            tokens_usados += costo
+            if n_seleccionados >= k:
+                motivo = "fuera de los k más similares"
+            elif presupuesto_tokens is not None and tokens_usados + costo > presupuesto_tokens:
+                motivo = "excede el presupuesto de tokens"
+            else:
+                motivo = "entre los k más similares"
+                n_seleccionados += 1
+                tokens_usados += costo
+            evaluados.append(
+                CandidatoRecuperado(
+                    recuerdo=recuerdo,
+                    similitud=similitud,
+                    seleccionado=motivo == "entre los k más similares",
+                    motivo=motivo,
+                )
+            )
+
+        traza = TrazaRecuperacion(
+            consulta=consulta,
+            candidatos=evaluados,
+            episodios_comparados=len(self.episodica.todos()),
+            hechos_comparados=hechos_comparados,
+            hechos_superados_omitidos=superados,
+            tokens_usados=tokens_usados,
+        )
 
         ahora = ahora or datetime.now()
-        for recuerdo in seleccionados:
+        for recuerdo in traza.seleccionados:
             if isinstance(recuerdo, Episodio):
                 self.episodica.marcar_acceso(recuerdo.id, ahora=ahora)
 
-        return seleccionados
+        return traza
 
     def olvidar(self, dias_umbral: int | None = None, ahora: datetime | None = None) -> int:
         dias_umbral = dias_umbral if dias_umbral is not None else self.dias_sin_uso
@@ -188,6 +242,12 @@ class MotorMemoria:
             }
 
         return None
+
+    def vaciar(self) -> None:
+        """Borra toda la memoria (episódica, semántica y fría). No hay vuelta atrás."""
+        self.episodica.vaciar()
+        self.semantica.vaciar()
+        self.frio.vaciar()
 
     def consolidar(self) -> None:
         """No-op documentado: la consolidación real (episodios->hechos,

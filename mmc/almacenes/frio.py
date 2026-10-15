@@ -85,6 +85,10 @@ class AlmacenFrio:
         fila = self._con.execute("SELECT * FROM frio WHERE id = ?", (id,)).fetchone()
         return _fila_a_dict(fila) if fila else None
 
+    def vaciar(self) -> None:
+        self._con.execute("DELETE FROM frio")
+        self._con.commit()
+
     def listar(self, tabla_origen: str | None = None) -> list[dict]:
         if tabla_origen is None:
             filas = self._con.execute("SELECT * FROM frio ORDER BY fecha_congelado").fetchall()

@@ -1,0 +1,27 @@
+# Tema de la demo: oscuro, con la misma paleta que el grafo de memoria.
+[theme]
+base = "dark"
+primaryColor = "#7c8cff"
+backgroundColor = "#0d0f17"
+secondaryBackgroundColor = "#151a28"
+textColor = "#e5e7eb"
+borderColor = "#262d40"
+linkColor = "#a5b4fc"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+headingFontWeights = [700, 600, 600]
+baseRadius = "0.6rem"
+showWidgetBorder = true
+blueColor = "#60a5fa"
+greenColor = "#34d399"
+orangeColor = "#f59e0b"
+yellowColor = "#fbbf24"
+grayColor = "#6b7280"
+dataframeHeaderBackgroundColor = "#151a28"
+
+[theme.sidebar]
+backgroundColor = "#0a0c13"
+secondaryBackgroundColor = "#151a28"
+
+[client]
+toolbarMode = "minimal"
