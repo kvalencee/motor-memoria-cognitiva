@@ -8,7 +8,7 @@ authors = [{ name = "Javier Vargas", email = "jvargas@curadeuda.com" }]
 dependencies = [
     "sentence-transformers>=3.0",
     "numpy>=1.26",
-    "streamlit>=1.38",
+    "streamlit>=1.65",
     "networkx>=3.0",
     "pyvis>=0.3",
     "google-genai>=1.0",

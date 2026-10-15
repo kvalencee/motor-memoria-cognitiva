@@ -71,7 +71,7 @@ def clasificar_mensaje(
     for item in memorias:
         if not isinstance(item, dict):
             continue
-        tipo = item.get("tipo")
+        tipo = str(item.get("tipo") or "").strip().lower()
         contenido = str(item.get("contenido") or "").strip()
         if not contenido:
             continue

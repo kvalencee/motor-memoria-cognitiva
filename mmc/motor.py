@@ -149,12 +149,8 @@ class MotorMemoria:
             candidatos += self.semantica.buscar_por_similitud(
                 embedding_consulta, k=k, solo_vigentes=True
             )
-            for clave in self.semantica.claves():
-                for hecho in self.semantica.historial(clave):
-                    if hecho.vigente:
-                        hechos_comparados += 1
-                    else:
-                        superados.append(hecho)
+            hechos_comparados = len(self.semantica.vigentes())
+            superados = self.semantica.superados()
 
         candidatos.sort(key=lambda par: par[1], reverse=True)
 

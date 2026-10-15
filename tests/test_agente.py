@@ -1,7 +1,10 @@
 import json
 from datetime import datetime
 
-from mmc.agente import Agente
+import pytest
+
+from mmc.agente import Agente, ErrorTurno
+from mmc.llm import ErrorLLM
 from mmc.motor import MotorMemoria
 
 
@@ -96,3 +99,34 @@ def test_la_respuesta_recibe_recuerdos_e_historial(proveedor_fake):
     prompt = agente.llm.prompts_respuesta[-1]
     assert "ciudad_usuario: El usuario vive en CDMX" in prompt
     assert "Usuario: vivo en CDMX" in prompt
+
+
+def test_repetir_un_hecho_no_crea_otra_version(proveedor_fake):
+    hecho = _hecho("ciudad_usuario", "El usuario vive en CDMX")
+    agente = _agente(proveedor_fake, [[hecho], [hecho]])
+    agente.conversar("vivo en CDMX", ahora=datetime(2024, 1, 3))
+
+    turno = agente.conversar("te repito: vivo en CDMX", ahora=datetime(2024, 1, 4))
+
+    assert turno.eventos[0].resultado.guardado is False
+    assert turno.eventos[0].resultado.motivo == "ya estaba en memoria"
+    assert len(agente.motor.semantica.historial("ciudad_usuario")) == 1
+
+
+class LLMQueFallaAlResponder(LLMGuionado):
+    def generar(self, prompt, *, sistema=None, como_json=False):
+        if not como_json:
+            raise ErrorLLM("503 UNAVAILABLE")
+        return super().generar(prompt, sistema=sistema, como_json=como_json)
+
+
+def test_si_falla_la_respuesta_el_error_dice_que_se_guardo(proveedor_fake):
+    motor = MotorMemoria(proveedor_fake, ruta_db=":memory:")
+    agente = Agente(motor, LLMQueFallaAlResponder([[_hecho("ciudad_usuario", "Vive en CDMX")]]))
+
+    with pytest.raises(ErrorTurno) as error:
+        agente.conversar("vivo en CDMX", ahora=datetime(2024, 1, 3))
+
+    assert [e.contenido for e in error.value.eventos] == ["Vive en CDMX"]
+    assert isinstance(error.value, ErrorLLM)
+    assert agente.historial == []

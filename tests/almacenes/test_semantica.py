@@ -80,3 +80,13 @@ def test_buscar_por_similitud_solo_vigentes_por_defecto(conexion, proveedor_fake
 
     assert all(h.vigente for h, _ in resultados)
     assert v1.id not in [h.id for h, _ in resultados]
+
+
+def test_vigentes_y_superados_separan_las_versiones(conexion, proveedor_fake):
+    almacen = AlmacenSemantico(conexion)
+    almacen.escribir(_hecho(proveedor_fake, "ciudad", "Vive en CDMX", datetime(2024, 1, 1)))
+    almacen.escribir(_hecho(proveedor_fake, "ciudad", "Vive en Monterrey", datetime(2024, 2, 1)))
+    almacen.escribir(_hecho(proveedor_fake, "mascota", "Perro Rocky", datetime(2024, 1, 5)))
+
+    assert sorted(h.contenido for h in almacen.vigentes()) == ["Perro Rocky", "Vive en Monterrey"]
+    assert [h.contenido for h in almacen.superados()] == ["Vive en CDMX"]

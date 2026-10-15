@@ -60,3 +60,12 @@ def test_clasificar_le_pasa_al_llm_los_hechos_vigentes():
     clasificar_mensaje(llm, "me mudé", {"ciudad_usuario": "El usuario vive en CDMX"})
 
     assert "ciudad_usuario: El usuario vive en CDMX" in llm.prompts[0]
+
+
+def test_clasificar_acepta_el_tipo_en_mayusculas():
+    llm = LLMFijo(
+        '{"memorias": [{"tipo": "Hecho", "clave": "c", "contenido": "x"},'
+        '{"tipo": " EPISODIO ", "contenido": "y"}]}'
+    )
+
+    assert [m.tipo for m in clasificar_mensaje(llm, "x")] == ["hecho", "episodio"]

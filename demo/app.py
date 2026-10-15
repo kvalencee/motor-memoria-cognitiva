@@ -11,7 +11,7 @@ from banco_pruebas.generador import generar_escenario
 from banco_pruebas.metricas import precision, tabla_comparativa, tokens_promedio
 from baselines.rag_vectorial import RAGVectorial
 from demo.grafo import grafo_a_html
-from mmc.agente import Agente, EventoMemoria, Turno
+from mmc.agente import Agente, ErrorTurno, EventoMemoria, Turno
 from mmc.embeddings import ProveedorEmbeddings
 from mmc.llm import ClienteGemini, ErrorLLM, clave_api_gemini
 from mmc.modelos import Hecho, Recuerdo
@@ -41,11 +41,16 @@ def crear_rag() -> RAGVectorial:
 
 
 motor = crear_motor()
-chat = st.session_state.setdefault("chat", {"mensajes": [], "ultimo_turno": None, "agente": None})
+chat = st.session_state.setdefault(
+    "chat", {"mensajes": [], "ultimo_turno": None, "agente": None, "api_key": None}
+)
 
 
 def _describir_evento(evento: EventoMemoria) -> None:
-    if evento.tipo == "hecho":
+    if evento.tipo == "hecho" and not evento.resultado.guardado:
+        st.markdown(f":gray-badge[Sin cambios] `{evento.clave}` {evento.contenido}")
+        st.caption("Ya estaba en memoria; no se creó otra versión.")
+    elif evento.tipo == "hecho":
         actualizado = evento.reemplaza and evento.reemplaza != evento.contenido
         etiqueta = ":orange-badge[Hecho actualizado]" if actualizado else ":blue-badge[Hecho]"
         st.markdown(f"{etiqueta} `{evento.clave}` {evento.contenido}")
@@ -69,7 +74,8 @@ def _plural(n: int, singular: str, plural: str) -> str:
 
 def _mostrar_proceso(turno: Turno) -> None:
     """Línea de tiempo de lo que hizo el agente con el último mensaje: qué
-    guardó, contra qué buscó, qué descartó y qué le pasó a Gemini."""
+    guardó, contra qué buscó, qué descartó y qué le pasó a Gemini. Si Gemini
+    falló antes de responder, solo hay traza de lo que se guardó."""
     traza = turno.traza
     guardados = sum(e.resultado.guardado for e in turno.eventos)
 
@@ -82,6 +88,9 @@ def _mostrar_proceso(turno: Turno) -> None:
             st.caption("No encontró nada que valiera la pena guardar.")
         for evento in turno.eventos:
             _describir_evento(evento)
+
+    if traza is None:
+        return
 
     with st.expander(
         f"Comparó con {_plural(traza.episodios_comparados, 'episodio', 'episodios')} y "
@@ -195,9 +204,21 @@ with tab_chat:
     if entrada:
         if chat["agente"] is None:
             chat["agente"] = Agente(motor, ClienteGemini(api_key=api_key))
+        elif chat["api_key"] != api_key:
+            # La key cambió en la barra lateral: nuevo cliente, misma conversación.
+            chat["agente"].llm = ClienteGemini(api_key=api_key)
+        chat["api_key"] = api_key
         try:
             with caja_chat, st.spinner("Pensando..."):
                 turno = chat["agente"].conversar(entrada)
+        except ErrorTurno as error:
+            st.error(f"Gemini no pudo responder: {error}", icon=":material/error:")
+            if any(e.resultado.guardado for e in error.eventos):
+                st.caption(
+                    "Lo que dijiste sí quedó guardado (lo ves en el panel de memoria). "
+                    "Si reenvías el mensaje no se duplica."
+                )
+            chat["ultimo_turno"] = Turno(respuesta="", eventos=error.eventos)
         except ErrorLLM as error:
             st.error(f"No se pudo consultar a Gemini: {error}", icon=":material/error:")
         else:
@@ -238,7 +259,7 @@ with tab_chat:
                 "Pasa el cursor sobre un nodo para ver sus vecinos."
             )
 
-        if ultimo_turno and ultimo_turno.traza:
+        if ultimo_turno:
             st.markdown("**Cómo llegó a la respuesta**")
             _mostrar_proceso(ultimo_turno)
 

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 from functools import cache
 from pathlib import Path
 
@@ -22,6 +23,7 @@ _COLOR_CONSULTADO = "#fbbf24"
 _TAMANO_POR_TIPO = {"nucleo": 20, "entidad": 13, "hecho": 9, "episodio": 9}
 _NODO_NUCLEO = "nucleo:memoria"
 _MAX_ETIQUETA = 24
+_MARCADOR = re.compile(r"__[A-Z_]+__")
 
 _LEYENDA = [
     ("Entidad", _COLOR_POR_TIPO["entidad"]),
@@ -142,8 +144,14 @@ _PLANTILLA = """<!DOCTYPE html>
 
 @cache
 def _vis_js() -> str:
-    ruta = Path(pyvis.__file__).parent / "lib" / "vis-9.1.2" / "vis-network.min.js"
-    return ruta.read_text(encoding="utf-8")
+    """vis-network viene incluido en pyvis; se usa la versión más nueva que traiga."""
+    disponibles = sorted(
+        (Path(pyvis.__file__).parent / "lib").glob("vis-*/vis-network.min.js"),
+        key=lambda ruta: tuple(int(n) for n in re.findall(r"\d+", ruta.parent.name)),
+    )
+    if not disponibles:
+        raise RuntimeError("pyvis no trae vis-network; revisa la versión instalada de pyvis")
+    return disponibles[-1].read_text(encoding="utf-8")
 
 
 def _json_para_script(valor: object) -> str:
@@ -194,7 +202,8 @@ def _arista_vis(indice: int, origen: str, destino: str, relacion: str) -> dict:
     }
     if relacion == "superado_por":
         arista["dashes"] = [4, 5]
-        arista["arrows"] = {"to": {"enabled": True, "scaleFactor": 0.45}}
+    if relacion != "memoria":
+        arista["arrows"] = {"to": {"enabled": True, "scaleFactor": 0.4}}
     return arista
 
 
@@ -259,7 +268,6 @@ def grafo_a_html(
         "__ARISTAS__": _json_para_script(aristas),
         "__RESALTADOS__": _json_para_script(sorted(n for n in resaltados if n in vista)),
     }
-    html = _PLANTILLA
-    for marcador, valor in reemplazos.items():
-        html = html.replace(marcador, valor)
-    return html
+    # Una sola pasada: el contenido ya insertado (texto de las memorias) no se vuelve a
+    # escanear, así que una memoria que contenga "__ARISTAS__" no rompe la plantilla.
+    return _MARCADOR.sub(lambda m: reemplazos.get(m.group(0), m.group(0)), _PLANTILLA)

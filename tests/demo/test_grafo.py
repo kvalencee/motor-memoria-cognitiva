@@ -53,3 +53,13 @@ def test_grafo_a_html_marca_los_consultados_y_agrega_su_leyenda():
 
     assert "Consultado" in grafo_a_html(grafo, consultados=frozenset({"hecho:1"}))
     assert "Consultado" not in grafo_a_html(grafo)
+
+
+def test_una_memoria_con_texto_de_marcador_no_corrompe_la_plantilla():
+    grafo = nx.DiGraph()
+    grafo.add_node("hecho:1", tipo="hecho", etiqueta="dice __ARISTAS__ y __ALTO__", vigente=True)
+
+    html = grafo_a_html(grafo)
+
+    assert "dice __ARISTAS__ y __ALTO__" in html
+    assert "const ARISTAS = [" in html

@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 
 from mmc.controlador.clasificador import clasificar_mensaje
-from mmc.llm import ClienteLLM
+from mmc.llm import ClienteLLM, ErrorLLM
 from mmc.modelos import Hecho, Recuerdo, ResultadoEscritura, TrazaRecuperacion
 from mmc.motor import MotorMemoria
 
@@ -26,12 +26,25 @@ class EventoMemoria:
     reemplaza: str | None = None
 
 
+class ErrorTurno(ErrorLLM):
+    """El LLM falló después de escribir en memoria. `eventos` dice qué alcanzó a
+    guardarse, para que la interfaz pueda mostrarlo aunque no haya respuesta."""
+
+    def __init__(self, causa: ErrorLLM, eventos: list[EventoMemoria]):
+        super().__init__(str(causa))
+        self.eventos = eventos
+
+
 @dataclass
 class Turno:
     respuesta: str
     eventos: list[EventoMemoria] = field(default_factory=list)
     recuerdos: list[Recuerdo] = field(default_factory=list)
     traza: TrazaRecuperacion | None = None
+
+
+def _mismo_texto(a: str, b: str) -> bool:
+    return " ".join(a.split()).casefold() == " ".join(b.split()).casefold()
 
 
 def _formatear_recuerdo(recuerdo: Recuerdo) -> str:
@@ -61,32 +74,43 @@ class Agente:
         eventos = self._memorizar(mensaje, ahora)
         traza = self.motor.recordar_con_traza(mensaje, ahora=ahora)
         recuerdos = traza.seleccionados
-        respuesta = self.llm.generar(self._prompt_respuesta(mensaje, recuerdos), sistema=_SISTEMA)
+        try:
+            respuesta = self.llm.generar(
+                self._prompt_respuesta(mensaje, recuerdos), sistema=_SISTEMA
+            )
+        except ErrorLLM as error:
+            raise ErrorTurno(error, eventos) from error
 
         self.historial.append((mensaje, respuesta))
         return Turno(respuesta=respuesta, eventos=eventos, recuerdos=recuerdos, traza=traza)
 
     def _memorizar(self, mensaje: str, ahora: datetime) -> list[EventoMemoria]:
-        vigentes = {
-            clave: self.motor.semantica.obtener_vigente(clave).contenido
-            for clave in self.motor.semantica.claves()
-        }
+        vigentes = {h.clave: h for h in self.motor.semantica.vigentes()}
         eventos: list[EventoMemoria] = []
-        for memoria in clasificar_mensaje(self.llm, mensaje, vigentes):
-            resultado = self.motor.escribir(
-                memoria.contenido, tipo=memoria.tipo, clave=memoria.clave, fecha=ahora
-            )
+        contenidos = {clave: h.contenido for clave, h in vigentes.items()}
+        for memoria in clasificar_mensaje(self.llm, mensaje, contenidos):
+            actual = vigentes.get(memoria.clave) if memoria.clave else None
+            if actual is not None and _mismo_texto(actual.contenido, memoria.contenido):
+                # Repetir un dato no crea otra versión (p. ej. al reintentar un mensaje).
+                resultado = ResultadoEscritura(
+                    guardado=False, id=actual.id, saliencia=None, motivo="ya estaba en memoria"
+                )
+            else:
+                resultado = self.motor.escribir(
+                    memoria.contenido, tipo=memoria.tipo, clave=memoria.clave, fecha=ahora
+                )
             eventos.append(
                 EventoMemoria(
                     tipo=memoria.tipo,
                     contenido=memoria.contenido,
                     resultado=resultado,
                     clave=memoria.clave,
-                    reemplaza=vigentes.get(memoria.clave) if memoria.clave else None,
+                    reemplaza=contenidos.get(memoria.clave) if memoria.clave else None,
                 )
             )
-            if memoria.clave:
-                vigentes[memoria.clave] = memoria.contenido
+            if memoria.clave and resultado.guardado:
+                contenidos[memoria.clave] = memoria.contenido
+                vigentes[memoria.clave] = self.motor.semantica.obtener(resultado.id)
         return eventos
 
     def _prompt_respuesta(self, mensaje: str, recuerdos: list[Recuerdo]) -> str:
