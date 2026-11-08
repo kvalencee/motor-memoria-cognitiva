@@ -91,6 +91,11 @@ class AlmacenSemantico:
         self._con.commit()
         return hecho
 
+    def todos(self) -> list[Hecho]:
+        """Todas las versiones de todos los hechos, vigentes y superadas."""
+        filas = self._con.execute("SELECT * FROM hechos ORDER BY clave, valido_desde").fetchall()
+        return [_fila_a_hecho(f) for f in filas]
+
     def claves(self) -> list[str]:
         filas = self._con.execute("SELECT DISTINCT clave FROM hechos ORDER BY clave").fetchall()
         return [f["clave"] for f in filas]
@@ -122,6 +127,11 @@ class AlmacenSemantico:
     def obtener(self, id: str) -> Hecho | None:
         fila = self._con.execute("SELECT * FROM hechos WHERE id = ?", (id,)).fetchone()
         return _fila_a_hecho(fila) if fila else None
+
+    def actualizar_embedding(self, id: str, embedding: list[float]) -> None:
+        self._con.execute(
+            "UPDATE hechos SET embedding = ? WHERE id = ?", (_codificar_embedding(embedding), id)
+        )
 
     def vaciar(self) -> None:
         self._con.execute("DELETE FROM hechos")

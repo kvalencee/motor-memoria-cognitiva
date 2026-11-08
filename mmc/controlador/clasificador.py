@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 import json
-import re
 from dataclasses import dataclass
 
+from mmc.controlador.claves import CLAVES_COMUNES, resolver_clave
 from mmc.llm import ClienteLLM
 
 _SISTEMA = """Eres el clasificador de memoria de un agente conversacional. Lees un mensaje \
@@ -11,11 +11,12 @@ del usuario y decides qué vale la pena guardar en la memoria a largo plazo.
 
 Hay dos tipos de memoria:
 - "hecho": un dato estable sobre el usuario o su mundo (nombre, ciudad, trabajo, gustos, \
-relaciones). Lleva una "clave" corta en snake_case que identifica el atributo \
-(ej. "ciudad_usuario", "mascota_nombre"). Si el mensaje actualiza un atributo que ya existe, \
-reutiliza exactamente la misma clave.
+relaciones). Lleva una "clave" corta en snake_case que identifica el atributo. Si el \
+mensaje actualiza un atributo que ya existe, reutiliza exactamente la misma clave. Para los \
+atributos comunes usa siempre estas claves: {claves}.
 - "episodio": algo que pasó en un momento concreto (un evento, una acción, una experiencia). \
-No lleva clave.
+No lleva clave. Lleva "utilidad": un número de 0 a 1 que dice qué tan útil sería recordarlo \
+más adelante (0 para plática sin valor, como el clima o la hora; 1 para algo importante).
 
 Reglas:
 - Escribe cada "contenido" como una frase corta en tercera persona ("El usuario ...").
@@ -24,7 +25,9 @@ Reglas:
 
 Responde solo con JSON de la forma:
 {"memorias": [{"tipo": "hecho", "clave": "ciudad_usuario", "contenido": "..."}, \
-{"tipo": "episodio", "contenido": "..."}]}"""
+{"tipo": "episodio", "contenido": "...", "utilidad": 0.8}]}""".replace(
+    "{claves}", ", ".join(CLAVES_COMUNES)
+)
 
 
 @dataclass
@@ -32,13 +35,19 @@ class MemoriaDetectada:
     tipo: str
     contenido: str
     clave: str | None = None
+    utilidad: float | None = None  # solo episodios: la estimación del LLM, de 0 a 1
 
 
-def _normalizar_clave(clave: str) -> str:
-    return re.sub(r"[^a-z0-9áéíóúñü]+", "_", clave.strip().lower()).strip("_")
+def _utilidad(valor: object) -> float | None:
+    try:
+        utilidad = float(valor)
+    except (TypeError, ValueError):
+        return None
+    return min(1.0, max(0.0, utilidad))
 
 
-def _extraer_json(texto: str) -> dict:
+def extraer_json(texto: str) -> dict:
+    """El primer objeto JSON del texto (los LLM a veces lo envuelven en ```json)."""
     inicio, fin = texto.find("{"), texto.rfind("}")
     if inicio == -1 or fin == -1:
         return {}
@@ -61,7 +70,7 @@ def clasificar_mensaje(
         f"Hechos que ya están en memoria:\n{conocidos or '(ninguno)'}\n\n"
         f"Mensaje del usuario:\n{mensaje}"
     )
-    datos = _extraer_json(llm.generar(prompt, sistema=_SISTEMA, como_json=True))
+    datos = extraer_json(llm.generar(prompt, sistema=_SISTEMA, como_json=True))
 
     memorias = datos.get("memorias")
     if not isinstance(memorias, list):
@@ -76,9 +85,13 @@ def clasificar_mensaje(
         if not contenido:
             continue
         if tipo == "episodio":
-            detectadas.append(MemoriaDetectada(tipo="episodio", contenido=contenido))
+            detectadas.append(
+                MemoriaDetectada(
+                    tipo="episodio", contenido=contenido, utilidad=_utilidad(item.get("utilidad"))
+                )
+            )
         elif tipo == "hecho":
-            clave = _normalizar_clave(str(item.get("clave") or ""))
+            clave = resolver_clave(str(item.get("clave") or ""), list(hechos_vigentes or {}))
             if clave:
                 detectadas.append(MemoriaDetectada(tipo="hecho", contenido=contenido, clave=clave))
     return detectadas

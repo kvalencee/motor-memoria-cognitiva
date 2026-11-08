@@ -108,6 +108,11 @@ class AlmacenEpisodico:
         self._con.execute("DELETE FROM episodios WHERE id = ?", (id,))
         self._con.commit()
 
+    def actualizar_embedding(self, id: str, embedding: list[float]) -> None:
+        self._con.execute(
+            "UPDATE episodios SET embedding = ? WHERE id = ?", (_codificar_embedding(embedding), id)
+        )
+
     def vaciar(self) -> None:
         self._con.execute("DELETE FROM episodios")
         self._con.commit()

@@ -69,3 +69,29 @@ def test_clasificar_acepta_el_tipo_en_mayusculas():
     )
 
     assert [m.tipo for m in clasificar_mensaje(llm, "x")] == ["hecho", "episodio"]
+
+
+def test_el_sinonimo_que_invente_el_llm_cae_en_la_clave_existente():
+    llm = LLMFijo(
+        '{"memorias": [{"tipo": "hecho", "clave": "lugar_residencia", "contenido": "x"}]}'
+    )
+
+    memorias = clasificar_mensaje(llm, "me mudé", {"ciudad_usuario": "Vive en CDMX"})
+
+    assert memorias[0].clave == "ciudad_usuario"
+
+
+def test_el_catalogo_de_claves_va_en_las_instrucciones_del_llm():
+    from mmc.controlador.clasificador import _SISTEMA
+
+    assert "ciudad_usuario" in _SISTEMA and "trabajo_usuario" in _SISTEMA
+
+
+def test_la_utilidad_de_un_episodio_se_lee_y_se_acota():
+    llm = LLMFijo(
+        '{"memorias": [{"tipo": "episodio", "contenido": "a", "utilidad": 0.2},'
+        '{"tipo": "episodio", "contenido": "b", "utilidad": 7},'
+        '{"tipo": "episodio", "contenido": "c", "utilidad": "mucha"}]}'
+    )
+
+    assert [m.utilidad for m in clasificar_mensaje(llm, "x")] == [0.2, 1.0, None]

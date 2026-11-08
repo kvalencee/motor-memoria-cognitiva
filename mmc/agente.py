@@ -47,7 +47,8 @@ def _mismo_texto(a: str, b: str) -> bool:
     return " ".join(a.split()).casefold() == " ".join(b.split()).casefold()
 
 
-def _formatear_recuerdo(recuerdo: Recuerdo) -> str:
+def formatear_recuerdo(recuerdo: Recuerdo) -> str:
+    """Cómo se le presenta un recuerdo al LLM dentro del contexto."""
     if isinstance(recuerdo, Hecho):
         return f"- [hecho] {recuerdo.clave}: {recuerdo.contenido}"
     return f"- [episodio, {recuerdo.fecha.date()}] {recuerdo.contenido}"
@@ -97,7 +98,11 @@ class Agente:
                 )
             else:
                 resultado = self.motor.escribir(
-                    memoria.contenido, tipo=memoria.tipo, clave=memoria.clave, fecha=ahora
+                    memoria.contenido,
+                    tipo=memoria.tipo,
+                    clave=memoria.clave,
+                    fecha=ahora,
+                    utilidad=memoria.utilidad,
                 )
             eventos.append(
                 EventoMemoria(
@@ -114,7 +119,7 @@ class Agente:
         return eventos
 
     def _prompt_respuesta(self, mensaje: str, recuerdos: list[Recuerdo]) -> str:
-        memoria = "\n".join(_formatear_recuerdo(r) for r in recuerdos) or "(sin recuerdos)"
+        memoria = "\n".join(formatear_recuerdo(r) for r in recuerdos) or "(sin recuerdos)"
         recientes = self.historial[-self.max_turnos_historial :]
         conversacion = (
             "\n".join(f"Usuario: {u}\nAsistente: {a}" for u, a in recientes) or "(inicio)"

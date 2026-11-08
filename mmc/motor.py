@@ -9,18 +9,38 @@ import numpy as np
 from mmc.almacenes.episodica import AlmacenEpisodico
 from mmc.almacenes.frio import AlmacenFrio
 from mmc.almacenes.semantica import AlmacenSemantico
-from mmc.controlador.saliencia import UMBRAL_SALIENCIA_DEFECTO, calcular_saliencia
-from mmc.embeddings import ProveedorEmbeddings
+from mmc.consolidacion.patrones import (
+    MINIMO_POR_GRUPO,
+    agrupar_episodios,
+    proponer_hecho,
+    resolver_propuesta,
+)
+from mmc.consulta import a_tercera_persona
+from mmc.controlador.claves import etiqueta_de_clave, normalizar_clave
+from mmc.controlador.saliencia import UTILIDAD_MINIMA, calcular_saliencia
+from mmc.embeddings import SIN_CALIBRAR, ProveedorEmbeddings
 from mmc.modelos import (
     CandidatoRecuperado,
     Episodio,
     Hecho,
     Recuerdo,
+    ResultadoConsolidacion,
     ResultadoEscritura,
+    TrazaEscritura,
     TrazaRecuperacion,
 )
 from mmc.olvido.retencion import DIAS_SIN_USO_DEFECTO, identificar_candidatos_olvido
-from mmc.utilidades import estimar_tokens
+from mmc.utilidades import estimar_tokens, similitud_coseno
+
+# Bono por frescura al ordenar recuerdos: un episodio de hoy suma PESO_RECENCIA a su
+# similitud, uno de hace VIDA_MEDIA_DIAS la mitad, y así. Los hechos vigentes cuentan como
+# de hoy: describen cómo son las cosas ahora.
+# Cambia cuando cambia la forma de vectorizar (no el modelo): obliga a recalcular los
+# vectores de las bases ya creadas. v2: los hechos llevan el nombre de su atributo.
+VERSION_VECTORES = 2
+
+PESO_RECENCIA_DEFECTO = 0.05
+VIDA_MEDIA_DIAS_DEFECTO = 30.0
 
 
 class MotorMemoria:
@@ -32,8 +52,10 @@ class MotorMemoria:
         proveedor_embeddings: ProveedorEmbeddings,
         llm: Any | None = None,
         ruta_db: str = "mmc.db",
-        umbral_saliencia: float = UMBRAL_SALIENCIA_DEFECTO,
+        umbral_saliencia: float | None = None,
         dias_sin_uso: int = DIAS_SIN_USO_DEFECTO,
+        peso_recencia: float = PESO_RECENCIA_DEFECTO,
+        vida_media_dias: float = VIDA_MEDIA_DIAS_DEFECTO,
     ):
         self.embeddings = proveedor_embeddings
         self.llm = llm
@@ -42,7 +64,16 @@ class MotorMemoria:
         self.episodica = AlmacenEpisodico(self._con)
         self.semantica = AlmacenSemantico(self._con)
         self.frio = AlmacenFrio(self._con)
-        self.umbral_saliencia = umbral_saliencia
+        self._revectorizar_si_cambio_el_modelo()
+        # El umbral de novedad depende del modelo de embeddings; sin valor explícito, se
+        # usa el calibrado para el modelo en uso.
+        calibracion = getattr(proveedor_embeddings, "calibracion", SIN_CALIBRAR)
+        self.umbral_saliencia = (
+            calibracion.novedad_minima if umbral_saliencia is None else umbral_saliencia
+        )
+        self.umbral_consolidacion = calibracion.similitud_consolidacion
+        self.peso_recencia = peso_recencia
+        self.vida_media_dias = vida_media_dias
         self.dias_sin_uso = dias_sin_uso
 
     def escribir(
@@ -54,13 +85,41 @@ class MotorMemoria:
         fecha: datetime | None = None,
         fuente: str = "usuario",
         confianza: float = 1.0,
+        utilidad: float | None = None,
     ) -> ResultadoEscritura:
+        return self.escribir_con_traza(
+            contenido,
+            tipo=tipo,
+            clave=clave,
+            fecha=fecha,
+            fuente=fuente,
+            confianza=confianza,
+            utilidad=utilidad,
+        ).resultado
+
+    def escribir_con_traza(
+        self,
+        contenido: str,
+        *,
+        tipo: str = "episodio",
+        clave: str | None = None,
+        fecha: datetime | None = None,
+        fuente: str = "usuario",
+        confianza: float = 1.0,
+        utilidad: float | None = None,
+    ) -> TrazaEscritura:
+        """Igual que `escribir`, pero devuelve también el proceso: el vector,
+        las comparaciones con los episodios existentes y la versión reemplazada.
+
+        Un episodio se guarda si es novedoso (no repite otro) y, cuando el clasificador
+        estimó su `utilidad`, si es útil; lo prioritario se guarda aunque parezca poco útil."""
         fecha = fecha or datetime.now()
-        embedding = self.embeddings.codificar(contenido)
+        embedding = self.embeddings.codificar(self.texto_a_vectorizar(contenido, tipo, clave))
 
         if tipo == "hecho":
             if clave is None:
                 raise ValueError("escribir(tipo='hecho') requiere una 'clave'")
+            anterior = self.semantica.obtener_vigente(clave)
             hecho = Hecho(
                 contenido=contenido,
                 fecha=fecha,
@@ -70,29 +129,55 @@ class MotorMemoria:
                 clave=clave,
             )
             self.semantica.escribir(hecho)
-            return ResultadoEscritura(
-                guardado=True,
-                id=hecho.id,
-                saliencia=None,
-                motivo="hecho escrito (sin filtro de saliencia)",
+            return TrazaEscritura(
+                contenido=contenido,
+                tipo=tipo,
+                embedding=embedding.tolist(),
+                resultado=ResultadoEscritura(
+                    guardado=True,
+                    id=hecho.id,
+                    saliencia=None,
+                    motivo="hecho escrito (sin filtro de saliencia)",
+                ),
+                clave=clave,
+                version_anterior=anterior,
+                numero_version=len(self.semantica.historial(clave)),
             )
 
         if tipo != "episodio":
             raise ValueError(f"tipo desconocido: {tipo!r} (use 'episodio' o 'hecho')")
 
-        existentes = [
-            np.asarray(e.embedding, dtype=np.float32)
-            for e in self.episodica.todos()
-            if e.embedding is not None
-        ]
-        resultado_saliencia = calcular_saliencia(embedding, existentes)
-        if resultado_saliencia.total < self.umbral_saliencia:
-            return ResultadoEscritura(
-                guardado=False,
-                id=None,
-                saliencia=resultado_saliencia.total,
-                motivo="saliencia por debajo del umbral",
-            )
+        guardados = [e for e in self.episodica.todos() if e.embedding is not None]
+        existentes = [np.asarray(e.embedding, dtype=np.float32) for e in guardados]
+        comparaciones = sorted(
+            ((e, similitud_coseno(embedding, v)) for e, v in zip(guardados, existentes)),
+            key=lambda par: par[1],
+            reverse=True,
+        )
+        saliencia = calcular_saliencia(embedding, existentes, texto=contenido, utilidad=utilidad)
+        if saliencia.novedad < self.umbral_saliencia:
+            motivo = "saliencia por debajo del umbral"
+        elif saliencia.prioridad > 0:
+            motivo = "prioritario"
+        elif saliencia.utilidad is not None and saliencia.utilidad < UTILIDAD_MINIMA:
+            motivo = "poco útil según el clasificador"
+        else:
+            motivo = "saliencia supera el umbral"
+        traza = TrazaEscritura(
+            contenido=contenido,
+            tipo=tipo,
+            embedding=embedding.tolist(),
+            resultado=ResultadoEscritura(
+                guardado=False, id=None, saliencia=saliencia.total, motivo=motivo
+            ),
+            comparaciones=comparaciones,
+            umbral=self.umbral_saliencia,
+            novedad=saliencia.novedad,
+            utilidad=saliencia.utilidad,
+            prioridad=saliencia.prioridad,
+        )
+        if motivo not in ("prioritario", "saliencia supera el umbral"):
+            return traza
 
         episodio = Episodio(
             contenido=contenido,
@@ -103,12 +188,10 @@ class MotorMemoria:
             ultimo_acceso=fecha,
         )
         self.episodica.agregar(episodio)
-        return ResultadoEscritura(
-            guardado=True,
-            id=episodio.id,
-            saliencia=resultado_saliencia.total,
-            motivo="saliencia supera el umbral",
+        traza.resultado = ResultadoEscritura(
+            guardado=True, id=episodio.id, saliencia=saliencia.total, motivo=motivo
         )
+        return traza
 
     def recordar(
         self,
@@ -137,27 +220,45 @@ class MotorMemoria:
         ahora: datetime | None = None,
     ) -> TrazaRecuperacion:
         """Igual que `recordar`, pero devuelve también el proceso: qué se
-        comparó, la similitud de cada candidato y por qué se usó o no."""
-        embedding_consulta = self.embeddings.codificar(consulta)
+        comparó, la similitud y el puntaje de cada candidato y por qué se usó o no.
 
+        Los candidatos se ordenan por puntaje: similitud + bono por frescura."""
+        ahora = ahora or datetime.now()
+        # Se busca con la pregunta en tercera persona, como están escritos los hechos.
+        consulta_buscada = a_tercera_persona(consulta)
+        embedding_consulta = self.embeddings.codificar_consulta(consulta_buscada)
+
+        # Se consideran más que k por almacén, porque la frescura puede reordenarlos.
+        reserva = max(4 * k, 20)
         candidatos: list[tuple[Recuerdo, float]] = list(
-            self.episodica.buscar_por_similitud(embedding_consulta, k=k)
+            self.episodica.buscar_por_similitud(embedding_consulta, k=reserva)
         )
         hechos_comparados = 0
         superados: list[Hecho] = []
         if incluir_semantica:
             candidatos += self.semantica.buscar_por_similitud(
-                embedding_consulta, k=k, solo_vigentes=True
+                embedding_consulta, k=reserva, solo_vigentes=True
             )
             hechos_comparados = len(self.semantica.vigentes())
             superados = self.semantica.superados()
 
-        candidatos.sort(key=lambda par: par[1], reverse=True)
+        puntuados = sorted(
+            (
+                (
+                    recuerdo,
+                    similitud,
+                    similitud + self.peso_recencia * self._frescura(recuerdo, ahora),
+                )
+                for recuerdo, similitud in candidatos
+            ),
+            key=lambda trio: trio[2],
+            reverse=True,
+        )
 
         evaluados: list[CandidatoRecuperado] = []
         n_seleccionados = 0
         tokens_usados = 0
-        for recuerdo, similitud in candidatos:
+        for recuerdo, similitud, puntaje in puntuados:
             costo = estimar_tokens(recuerdo.contenido)
             if n_seleccionados >= k:
                 motivo = "fuera de los k más similares"
@@ -173,11 +274,13 @@ class MotorMemoria:
                     similitud=similitud,
                     seleccionado=motivo == "entre los k más similares",
                     motivo=motivo,
+                    puntaje=puntaje,
                 )
             )
 
         traza = TrazaRecuperacion(
             consulta=consulta,
+            consulta_buscada=consulta_buscada,
             candidatos=evaluados,
             episodios_comparados=len(self.episodica.todos()),
             hechos_comparados=hechos_comparados,
@@ -185,12 +288,19 @@ class MotorMemoria:
             tokens_usados=tokens_usados,
         )
 
-        ahora = ahora or datetime.now()
         for recuerdo in traza.seleccionados:
             if isinstance(recuerdo, Episodio):
                 self.episodica.marcar_acceso(recuerdo.id, ahora=ahora)
 
         return traza
+
+    def _frescura(self, recuerdo: Recuerdo, ahora: datetime) -> float:
+        """1 para lo de hoy y para los hechos vigentes; se reduce a la mitad cada
+        `vida_media_dias` para los episodios."""
+        if isinstance(recuerdo, Hecho) or self.vida_media_dias <= 0:
+            return 1.0
+        dias = max(0.0, (ahora - recuerdo.fecha).total_seconds() / 86400)
+        return 0.5 ** (dias / self.vida_media_dias)
 
     def olvidar(self, dias_umbral: int | None = None, ahora: datetime | None = None) -> int:
         dias_umbral = dias_umbral if dias_umbral is not None else self.dias_sin_uso
@@ -239,13 +349,101 @@ class MotorMemoria:
 
         return None
 
+    @staticmethod
+    def texto_a_vectorizar(contenido: str, tipo: str, clave: str | None = None) -> str:
+        """Lo que se convierte en vector. A un hecho se le antepone el nombre de su
+        atributo ("deporte: El usuario empezó a nadar…"): así "¿qué deporte hace?"
+        encuentra el hecho aunque su texto no diga "deporte"."""
+        if tipo != "hecho" or not clave:
+            return contenido
+        etiqueta = etiqueta_de_clave(clave)
+        if normalizar_clave(contenido).startswith(normalizar_clave(etiqueta)):
+            return contenido  # ya empieza con su atributo ("Ciudad donde vive: …")
+        return f"{etiqueta}: {contenido}"
+
+    def _revectorizar_si_cambio_el_modelo(self) -> None:
+        """Los vectores de dos modelos distintos no se pueden comparar (aunque midan lo
+        mismo, como e5 y MiniLM con 384). Si la base se llenó con otro modelo, o con uno
+        desconocido, se recalculan los vectores de episodios y hechos con el actual."""
+        modelo = getattr(self.embeddings, "nombre_modelo", None)
+        if modelo is None:
+            return
+        modelo = f"{modelo}#v{VERSION_VECTORES}"
+        self._con.execute("CREATE TABLE IF NOT EXISTS meta (clave TEXT PRIMARY KEY, valor TEXT)")
+        fila = self._con.execute(
+            "SELECT valor FROM meta WHERE clave = 'modelo_embeddings'"
+        ).fetchone()
+        if fila is None or fila["valor"] != modelo:
+            episodios = self.episodica.todos()
+            hechos = self.semantica.todos()
+            textos = [e.contenido for e in episodios] + [
+                self.texto_a_vectorizar(h.contenido, "hecho", h.clave) for h in hechos
+            ]
+            if textos:
+                vectores = self.embeddings.codificar_lote(textos)
+                for recuerdo, vector in zip([*episodios, *hechos], vectores):
+                    almacen = self.episodica if isinstance(recuerdo, Episodio) else self.semantica
+                    almacen.actualizar_embedding(recuerdo.id, vector.tolist())
+            self._con.execute(
+                "INSERT OR REPLACE INTO meta (clave, valor) VALUES ('modelo_embeddings', ?)",
+                (modelo,),
+            )
+        self._con.commit()
+
+    def esquema(self) -> list[str]:
+        """El SQL con que están creadas las tablas de la memoria."""
+        filas = self._con.execute(
+            "SELECT sql FROM sqlite_master WHERE type = 'table' ORDER BY name"
+        ).fetchall()
+        return [fila["sql"] for fila in filas]
+
     def vaciar(self) -> None:
         """Borra toda la memoria (episódica, semántica y fría). No hay vuelta atrás."""
         self.episodica.vaciar()
         self.semantica.vaciar()
         self.frio.vaciar()
 
-    def consolidar(self) -> None:
-        """No-op documentado: la consolidación real (episodios->hechos,
-        trayectorias->procedimientos, compresión) se implementa en Fase 3."""
-        return
+    def consolidar(
+        self,
+        *,
+        llm: Any | None = None,
+        ahora: datetime | None = None,
+        minimo: int = MINIMO_POR_GRUPO,
+        umbral: float | None = None,
+    ) -> list[ResultadoConsolidacion]:
+        """Busca grupos de episodios que tratan de lo mismo (al menos `minimo`) y guarda
+        un hecho que resume cada patrón. Con un LLM (el de la llamada o el del motor), él
+        redacta el hecho; sin LLM, se describe el patrón con su episodio más representativo.
+
+        Los episodios no se borran ni se congelan: consolidar agrega conocimiento sin
+        perder el detalle (el olvido normal se encarga de lo que deje de usarse)."""
+        ahora = ahora or datetime.now()
+        llm = llm or self.llm
+        grupos = agrupar_episodios(
+            self.episodica.todos(),
+            self.umbral_consolidacion if umbral is None else umbral,
+            minimo=minimo,
+        )
+        resultados: list[ResultadoConsolidacion] = []
+        for grupo in grupos:
+            propuesta = resolver_propuesta(proponer_hecho(grupo, llm), self.semantica.claves())
+            vigente = self.semantica.obtener_vigente(propuesta.clave)
+            nuevo = vigente is None or vigente.contenido != propuesta.contenido
+            if nuevo:
+                self.escribir(
+                    propuesta.contenido,
+                    tipo="hecho",
+                    clave=propuesta.clave,
+                    fecha=ahora,
+                    fuente="consolidacion",
+                )
+            resultados.append(
+                ResultadoConsolidacion(
+                    clave=propuesta.clave,
+                    contenido=propuesta.contenido,
+                    episodios=grupo,
+                    guardado=nuevo,
+                    con_llm=propuesta.con_llm,
+                )
+            )
+        return resultados

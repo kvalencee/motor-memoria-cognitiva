@@ -52,6 +52,7 @@ class CandidatoRecuperado:
     similitud: float
     seleccionado: bool
     motivo: str
+    puntaje: float | None = None  # similitud + bono por frescura; con él se ordena
 
 
 @dataclass(kw_only=True)
@@ -66,7 +67,40 @@ class TrazaRecuperacion:
     hechos_comparados: int
     hechos_superados_omitidos: list[Hecho]
     tokens_usados: int
+    consulta_buscada: str = ""  # la pregunta tal como se buscó (en tercera persona)
 
     @property
     def seleccionados(self) -> list[Recuerdo]:
         return [c.recuerdo for c in self.candidatos if c.seleccionado]
+
+
+@dataclass(kw_only=True)
+class TrazaEscritura:
+    """Cómo decidió `escribir` qué hacer con una memoria: el vector que le
+    asignó, contra qué episodios la comparó y con qué similitud, la novedad que
+    resultó y, si es un hecho, qué versión anterior reemplazó."""
+
+    contenido: str
+    tipo: str
+    embedding: Embedding
+    resultado: ResultadoEscritura
+    clave: str | None = None
+    comparaciones: list[tuple[Episodio, float]] = field(default_factory=list)
+    umbral: float | None = None
+    novedad: float | None = None
+    utilidad: float | None = None
+    prioridad: float | None = None
+    version_anterior: Hecho | None = None
+    numero_version: int | None = None
+
+
+@dataclass(kw_only=True)
+class ResultadoConsolidacion:
+    """Un patrón encontrado al consolidar: el hecho que lo resume y los episodios de
+    donde salió. Los episodios se conservan; el hecho se agrega."""
+
+    clave: str
+    contenido: str
+    episodios: list[Episodio]
+    guardado: bool  # False si ese mismo hecho ya estaba vigente
+    con_llm: bool  # si el resumen lo redactó un LLM o es el patrón sin LLM
