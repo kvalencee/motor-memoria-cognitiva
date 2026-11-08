@@ -7,6 +7,7 @@ from datetime import datetime
 import numpy as np
 import pytest
 
+from mmc.embeddings import SIN_CALIBRAR, DetalleVector
 from mmc.modelos import Episodio, Hecho
 
 
@@ -30,8 +31,28 @@ class FakeProveedorEmbeddings:
         vectores = [self._vector_palabra(p) for p in palabras]
         return np.mean(vectores, axis=0).astype(np.float32)
 
-    def codificar_lote(self, textos: list[str]) -> np.ndarray:
+    def codificar_consulta(self, texto: str) -> np.ndarray:
+        return self.codificar(texto)
+
+    def codificar_lote(self, textos: list[str], *, consulta: bool = False) -> np.ndarray:
         return np.asarray([self.codificar(t) for t in textos], dtype=np.float32)
+
+    def detallar(self, texto: str, *, consulta: bool = False) -> DetalleVector:
+        piezas = texto.lower().split() or [""]
+        por_pieza = np.asarray([self._vector_palabra(p) for p in piezas], dtype=np.float32)
+        promedio = por_pieza.mean(axis=0)
+        norma = float(np.linalg.norm(promedio)) or 1.0
+        return DetalleVector(
+            piezas=piezas,
+            ids=list(range(len(piezas))),
+            por_pieza=por_pieza,
+            promedio=promedio,
+            vector=promedio / norma,
+        )
+
+    calibracion = SIN_CALIBRAR
+    tamano_vocabulario = 1000
+    capas = 1
 
     @property
     def dimension(self) -> int:

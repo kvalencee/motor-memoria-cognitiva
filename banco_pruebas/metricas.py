@@ -15,22 +15,27 @@ def tokens_promedio(resultados: list[ResultadoEvaluacion]) -> float:
     return sum(r.tokens_usados for r in resultados) / len(resultados)
 
 
+def tasa_obsoletos(resultados: list[ResultadoEvaluacion]) -> float:
+    """Proporción de preguntas en las que lo recuperado incluye un dato ya superado."""
+    if not resultados:
+        return 0.0
+    return sum(1 for r in resultados if r.obsoleto) / len(resultados)
+
+
 def tabla_comparativa(
     resultados_mmc: list[ResultadoEvaluacion], resultados_rag: list[ResultadoEvaluacion]
 ) -> str:
     filas = [
-        ("Sistema", "Preguntas", "Exactitud", "Tokens promedio"),
-        (
-            "MMC",
-            str(len(resultados_mmc)),
-            f"{precision(resultados_mmc):.1%}",
-            f"{tokens_promedio(resultados_mmc):.1f}",
-        ),
-        (
-            "RAG vectorial",
-            str(len(resultados_rag)),
-            f"{precision(resultados_rag):.1%}",
-            f"{tokens_promedio(resultados_rag):.1f}",
+        ("Sistema", "Preguntas", "Exactitud", "Con dato viejo", "Tokens promedio"),
+        *(
+            (
+                nombre,
+                str(len(resultados)),
+                f"{precision(resultados):.1%}",
+                f"{tasa_obsoletos(resultados):.1%}",
+                f"{tokens_promedio(resultados):.1f}",
+            )
+            for nombre, resultados in (("MMC", resultados_mmc), ("RAG vectorial", resultados_rag))
         ),
     ]
     anchos = [max(len(fila[i]) for fila in filas) for i in range(len(filas[0]))]

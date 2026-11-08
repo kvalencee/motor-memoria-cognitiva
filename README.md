@@ -6,17 +6,19 @@ Proyecto de Temas Selectos de IA · ESCOM IPN.
 
 ## Estado del proyecto
 
-**Fase 0 (Arranque) + Fase 1 (MVP sin LLM), completas. Fase 2 en curso:** ya hay un agente conversacional (Gemini) con clasificador de tipo hecho/episodio. Faltan la saliencia completa (novedad + utilidad + prioridad), el tool calling de las 5 herramientas y la resolución de contradicciones por NLI. Ver `docs/decisiones.md`.
+**Fase 0 (Arranque) + Fase 1 (MVP sin LLM), completas. Fase 2 en curso:** agente conversacional (Gemini) con clasificador de hechos y episodios, saliencia completa (novedad + utilidad + prioridad) y consolidación básica. Faltan el tool calling de las 5 herramientas y la resolución de contradicciones por NLI. Ver `docs/decisiones.md`.
 
 Lo que ya funciona:
-- Memoria episódica (SQLite + embeddings, búsqueda por similitud).
+- Memoria episódica (SQLite + embeddings multilingües `multilingual-e5-small`, búsqueda por similitud con bono por frescura; la pregunta se busca en tercera persona, como están escritos los hechos).
 - Memoria semántica como diccionario `clave -> valor` con versiones (lo viejo se marca superado, nunca se borra).
-- Saliencia simple: solo novedad, con umbral.
-- Olvido simple: episodios sin uso en N días se mueven a almacén frío (auditable, fuera de búsqueda).
+- Saliencia completa: novedad (evita repetidos), utilidad (la estima el clasificador LLM) y prioridad (alergias, cumpleaños, «no olvides»…).
+- Olvido: episodios sin uso en N días se mueven a almacén frío (auditable, fuera de búsqueda); los prioritarios no se olvidan.
+- Consolidación: episodios que se repiten se resumen en un hecho.
+- Catálogo de claves comunes, para que el mismo atributo siempre se versione con la misma clave.
 - Baseline de RAG vectorial con el mismo modelo de embeddings, para comparación justa.
-- Generador de escenarios de 30 días con hechos que cambian y preguntas de respuesta conocida.
+- Banco de pruebas: un escenario sintético de 30 días y tres personas con 6 meses de memoria y 30 preguntas de respuesta conocida, que miden aciertos y si se cuela un dato ya superado.
 - Agente conversacional: clasifica cada mensaje en hechos y episodios, los escribe y responde usando lo que recuerda.
-- Demo en Streamlit para ver la memoria funcionando en vivo, con chat y grafo lado a lado.
+- Demo en Streamlit con dos páginas: el chat con Gemini (memoria en vivo junto al grafo) y el "cerebro sin LLM", donde el sistema hace preguntas, guarda las respuestas y muestra todo el recorrido: el flujo con el camino seguido, cómo se vectoriza el texto (piezas, Transformer, promedio, vector final, mapa del espacio, coseno), el peso de cada palabra y cómo queda guardado en SQLite.
 
 ## Instalación
 
@@ -31,8 +33,9 @@ pip install -e ".[dev]"
 ```
 mmc/
   modelos.py          # Recuerdo, Episodio, Hecho, ResultadoEscritura
-  embeddings.py        # ProveedorEmbeddings (sentence-transformers)
+  embeddings.py        # ProveedorEmbeddings (sentence-transformers) y el detalle de cada paso
   utilidades.py         # similitud_coseno, estimar_tokens
+  palabras.py           # piezas, peso y aporte de cada palabra (explicación, no decisión)
   motor.py              # MotorMemoria: escribir/recordar/olvidar/verificar/consolidar
   llm.py                # ClienteLLM (contrato) y ClienteGemini
   agente.py             # Agente: clasifica, escribe, recuerda y responde
@@ -46,8 +49,13 @@ banco_pruebas/
   evaluador.py                  # corre MMC y RAG sobre el escenario
   metricas.py                    # precisión, tokens promedio, tabla comparativa
   ejecutar_comparacion.py         # entry point: imprime la tabla MMC vs RAG
+  personas.py                     # tres personas con ~6 meses de memoria y preguntas de respuesta conocida
 demo/
-  app.py                           # demo en Streamlit
+  app.py                           # entrada de la demo en Streamlit (navegación)
+  app_pages/chat.py                # chat con Gemini, grafo y traza de recuperación
+  app_pages/cerebro.py             # cerebro sin LLM: preguntas guiadas y las palabras por dentro
+  cerebro.py                       # lógica de la conversación guiada (preguntas, análisis)
+  recursos.py                      # modelo de embeddings y motor compartidos
 tests/
 docs/
   decisiones.md                      # decisiones técnicas por fase
@@ -89,9 +97,13 @@ export GEMINI_API_KEY="tu-api-key"   # se saca gratis en https://aistudio.google
 streamlit run demo/app.py
 ```
 
-La pestaña "Chat con memoria" necesita la API key (también se puede pegar en la barra lateral). Las demás pestañas funcionan sin ella.
+La página "Chat con Gemini" necesita la API key (también se puede pegar en la barra lateral). La página "Cerebro sin LLM" no usa ningún LLM y funciona sin ella.
 
 La memoria de la demo se guarda en `mmc.db` (en la raíz del repo, ignorado por git), así que sobrevive entre sesiones. Para usar otro archivo: `export MMC_DB=/ruta/otra.db`. Para empezar de cero, usa "Borrar memoria" en la barra lateral.
+
+Para probar con una memoria grande hay tres personas de ejemplo (Ana, Carlos y Lucía, de 58 a 75 memorias cada una, con hechos que cambian y episodios de seis meses). Se cargan desde "Cargar ejemplo" en "Cerebro sin LLM", o desde "Cargar memoria de ejemplo" en la barra lateral del chat (reemplaza la memoria actual).
+
+En "Cerebro sin LLM", el grafo de la memoria está siempre a un lado del chat, y el diagrama de flujo de datos se recorre paso a paso y cada cuadro se puede clicar para ver qué hizo en ese paso. La velocidad se elige en la página, o se fija con `export MMC_DEMO_PASO_S=3` (segundos por paso). El diagrama usa Mermaid desde un CDN; sin internet aparece una lista de pasos en su lugar.
 
 ## Convenciones
 
@@ -102,7 +114,7 @@ La memoria de la demo se guarda en `mmc.db` (en la raíz del repo, ignorado por 
 
 ## Roadmap
 
-- **Fase 2** — clasificador con LLM (hecho), saliencia completa, tool calling de las 5 herramientas.
-- **Fase 3** — consolidación nocturna, destilación de procedimientos, olvido con curva de retención.
+- **Fase 2** — clasificador con LLM (hecho), saliencia completa (hecho), tool calling de las 5 herramientas.
+- **Fase 3** — consolidación nocturna (versión básica hecha: patrones de episodios a hechos), destilación de procedimientos, olvido con curva de retención.
 - **Fase 4** — contradicciones con NLI, experimento completo con ablaciones.
 - **Fase 5** — informe experimental, documentación final, demo pulida.

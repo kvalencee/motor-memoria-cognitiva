@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from mmc.consulta import a_tercera_persona
 from mmc.embeddings import ProveedorEmbeddings
 from mmc.utilidades import estimar_tokens, similitud_coseno
 
@@ -27,7 +28,8 @@ class RAGVectorial:
         if not self._textos:
             return []
 
-        embedding_consulta = self.embeddings.codificar(consulta)
+        # Igual que MotorMemoria, para que la comparación siga siendo justa.
+        embedding_consulta = self.embeddings.codificar_consulta(a_tercera_persona(consulta))
         puntuados = [
             (texto, similitud_coseno(embedding_consulta, vector))
             for texto, vector in zip(self._textos, self._vectores)
