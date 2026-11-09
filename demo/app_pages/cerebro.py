@@ -20,6 +20,7 @@ from demo.cerebro import (
     id_de_nodo,
     mapa_de_significado,
 )
+from demo.estilo import CAJA_CHAT, COLUMNA_FIJA, encabezado_memoria, encabezado_pagina
 from demo.flujo_animado import PasoFlujo, flujo_animado
 from demo.grafo import grafo_a_html
 from demo.recursos import cargar_proveedor
@@ -30,10 +31,10 @@ from mmc.palabras import palabras_compartidas
 from mmc.visualizacion import construir_grafo_memoria
 
 COLORES_MAPA = {
-    "hecho": "#60a5fa",
-    "superado": "#6b7280",
-    "episodio": "#34d399",
-    "consulta": "#fbbf24",
+    "hecho": "#2F5F8A",
+    "superado": "#A3ACB5",
+    "episodio": "#2E7D6B",
+    "consulta": "#E8A33D",
 }
 
 # Diagrama de flujo de datos (DFD): la entidad externa en rectángulo, los procesos
@@ -80,18 +81,18 @@ DIAGRAMA = (
             "flowchart TB",
             *(f"    {nodo}" for nodo in _NODOS_DFD),
             *(f'    {origen} -->|"{dato}"| {destino}' for origen, destino, dato in _FLUJOS_DFD),
-            "    classDef default fill:#151a28,stroke:#3b4466,color:#9ca3af",
-            "    classDef entidad fill:#0d0f17,stroke:#e5e7eb,stroke-width:2px,color:#e5e7eb",
-            "    classDef recorrido fill:#3b3f73,stroke:#7c8cff,color:#e5e7eb",
-            "    classDef actual fill:#fbbf24,stroke:#fde68a,color:#0d0f17,stroke-width:3px",
-            "    linkStyle default stroke:#4b5563,color:#9ca3af",
+            "    classDef default fill:#FFFDF8,stroke:#D9D2C3,color:#45505C",
+            "    classDef entidad fill:#13212E,stroke:#13212E,stroke-width:2px,color:#F6F4EF",
+            "    classDef recorrido fill:#E1EAF2,stroke:#2F5F8A,color:#13212E",
+            "    classDef actual fill:#E8A33D,stroke:#94540F,color:#13212E,stroke-width:3px",
+            "    linkStyle default stroke:#A3ACB5,color:#5D6874",
         ]
     )
     + "\n"
 )
 
 LEYENDA_DFD = (
-    "Diagrama de flujo de datos. Rectángulo con borde blanco: entidad externa · rectángulos "
+    "Diagrama de flujo de datos. Rectángulo azul marino: entidad externa · rectángulos "
     "redondeados: procesos · cilindros: almacenes de datos · cada flecha dice qué dato viaja."
 )
 
@@ -220,13 +221,13 @@ def _mapa_del_espacio(
     escala = alt.Scale(domain=list(COLORES_MAPA), range=list(COLORES_MAPA.values()))
     grafica = (
         base.transform_filter(alt.datum.capa == "linea")
-        .mark_line(strokeDash=[4, 3], color="#fbbf24", opacity=0.8)
+        .mark_line(strokeDash=[4, 3], color="#94540F", opacity=0.8)
         .encode(detail="par:N")
         + puntos_.mark_circle(size=150, opacity=0.95).encode(
             color=alt.Color("Tipo:N", scale=escala, legend=alt.Legend(orient="bottom", title=None)),
             tooltip=["Tipo:N", "Recuerdo:N"],
         )
-        + puntos_.mark_text(align="left", dx=9, fontSize=10, color="#cbd5e1").encode(
+        + puntos_.mark_text(align="left", dx=9, fontSize=10, color="#45505C").encode(
             text="Etiqueta:N"
         )
     )
@@ -443,7 +444,7 @@ def _pestana_flujo(ultimo: AnalisisGuardado | AnalisisBusqueda, operacion: int, 
         key="flujo_animado",
     )
     st.caption(
-        f"{LEYENDA_DFD} En ámbar, el paso actual y los datos que se mueven en él; en morado, "
+        f"{LEYENDA_DFD} En ámbar, el paso actual y los datos que se mueven en él; en azul, "
         "lo ya recorrido."
     )
     if isinstance(ultimo, AnalisisGuardado):
@@ -820,7 +821,44 @@ if "cerebro" not in st.session_state:
     st.session_state.cerebro = Cerebro(cargar_proveedor())
 cerebro: Cerebro = st.session_state.cerebro
 
-st.title("Cerebro sin LLM", icon=":material/psychology:")
+with encabezado_pagina("Cerebro sin LLM", ":material/psychology:"):
+    with st.popover(
+        "Cargar ejemplo",
+        icon=":material/playlist_add:",
+        key="cerebro_menu_ejemplo",
+        on_change="rerun",
+    ):
+        st.radio(
+            "Ejemplo",
+            ["corto", *EJEMPLOS],
+            format_func=lambda c: (
+                "Respuestas cortas a las preguntas" if c == "corto" else EJEMPLOS[c].nombre
+            ),
+            captions=[
+                "Contesta las 8 preguntas, una vez cada una.",
+                *(f"{len(m.entradas)} memorias · {m.descripcion}" for m in EJEMPLOS.values()),
+            ],
+            key="cerebro_ejemplo",
+            label_visibility="collapsed",
+        )
+        st.button(
+            "Cargar",
+            type="primary",
+            help="Empieza de cero con este ejemplo.",
+            on_click=_cargar_ejemplo,
+        )
+    if st.button(
+        "Consolidar",
+        icon=":material/merge:",
+        help="Resume en hechos los episodios que se repiten (3 o más parecidos).",
+    ):
+        cerebro.consolidar()
+    if st.button(
+        "Reiniciar", icon=":material/restart_alt:", help="Borra la memoria y empieza de cero."
+    ):
+        del st.session_state.cerebro
+        st.rerun()
+
 st.caption(
     "Responde las preguntas para ir formando la memoria; luego pregúntale algo. A la derecha se "
     "ve todo el recorrido: cómo se vectoriza el texto, dónde se acomoda, cómo queda guardado y "
@@ -830,9 +868,10 @@ st.caption(
 
 col_chat, col_cerebro = st.columns([5, 7], gap="large")
 
-with col_chat:
-    st.subheader("Conversación", icon=":material/forum:")
-    with st.container(horizontal=True):
+with col_chat, st.container(key=COLUMNA_FIJA):
+    with st.container(horizontal=True, vertical_alignment="center"):
+        st.subheader("Conversación", icon=":material/forum:", width="content")
+        st.space("stretch")
         modo = st.segmented_control(
             "Modo",
             ["Responder", "Preguntar"],
@@ -840,42 +879,8 @@ with col_chat:
             key="cerebro_modo",
             label_visibility="collapsed",
         )
-        with st.popover(
-            "Cargar ejemplo",
-            icon=":material/playlist_add:",
-            key="cerebro_menu_ejemplo",
-            on_change="rerun",
-        ):
-            st.radio(
-                "Ejemplo",
-                ["corto", *EJEMPLOS],
-                format_func=lambda c: (
-                    "Respuestas cortas a las preguntas" if c == "corto" else EJEMPLOS[c].nombre
-                ),
-                captions=[
-                    "Contesta las 8 preguntas, una vez cada una.",
-                    *(f"{len(m.entradas)} memorias · {m.descripcion}" for m in EJEMPLOS.values()),
-                ],
-                key="cerebro_ejemplo",
-                label_visibility="collapsed",
-            )
-            st.button(
-                "Cargar",
-                type="primary",
-                help="Empieza de cero con este ejemplo.",
-                on_click=_cargar_ejemplo,
-            )
-        if st.button(
-            "Consolidar",
-            icon=":material/merge:",
-            help="Resume en hechos los episodios que se repiten (3 o más parecidos).",
-        ):
-            cerebro.consolidar()
-        if st.button("Reiniciar", icon=":material/restart_alt:"):
-            del st.session_state.cerebro
-            st.rerun()
 
-    caja = st.container(height=560, border=True)
+    caja = st.container(height=480, border=True, key=CAJA_CHAT)
     if modo == "Preguntar":
         entrada = st.chat_input("Pregúntale algo, por ejemplo: ¿dónde vivo?", key="cerebro_buscar")
         if entrada:
@@ -897,7 +902,7 @@ with col_cerebro:
     ultimo = cerebro.ultimo
     # El grafo va fijo junto al chat: se ve desde que carga y enciende lo que se escribe
     # (borde blanco) o se consulta (borde ámbar) en cada mensaje.
-    st.subheader("Memoria", icon=":material/hub:")
+    encabezado_memoria(cerebro.motor)
     nuevos: frozenset[str] = frozenset()
     consultados: frozenset[str] = frozenset()
     if isinstance(ultimo, AnalisisGuardado) and ultimo.traza.resultado.guardado:
@@ -918,7 +923,7 @@ with col_cerebro:
         )
 
     if ultimo is None:
-        st.markdown("**Cómo fluyen los datos**")
+        st.subheader("Cómo fluyen los datos", icon=":material/account_tree:")
         st.mermaid_chart(DIAGRAMA, alt="Diagrama de flujo de datos del motor de memoria")
         st.caption(LEYENDA_DFD)
     else:

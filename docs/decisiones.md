@@ -56,4 +56,12 @@ El escenario sintético de 30 días da 100% a los dos sistemas con cualquier mod
 | Claves consistentes | Catálogo de claves comunes con sus sinónimos (`mmc/controlador/claves.py`); el clasificador lo recibe en sus instrucciones y cualquier sinónimo se traduce antes de guardar | El versionado solo funciona si el mismo atributo llega con la misma clave. Si la memoria ya usa un sinónimo, se respeta esa clave para que el dato nuevo reemplace al viejo. |
 | Consolidación | Grupos de 3 o más episodios que se parecen todos entre sí (≥ 0.91 con e5) se resumen en un hecho; con LLM lo redacta él, sin LLM se describe el patrón con su episodio más representativo. Los episodios se conservan | Exigir parecido con todos los miembros (y no con el promedio) evita grupos que se estiran hasta juntar cosas sin relación. Se conservan los episodios porque congelarlos perdía detalles que sí se preguntan («¿cómo le fue en el maratón?» → «3 horas 48»). |
 
+# Decisiones técnicas — contexto del agente y diseño de la demo
+
+| Decisión | Elección | Por qué |
+|---|---|---|
+| Datos vigentes siempre en el contexto | Además de los k recuerdos más parecidos, el agente le pasa al LLM los hechos vigentes del usuario (hasta 30; si hay más, los más recientes). Nunca las versiones superadas | Con una pregunta que junta dos temas («Hola, ¿cómo me llamo y dónde vivo?») la ciudad quedaba en el lugar 7 de la búsqueda y el LLM contestaba que no sabía dónde vive. Las personas de ejemplo tienen 14 a 16 hechos vigentes (~200 tokens), así que incluirlos cuesta poco. Solo afecta al agente: `recordar` y el banco de pruebas no cambian. |
+| El LLM no completa con detalles propios | Las instrucciones de respuesta le piden que lo que diga del usuario salga de los datos, los recuerdos o la conversación, y que diga cuando le falta algo | En pruebas con Gemini inventaba detalles («tu nuevo trabajo en el laboratorio de visión») a partir de recuerdos cercanos. |
+| Diseño de la demo | Misma paleta y tipografía que la presentación (crema, azul marino, ámbar; Space Grotesk, IBM Plex Sans, JetBrains Mono) en `demo/.streamlit/config.toml`; el chat queda fijo al desplazarse y su caja toma el alto de la pantalla (`demo/estilo.py`) | Al recorrer el panel de la derecha (diagrama, proceso) se perdía de vista la conversación. El tema de Streamlit no cubre espacios ni posición fija, por eso esas reglas van en un CSS mínimo y aislado. |
+
 Este documento se actualiza en cada fase con las decisiones nuevas (proveedor de LLM, modelo NLI, etc.).

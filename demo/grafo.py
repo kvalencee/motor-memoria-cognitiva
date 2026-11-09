@@ -8,18 +8,18 @@ from pathlib import Path
 import networkx as nx
 import pyvis
 
-_FONDO = "#0d0f17"
+_FONDO = "#13212E"  # azul marino, como los paneles oscuros de la presentación
 _COLOR_POR_TIPO = {
-    "nucleo": "#e5e7eb",
-    "entidad": "#f59e0b",
-    "hecho": "#60a5fa",
-    "episodio": "#34d399",
+    "nucleo": "#F6F4EF",
+    "entidad": "#E9DFC9",
+    "hecho": "#5B8DB8",
+    "episodio": "#8CC0B3",
 }
-_COLOR_HECHO_SUPERADO = "#6b7280"
-_COLOR_ARISTA = "rgba(148, 163, 184, 0.28)"
-_COLOR_ARISTA_NUCLEO = "rgba(148, 163, 184, 0.12)"
+_COLOR_HECHO_SUPERADO = "#4A5D70"
+_COLOR_ARISTA = "rgba(201, 212, 222, 0.26)"
+_COLOR_ARISTA_NUCLEO = "rgba(201, 212, 222, 0.10)"
 _COLOR_NUEVO = "#ffffff"
-_COLOR_CONSULTADO = "#fbbf24"
+_COLOR_CONSULTADO = "#E8A33D"
 _TAMANO_POR_TIPO = {"nucleo": 20, "entidad": 13, "hecho": 9, "episodio": 9}
 _NODO_NUCLEO = "nucleo:memoria"
 _MAX_ETIQUETA = 24
@@ -36,28 +36,29 @@ _PLANTILLA = """<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&display=swap">
 <style>
   html, body { margin: 0; background: transparent; }
   #marco {
     position: relative; height: __ALTO__px; border-radius: 14px; overflow: hidden;
-    background: radial-gradient(circle at 50% 45%, #171b2b 0%, __FONDO__ 70%);
-    border: 1px solid rgba(148, 163, 184, 0.14);
-    font-family: Inter, -apple-system, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at 50% 45%, #1C2F40 0%, __FONDO__ 70%);
+    border: 1px solid #13212E;
+    font-family: "IBM Plex Sans", -apple-system, "Segoe UI", sans-serif;
   }
   #grafo { position: absolute; top: 40px; right: 0; bottom: 0; left: 0; }
   #leyenda {
     position: absolute; left: 10px; top: 10px; display: flex; flex-wrap: wrap; gap: 6px 12px;
     max-width: calc(100% - 20px); padding: 6px 10px; border-radius: 8px;
-    background: rgba(13, 15, 23, 0.82); border: 1px solid rgba(148, 163, 184, 0.12);
-    font-size: 11px; color: #9ca3af; pointer-events: none; z-index: 2;
+    background: rgba(19, 33, 46, 0.85); border: 1px solid rgba(201, 212, 222, 0.14);
+    font-size: 11px; color: #C9D4DE; pointer-events: none; z-index: 2;
   }
   #leyenda i {
     display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px;
   }
   div.vis-tooltip {
     position: absolute; max-width: 260px; padding: 7px 10px; border-radius: 8px;
-    background: rgba(17, 20, 32, 0.96); border: 1px solid rgba(148, 163, 184, 0.25);
-    color: #e5e7eb; font-size: 12px; line-height: 1.35; white-space: normal;
+    background: rgba(19, 33, 46, 0.96); border: 1px solid rgba(201, 212, 222, 0.25);
+    color: #F6F4EF; font-size: 12px; line-height: 1.35; white-space: normal;
     pointer-events: none; z-index: 5;
   }
 </style>
@@ -78,7 +79,7 @@ _PLANTILLA = """<!DOCTYPE html>
     nodes: {
       shape: "dot",
       borderWidth: 0,
-      font: { color: "#cbd5e1", size: 12, face: "Inter, -apple-system, sans-serif",
+      font: { color: "#C9D4DE", size: 12, face: "IBM Plex Sans, -apple-system, sans-serif",
               strokeWidth: 4, strokeColor: "__FONDO__", vadjust: 2 },
     },
     edges: {
@@ -102,7 +103,7 @@ _PLANTILLA = """<!DOCTYPE html>
     nodos.update(NODOS.map((n) => ({ id: n.id, opacity: vecinos.has(n.id) ? 1 : ATENUADO })));
     aristas.update(ARISTAS.map((a) => ({
       id: a.id,
-      color: { color: conectadas.has(a.id) ? "rgba(226, 232, 240, 0.75)" : "rgba(148, 163, 184, 0.05)" },
+      color: { color: conectadas.has(a.id) ? "rgba(246, 244, 239, 0.75)" : "rgba(201, 212, 222, 0.05)" },
     })));
   }
   function restaurar() {
@@ -161,7 +162,7 @@ def _json_para_script(valor: object) -> str:
 def _color_nodo(datos: dict) -> str:
     if datos.get("tipo") == "hecho" and not datos.get("vigente", True):
         return _COLOR_HECHO_SUPERADO
-    return _COLOR_POR_TIPO.get(datos.get("tipo"), "#9ca3af")
+    return _COLOR_POR_TIPO.get(datos.get("tipo"), "#93A3B3")
 
 
 def _nodo_vis(nodo: str, datos: dict, grado: int, borde: str | None) -> dict:

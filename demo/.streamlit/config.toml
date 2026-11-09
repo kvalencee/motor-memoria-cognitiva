@@ -1,27 +1,38 @@
-# Tema de la demo: oscuro, con la misma paleta que el grafo de memoria.
+# Tema de la demo: la misma paleta y tipografía que la presentación del proyecto.
+# Crema de fondo, azul marino para el texto y los paneles oscuros (el grafo), ámbar para
+# lo que se resalta y azul para los hechos.
 [theme]
-base = "dark"
-primaryColor = "#7c8cff"
-backgroundColor = "#0d0f17"
-secondaryBackgroundColor = "#151a28"
-textColor = "#e5e7eb"
-borderColor = "#262d40"
-linkColor = "#a5b4fc"
-font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+base = "light"
+primaryColor = "#94540F"
+backgroundColor = "#F6F4EF"
+secondaryBackgroundColor = "#ECE7DC"
+textColor = "#13212E"
+borderColor = "#D9D2C3"
+linkColor = "#2F5F8A"
+codeTextColor = "#13212E"
+codeBackgroundColor = "#ECE7DC"
+font = "'IBM Plex Sans':https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+headingFont = "'Space Grotesk':https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap"
 codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
 headingFontWeights = [700, 600, 600]
-baseRadius = "0.6rem"
+baseRadius = "12px"
 showWidgetBorder = true
-blueColor = "#60a5fa"
-greenColor = "#34d399"
-orangeColor = "#f59e0b"
-yellowColor = "#fbbf24"
-grayColor = "#6b7280"
-dataframeHeaderBackgroundColor = "#151a28"
+blueColor = "#2F5F8A"
+greenColor = "#2E7D6B"
+orangeColor = "#94540F"
+yellowColor = "#E8A33D"
+redColor = "#A8402F"
+grayColor = "#5D6874"
+dataframeBorderColor = "#D9D2C3"
+dataframeHeaderBackgroundColor = "#13212E"
+dataframeHeaderTextColor = "#F6F4EF"
+chartCategoricalColors = ["#2F5F8A", "#94540F", "#2E7D6B", "#5D6874", "#E8A33D"]
 
 [theme.sidebar]
-backgroundColor = "#0a0c13"
-secondaryBackgroundColor = "#151a28"
+backgroundColor = "#ECE7DC"
+secondaryBackgroundColor = "#E2DBCB"
+codeBackgroundColor = "#E2DBCB"
+borderColor = "#D9D2C3"
 
 [client]
 toolbarMode = "minimal"
