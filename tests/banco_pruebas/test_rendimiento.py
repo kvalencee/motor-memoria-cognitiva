@@ -37,7 +37,7 @@ def test_ambos_sistemas_guardan_los_mismos_textos_y_vectores(tmp_path):
     assert [texto for texto, _ in documentos] == [r.texto for r in datos.recuerdos]
 
     # En MMC, tras las escrituras y el olvido, cada recuerdo cargado está en episodios o
-    # en hechos con su vector en BLOB, o en frío con su vector dentro del JSON.
+    # en hechos o en frío, siempre con su vector en BLOB.
     mmc = sqlite3.connect(tmp_path / "db" / "mmc_40.db")
     filas = mmc.execute(
         "SELECT contenido, embedding FROM episodios UNION ALL SELECT contenido, embedding FROM hechos"
@@ -47,9 +47,8 @@ def test_ambos_sistemas_guardan_los_mismos_textos_y_vectores(tmp_path):
         if contenido in vector:
             np.testing.assert_array_equal(np.frombuffer(blob, dtype=np.float32), vector[contenido])
             revisados += 1
-    for contenido, datos_json in mmc.execute("SELECT contenido, datos_json FROM frio"):
-        guardado = np.asarray(json.loads(datos_json)["embedding"], dtype=np.float32)
-        np.testing.assert_array_equal(guardado, vector[contenido])
+    for contenido, blob in mmc.execute("SELECT contenido, embedding FROM frio"):
+        np.testing.assert_array_equal(np.frombuffer(blob, dtype=np.float32), vector[contenido])
         revisados += 1
     assert revisados >= 40
 
