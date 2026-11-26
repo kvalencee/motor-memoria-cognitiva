@@ -15,3 +15,7 @@ resultados/disco_tiempo/db/
 resultados/disco_tiempo/crudos*.json
 resultados/disco_tiempo/*_rapido.*
 resultados/tokens_ram/cache/
+# Modelos, adaptadores y datos de entrenamiento: viven fuera del repo (tesia-modelos/)
+adaptadores/
+modelos/
+*.safetensors

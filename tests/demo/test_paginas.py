@@ -92,3 +92,23 @@ def test_consolidar_desde_las_dos_paginas(app):
     next(b for b in app.button if b.label == "Consolidar").click().run()
     _sin_errores(app)
     assert any("Consolidé" in m.markdown[0].value for m in app.chat_message)
+
+
+def _modelo_local_en_cache() -> bool:
+    from huggingface_hub import try_to_load_from_cache
+
+    from mmc.llm_local import MODELO_LOCAL_DEFECTO, mlx_disponible
+
+    return mlx_disponible() and isinstance(
+        try_to_load_from_cache(MODELO_LOCAL_DEFECTO, "config.json"), str
+    )
+
+
+@pytest.mark.slow
+@pytest.mark.skipif(not _modelo_local_en_cache(), reason="requiere mlx-lm y el modelo local")
+def test_el_chat_conversa_con_el_modelo_local(app):
+    app.segmented_control(key="chat_modelo").set_value("Modelo local").run()
+    app.chat_input[0].set_value("Hola, me llamo Kevin y vivo en Puebla").run()
+    _sin_errores(app)
+    assert [m.name for m in app.chat_message] == ["user", "assistant"]
+    assert any("Modelo local" in e.label for e in app.expander)

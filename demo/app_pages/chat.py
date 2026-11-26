@@ -15,6 +15,7 @@ from demo.grafo import grafo_a_html
 from demo.recursos import RUTA_DB, cargar_proveedor, crear_motor
 from mmc.agente import Agente, ErrorTurno, EventoMemoria, Turno
 from mmc.llm import ClienteGemini, ErrorLLM, clave_api_gemini
+from mmc.llm_local import adaptador_disponible, mlx_disponible
 from mmc.modelos import Hecho, Recuerdo
 from mmc.motor import MotorMemoria
 from mmc.visualizacion import construir_grafo_memoria
@@ -23,6 +24,22 @@ motor = crear_motor()
 chat = st.session_state.setdefault(
     "chat", {"mensajes": [], "ultimo_turno": None, "agente": None, "api_key": None}
 )
+
+GEMINI, LOCAL = "Gemini", "Modelo local"
+# El modelo local solo se ofrece si mlx-lm está instalado (Mac con Apple Silicon). Usa el
+# adaptador LoRA si ya se entrenó; si no, el modelo base.
+HAY_MODELO_LOCAL = mlx_disponible()
+
+
+@st.cache_resource
+def cargar_cliente_local():
+    from mmc.llm_local import ADAPTADOR_DEFECTO, ClienteLocal
+
+    return ClienteLocal(adaptador=ADAPTADOR_DEFECTO if adaptador_disponible() else None)
+
+
+def _modelo_elegido() -> str:
+    return st.session_state.get("chat_modelo") or GEMINI
 
 
 def _describir_evento(evento: EventoMemoria) -> None:
@@ -108,7 +125,7 @@ def _mostrar_proceso(turno: Turno) -> None:
 
     seleccionados = traza.seleccionados
     with st.expander(
-        f"Le pasó {_plural(len(seleccionados), 'recuerdo', 'recuerdos')} a Gemini "
+        f"Le pasó {_plural(len(seleccionados), 'recuerdo', 'recuerdos')} a {_modelo_elegido()} "
         f"(~{traza.tokens_usados} tokens)",
         icon=":material/send:",
         type="step",
@@ -146,7 +163,8 @@ def _mostrar_proceso(turno: Turno) -> None:
         else:
             st.caption("La memoria estaba vacía: respondió sin contexto.")
         st.caption(
-            "Es el contexto que recibió Gemini; qué parte usó para redactar la respuesta "
+            f"Es el contexto que recibió {_modelo_elegido()}; qué parte usó para redactar la "
+            "respuesta "
             "lo decide el modelo."
         )
 
@@ -213,28 +231,45 @@ with tab_chat:
     with col_chat, st.container(key=COLUMNA_FIJA):
         with st.container(horizontal=True, vertical_alignment="center"):
             st.subheader("Conversación", icon=":material/forum:", width="content")
-        if not api_key:
+            if HAY_MODELO_LOCAL:
+                st.segmented_control(
+                    "Modelo",
+                    [GEMINI, LOCAL],
+                    default=GEMINI,
+                    key="chat_modelo",
+                    label_visibility="collapsed",
+                    help="Modelo local: Qwen2.5-1.5B-Instruct (4 bits) con mlx-lm, en esta "
+                    "Mac, sin API key. La primera respuesta tarda mientras carga el modelo.",
+                )
+        usa_local = _modelo_elegido() == LOCAL
+        if not api_key and not usa_local:
             api_key = st.text_input(
                 "API key de Gemini",
                 type="password",
                 help="O define GEMINI_API_KEY antes de arrancar.",
             )
         caja_chat = st.container(height=520, border=True, key=CAJA_CHAT)
-        entrada = st.chat_input("Cuéntale algo al agente", disabled=not api_key)
+        entrada = st.chat_input("Cuéntale algo al agente", disabled=not (api_key or usa_local))
 
+    nombre_modelo = _modelo_elegido()
     if entrada:
+        if usa_local:
+            llm = cargar_cliente_local()
+        elif chat["agente"] is None or chat["api_key"] != api_key or chat.get("local"):
+            # La key o el modelo cambió: nuevo cliente, misma conversación.
+            llm = ClienteGemini(api_key=api_key)
+        else:
+            llm = chat["agente"].llm
         if chat["agente"] is None:
-            chat["agente"] = Agente(motor, ClienteGemini(api_key=api_key))
-        elif chat["api_key"] != api_key:
-            # La key cambió: nuevo cliente, misma conversación.
-            chat["agente"].llm = ClienteGemini(api_key=api_key)
-        chat["api_key"] = api_key
+            chat["agente"] = Agente(motor, llm)
+        chat["agente"].llm = llm
+        chat["api_key"], chat["local"] = api_key, usa_local
         try:
             with caja_chat, st.spinner("Pensando..."):
                 turno = chat["agente"].conversar(entrada)
         except ErrorTurno as error:
             with caja_chat:
-                st.error(f"Gemini no pudo responder: {error}", icon=":material/error:")
+                st.error(f"{nombre_modelo} no pudo responder: {error}", icon=":material/error:")
                 if any(e.resultado.guardado for e in error.eventos):
                     st.caption(
                         "Lo que dijiste sí quedó guardado (lo ves en el panel de memoria). "
@@ -243,7 +278,9 @@ with tab_chat:
             chat["ultimo_turno"] = Turno(respuesta="", eventos=error.eventos)
         except ErrorLLM as error:
             with caja_chat:
-                st.error(f"No se pudo consultar a Gemini: {error}", icon=":material/error:")
+                st.error(
+                    f"No se pudo consultar a {nombre_modelo}: {error}", icon=":material/error:"
+                )
         else:
             chat["mensajes"] += [("user", entrada), ("assistant", turno.respuesta)]
             chat["ultimo_turno"] = turno
@@ -252,7 +289,7 @@ with tab_chat:
         if not chat["mensajes"]:
             st.caption(
                 "Cuéntale quién eres, dónde vives o qué hiciste hoy, y luego pregúntale."
-                if api_key
+                if api_key or usa_local
                 else "Escribe tu API key de Gemini arriba para empezar."
             )
         for rol, texto in chat["mensajes"]:
