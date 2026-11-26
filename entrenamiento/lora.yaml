@@ -1,0 +1,22 @@
+# Hiperparámetros del QLoRA (mlx-lm). Ver docs/avance/modelo_propio.md.
+model: "mlx-community/Qwen2.5-1.5B-Instruct-4bit"
+train: true
+fine_tune_type: lora
+optimizer: adamw
+mask_prompt: true          # la pérdida solo cuenta la salida, no el prompt (que es largo)
+num_layers: 16             # las últimas 16 de 28 capas
+lora_parameters:
+  rank: 16
+  scale: 20.0
+  dropout: 0.05
+batch_size: 2
+grad_accumulation_steps: 4 # lote efectivo de 8, sin subir la RAM
+iters: 600
+learning_rate: 1.0e-4
+max_seq_length: 2048
+grad_checkpoint: true      # la Mac es compartida: menos RAM a cambio de algo de tiempo
+steps_per_report: 20
+steps_per_eval: 100
+val_batches: 40
+save_every: 100
+seed: 0

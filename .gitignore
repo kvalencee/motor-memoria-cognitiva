@@ -9,3 +9,7 @@ __pycache__/
 *.egg-info/
 build/
 dist/
+# Modelos, adaptadores y datos de entrenamiento: viven fuera del repo (tesia-modelos/)
+adaptadores/
+modelos/
+*.safetensors

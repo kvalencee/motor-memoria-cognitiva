@@ -16,13 +16,15 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "ruff>=0.6", "black>=24.0"]
+# Nuestro modelo local (Apple Silicon): Qwen2.5 + LoRA con mlx-lm.
+local = ["mlx-lm>=0.32"]
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["mmc", "baselines", "banco_pruebas", "demo"]
+packages = ["mmc", "baselines", "banco_pruebas", "demo", "entrenamiento"]
 
 [tool.black]
 line-length = 100
