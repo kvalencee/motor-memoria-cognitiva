@@ -396,3 +396,36 @@ def test_si_el_hecho_ya_empieza_con_su_atributo_no_se_repite():
     assert MotorMemoria.texto_a_vectorizar(
         "Ciudad donde vive: Monterrey", "hecho", "ciudad_usuario"
     ) == ("Ciudad donde vive: Monterrey")
+
+
+def test_las_opciones_de_ablacion_vienen_encendidas(proveedor_fake):
+    motor = _motor(proveedor_fake)
+
+    assert motor.reescribir_consulta and motor.vectorizar_atributo and motor.solo_vigentes
+
+
+def test_sin_reescribir_consulta_se_busca_la_pregunta_tal_cual(proveedor_fake):
+    motor = MotorMemoria(proveedor_fake, ruta_db=":memory:", reescribir_consulta=False)
+
+    traza = motor.recordar_con_traza("Hola, ¿cómo me llamo?")
+
+    assert traza.consulta_buscada == "Hola, ¿cómo me llamo?"
+
+
+def test_sin_vectorizar_atributo_el_hecho_se_vectoriza_solo_con_su_texto(proveedor_fake):
+    motor = MotorMemoria(proveedor_fake, ruta_db=":memory:", vectorizar_atributo=False)
+
+    motor.escribir("empezó a nadar", tipo="hecho", clave="deporte_usuario")
+
+    hecho = motor.semantica.obtener_vigente("deporte_usuario")
+    assert np.allclose(hecho.embedding, proveedor_fake.codificar("empezó a nadar"))
+
+
+def test_sin_solo_vigentes_la_busqueda_ve_las_versiones_superadas(proveedor_fake):
+    motor = MotorMemoria(proveedor_fake, ruta_db=":memory:", solo_vigentes=False)
+    motor.escribir("vive en CDMX", tipo="hecho", clave="ciudad_usuario", fecha=datetime(2024, 1, 1))
+    motor.escribir("vive en Monterrey", tipo="hecho", clave="ciudad_usuario")
+
+    recuerdos = motor.recordar("vive en", k=5)
+
+    assert {r.contenido for r in recuerdos} == {"vive en CDMX", "vive en Monterrey"}
