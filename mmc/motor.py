@@ -56,9 +56,19 @@ class MotorMemoria:
         dias_sin_uso: int = DIAS_SIN_USO_DEFECTO,
         peso_recencia: float = PESO_RECENCIA_DEFECTO,
         vida_media_dias: float = VIDA_MEDIA_DIAS_DEFECTO,
+        *,
+        reescribir_consulta: bool = True,
+        vectorizar_atributo: bool = True,
+        solo_vigentes: bool = True,
     ):
+        """`reescribir_consulta`, `vectorizar_atributo` y `solo_vigentes` existen para
+        medir cuánto aporta cada pieza (ablaciones) y por defecto están encendidas. Sin
+        `solo_vigentes`, la búsqueda también ve las versiones superadas de cada hecho."""
         self.embeddings = proveedor_embeddings
         self.llm = llm
+        self.reescribir_consulta = reescribir_consulta
+        self.vectorizar_atributo = vectorizar_atributo
+        self.solo_vigentes = solo_vigentes
         self._con = sqlite3.connect(ruta_db, check_same_thread=False)
         self._con.row_factory = sqlite3.Row
         self.episodica = AlmacenEpisodico(self._con)
@@ -114,7 +124,7 @@ class MotorMemoria:
         Un episodio se guarda si es novedoso (no repite otro) y, cuando el clasificador
         estimó su `utilidad`, si es útil; lo prioritario se guarda aunque parezca poco útil."""
         fecha = fecha or datetime.now()
-        embedding = self.embeddings.codificar(self.texto_a_vectorizar(contenido, tipo, clave))
+        embedding = self.embeddings.codificar(self._texto_para_vector(contenido, tipo, clave))
 
         if tipo == "hecho":
             if clave is None:
@@ -225,7 +235,7 @@ class MotorMemoria:
         Los candidatos se ordenan por puntaje: similitud + bono por frescura."""
         ahora = ahora or datetime.now()
         # Se busca con la pregunta en tercera persona, como están escritos los hechos.
-        consulta_buscada = a_tercera_persona(consulta)
+        consulta_buscada = a_tercera_persona(consulta) if self.reescribir_consulta else consulta
         embedding_consulta = self.embeddings.codificar_consulta(consulta_buscada)
 
         # Se consideran más que k por almacén, porque la frescura puede reordenarlos.
@@ -237,10 +247,10 @@ class MotorMemoria:
         superados: list[Hecho] = []
         if incluir_semantica:
             candidatos += self.semantica.buscar_por_similitud(
-                embedding_consulta, k=reserva, solo_vigentes=True
+                embedding_consulta, k=reserva, solo_vigentes=self.solo_vigentes
             )
             hechos_comparados = len(self.semantica.vigentes())
-            superados = self.semantica.superados()
+            superados = self.semantica.superados() if self.solo_vigentes else []
 
         puntuados = sorted(
             (
@@ -361,6 +371,11 @@ class MotorMemoria:
             return contenido  # ya empieza con su atributo ("Ciudad donde vive: …")
         return f"{etiqueta}: {contenido}"
 
+    def _texto_para_vector(self, contenido: str, tipo: str, clave: str | None) -> str:
+        if not self.vectorizar_atributo:
+            return contenido
+        return self.texto_a_vectorizar(contenido, tipo, clave)
+
     def _revectorizar_si_cambio_el_modelo(self) -> None:
         """Los vectores de dos modelos distintos no se pueden comparar (aunque midan lo
         mismo, como e5 y MiniLM con 384). Si la base se llenó con otro modelo, o con uno
@@ -368,7 +383,9 @@ class MotorMemoria:
         modelo = getattr(self.embeddings, "nombre_modelo", None)
         if modelo is None:
             return
-        modelo = f"{modelo}#v{VERSION_VECTORES}"
+        modelo = f"{modelo}#v{VERSION_VECTORES}" + (
+            "" if self.vectorizar_atributo else "-sin-atributo"
+        )
         self._con.execute("CREATE TABLE IF NOT EXISTS meta (clave TEXT PRIMARY KEY, valor TEXT)")
         fila = self._con.execute(
             "SELECT valor FROM meta WHERE clave = 'modelo_embeddings'"
@@ -377,7 +394,7 @@ class MotorMemoria:
             episodios = self.episodica.todos()
             hechos = self.semantica.todos()
             textos = [e.contenido for e in episodios] + [
-                self.texto_a_vectorizar(h.contenido, "hecho", h.clave) for h in hechos
+                self._texto_para_vector(h.contenido, "hecho", h.clave) for h in hechos
             ]
             if textos:
                 vectores = self.embeddings.codificar_lote(textos)

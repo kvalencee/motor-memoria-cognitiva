@@ -4,7 +4,12 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 
 from banco_pruebas.generador import Escenario
-from banco_pruebas.personas import EJEMPLOS, PreguntaPersona, cargar_memoria_ejemplo
+from banco_pruebas.personas import (
+    EJEMPLOS,
+    MemoriaEjemplo,
+    PreguntaPersona,
+    cargar_memoria_ejemplo,
+)
 from baselines.rag_vectorial import RAGVectorial
 from mmc.embeddings import ProveedorEmbeddings
 from mmc.motor import MotorMemoria
@@ -30,6 +35,8 @@ class ResultadoEvaluacion:
     acierto: bool
     tokens_usados: int
     obsoleto: bool = False  # lo recuperado incluye un dato que ya fue superado
+    # Qué pregunta del banco es ("persona: pregunta"); sus dos formas comparten este valor.
+    id_pregunta: str | None = None
 
 
 def ejecutar_escenario_mmc(
@@ -104,7 +111,11 @@ def _formas(persona) -> list[tuple[str, PreguntaPersona]]:
 
 
 def _resultado_persona(
-    sistema: str, texto_pregunta: str, pregunta: PreguntaPersona, recuperados: list[str]
+    sistema: str,
+    texto_pregunta: str,
+    pregunta: PreguntaPersona,
+    recuperados: list[str],
+    persona: str | None = None,
 ) -> ResultadoEvaluacion:
     texto = " ".join(recuperados).lower()
     return ResultadoEvaluacion(
@@ -114,6 +125,7 @@ def _resultado_persona(
         acierto=pregunta.esperada.lower() in texto,
         tokens_usados=sum(estimar_tokens(t) for t in recuperados),
         obsoleto=pregunta.obsoleta is not None and pregunta.obsoleta.lower() in texto,
+        id_pregunta=f"{persona}: {pregunta.pregunta}" if persona else None,
     )
 
 
@@ -121,32 +133,42 @@ def evaluar_personas_mmc(
     proveedor: ProveedorEmbeddings,
     k: int = 3,
     ahora: datetime | None = None,
+    personas: dict[str, MemoriaEjemplo] | None = None,
     **opciones_motor,
 ) -> list[ResultadoEvaluacion]:
-    """Carga cada persona de ejemplo en su propio motor y le hace sus preguntas."""
+    """Carga cada persona de ejemplo en su propio motor y le hace sus preguntas.
+    `personas` elige el banco (por defecto, las personas de `personas.py`)."""
     ahora = ahora or datetime.now()
     resultados: list[ResultadoEvaluacion] = []
-    for persona in EJEMPLOS.values():
+    for persona in (EJEMPLOS if personas is None else personas).values():
         motor = MotorMemoria(proveedor, ruta_db=":memory:", **opciones_motor)
         cargar_memoria_ejemplo(motor, persona, ahora=ahora)
         for texto, pregunta in _formas(persona):
             recuerdos = motor.recordar(texto, k=k, ahora=ahora)
             resultados.append(
-                _resultado_persona("mmc", texto, pregunta, [r.contenido for r in recuerdos])
+                _resultado_persona(
+                    "mmc", texto, pregunta, [r.contenido for r in recuerdos], persona.clave
+                )
             )
     return resultados
 
 
-def evaluar_personas_rag(proveedor: ProveedorEmbeddings, k: int = 3) -> list[ResultadoEvaluacion]:
+def evaluar_personas_rag(
+    proveedor: ProveedorEmbeddings,
+    k: int = 3,
+    personas: dict[str, MemoriaEjemplo] | None = None,
+) -> list[ResultadoEvaluacion]:
     """Lo mismo con el RAG plano: indexa todo lo que se dijo, incluidas las versiones
     viejas de cada dato, porque no sabe que fueron reemplazadas."""
     resultados: list[ResultadoEvaluacion] = []
-    for persona in EJEMPLOS.values():
+    for persona in (EJEMPLOS if personas is None else personas).values():
         rag = RAGVectorial(proveedor)
         for entrada in persona.entradas:
             rag.indexar_documento(entrada.contenido)
         for texto, pregunta in _formas(persona):
             resultados.append(
-                _resultado_persona("rag_vectorial", texto, pregunta, rag.recuperar(texto, k=k))
+                _resultado_persona(
+                    "rag_vectorial", texto, pregunta, rag.recuperar(texto, k=k), persona.clave
+                )
             )
     return resultados

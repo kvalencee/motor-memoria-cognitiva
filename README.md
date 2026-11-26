@@ -90,6 +90,13 @@ pytest -m slow          # incluye el modelo real de sentence-transformers
 python -m banco_pruebas.ejecutar_comparacion
 ```
 
+Para medir con personas que no se usaron para ajustar el motor (banco de validación, escrito a ciegas) y ver intervalos de confianza y ablaciones:
+
+```bash
+python -m banco_pruebas.ejecutar_comparacion --banco validacion
+python -m banco_pruebas.validacion        # guarda resultados/validacion/; ver docs/avance/validacion.md
+```
+
 ## Correr la demo
 
 ```bash

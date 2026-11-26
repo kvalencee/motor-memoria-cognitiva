@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import argparse
+
 from banco_pruebas.evaluador import (
     ejecutar_escenario_mmc,
     ejecutar_escenario_rag,
@@ -8,12 +10,31 @@ from banco_pruebas.evaluador import (
 )
 from banco_pruebas.generador import generar_escenario
 from banco_pruebas.metricas import tabla_comparativa
+from banco_pruebas.personas import EJEMPLOS, MemoriaEjemplo
+from banco_pruebas.personas_validacion import EJEMPLOS_VALIDACION
 from baselines.rag_vectorial import RAGVectorial
 from mmc.embeddings import ProveedorEmbeddings
 from mmc.motor import MotorMemoria
 
+# "original": las personas con que se ajustó el motor. "validacion": personas nuevas,
+# escritas a ciegas, que no se usan para ajustar nada (ver personas_validacion.py).
+BANCOS: dict[str, dict[str, MemoriaEjemplo]] = {
+    "original": EJEMPLOS,
+    "validacion": EJEMPLOS_VALIDACION,
+}
 
-def main() -> None:
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Compara MMC contra el RAG vectorial.")
+    parser.add_argument(
+        "--banco",
+        choices=sorted(BANCOS),
+        default="original",
+        help="banco de personas a correr (por defecto, el original)",
+    )
+    args = parser.parse_args(argv)
+    personas = BANCOS[args.banco]
+
     print("Generando escenario de 30 días (semilla fija)...")
     escenario = generar_escenario()
 
@@ -34,8 +55,19 @@ def main() -> None:
     print(tabla_comparativa(resultados_mmc, resultados_rag))
 
     print()
-    print("Personas de ejemplo (6 meses de memoria; cada pregunta en 3.ª y 1.ª persona; top 3)")
-    print(tabla_comparativa(evaluar_personas_mmc(proveedor), evaluar_personas_rag(proveedor)))
+    if args.banco == "original":
+        print("Personas de ejemplo (6 meses de memoria; cada pregunta en 3.ª y 1.ª persona; top 3)")
+    else:
+        print(
+            "Banco de validación (personas nuevas, a ciegas; cada pregunta directa y "
+            "parafraseada; top 3)"
+        )
+    print(
+        tabla_comparativa(
+            evaluar_personas_mmc(proveedor, personas=personas),
+            evaluar_personas_rag(proveedor, personas=personas),
+        )
+    )
 
 
 if __name__ == "__main__":
