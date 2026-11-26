@@ -4,8 +4,6 @@ import sqlite3
 from datetime import datetime
 from typing import Any
 
-import numpy as np
-
 from mmc.almacenes.episodica import AlmacenEpisodico
 from mmc.almacenes.frio import AlmacenFrio
 from mmc.almacenes.semantica import AlmacenSemantico
@@ -17,7 +15,7 @@ from mmc.consolidacion.patrones import (
 )
 from mmc.consulta import a_tercera_persona
 from mmc.controlador.claves import etiqueta_de_clave, normalizar_clave
-from mmc.controlador.saliencia import UTILIDAD_MINIMA, calcular_saliencia
+from mmc.controlador.saliencia import UTILIDAD_MINIMA, ResultadoSaliencia, calcular_prioridad
 from mmc.embeddings import SIN_CALIBRAR, ProveedorEmbeddings
 from mmc.modelos import (
     CandidatoRecuperado,
@@ -30,7 +28,7 @@ from mmc.modelos import (
     TrazaRecuperacion,
 )
 from mmc.olvido.retencion import DIAS_SIN_USO_DEFECTO, identificar_candidatos_olvido
-from mmc.utilidades import estimar_tokens, similitud_coseno
+from mmc.utilidades import estimar_tokens
 
 # Bono por frescura al ordenar recuerdos: un episodio de hoy suma PESO_RECENCIA a su
 # similitud, uno de hace VIDA_MEDIA_DIAS la mitad, y así. Los hechos vigentes cuentan como
@@ -97,7 +95,7 @@ class MotorMemoria:
         confianza: float = 1.0,
         utilidad: float | None = None,
     ) -> ResultadoEscritura:
-        return self.escribir_con_traza(
+        return self._escribir(
             contenido,
             tipo=tipo,
             clave=clave,
@@ -105,6 +103,7 @@ class MotorMemoria:
             fuente=fuente,
             confianza=confianza,
             utilidad=utilidad,
+            con_comparaciones=False,
         ).resultado
 
     def escribir_con_traza(
@@ -123,6 +122,31 @@ class MotorMemoria:
 
         Un episodio se guarda si es novedoso (no repite otro) y, cuando el clasificador
         estimó su `utilidad`, si es útil; lo prioritario se guarda aunque parezca poco útil."""
+        return self._escribir(
+            contenido,
+            tipo=tipo,
+            clave=clave,
+            fecha=fecha,
+            fuente=fuente,
+            confianza=confianza,
+            utilidad=utilidad,
+            con_comparaciones=True,
+        )
+
+    def _escribir(
+        self,
+        contenido: str,
+        *,
+        tipo: str,
+        clave: str | None,
+        fecha: datetime | None,
+        fuente: str,
+        confianza: float,
+        utilidad: float | None,
+        con_comparaciones: bool,
+    ) -> TrazaEscritura:
+        """`escribir` no necesita la lista de comparaciones (una por episodio), solo la
+        similitud máxima; la traza sí la arma."""
         fecha = fecha or datetime.now()
         embedding = self.embeddings.codificar(self._texto_para_vector(contenido, tipo, clave))
 
@@ -157,14 +181,19 @@ class MotorMemoria:
         if tipo != "episodio":
             raise ValueError(f"tipo desconocido: {tipo!r} (use 'episodio' o 'hecho')")
 
-        guardados = [e for e in self.episodica.todos() if e.embedding is not None]
-        existentes = [np.asarray(e.embedding, dtype=np.float32) for e in guardados]
-        comparaciones = sorted(
-            ((e, similitud_coseno(embedding, v)) for e, v in zip(guardados, existentes)),
-            key=lambda par: par[1],
-            reverse=True,
+        # Novedad = 1 − similitud con el episodio más parecido (como `calcular_novedad`),
+        # calculada sobre la matriz de vectores en memoria.
+        comparaciones = (
+            self.episodica.buscar_por_similitud(embedding, k=self.episodica.contar())
+            if con_comparaciones
+            else []
         )
-        saliencia = calcular_saliencia(embedding, existentes, texto=contenido, utilidad=utilidad)
+        maxima = self.episodica.maxima_similitud(embedding)
+        saliencia = ResultadoSaliencia(
+            novedad=1.0 if maxima is None else 1.0 - maxima,
+            utilidad=utilidad,
+            prioridad=calcular_prioridad(contenido),
+        )
         if saliencia.novedad < self.umbral_saliencia:
             motivo = "saliencia por debajo del umbral"
         elif saliencia.prioridad > 0:
@@ -249,8 +278,8 @@ class MotorMemoria:
             candidatos += self.semantica.buscar_por_similitud(
                 embedding_consulta, k=reserva, solo_vigentes=self.solo_vigentes
             )
-            hechos_comparados = len(self.semantica.vigentes())
-            superados = self.semantica.superados() if self.solo_vigentes else []
+            hechos_comparados = self.semantica.contar_vigentes()
+            superados = self.semantica.superados(con_embedding=False) if self.solo_vigentes else []
 
         puntuados = sorted(
             (
@@ -292,7 +321,7 @@ class MotorMemoria:
             consulta=consulta,
             consulta_buscada=consulta_buscada,
             candidatos=evaluados,
-            episodios_comparados=len(self.episodica.todos()),
+            episodios_comparados=self.episodica.contar(),
             hechos_comparados=hechos_comparados,
             hechos_superados_omitidos=superados,
             tokens_usados=tokens_usados,

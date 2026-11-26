@@ -5,8 +5,8 @@ from datetime import datetime
 
 import numpy as np
 
+from mmc.almacenes.vectores import IndiceVectores
 from mmc.modelos import Episodio
-from mmc.utilidades import similitud_coseno
 
 _CREAR_TABLA = """
 CREATE TABLE IF NOT EXISTS episodios (
@@ -55,10 +55,12 @@ class AlmacenEpisodico:
         self._con = conexion
         self._con.executescript(_CREAR_TABLA)
         self._con.commit()
+        # Vectores en memoria para buscar; el orden de desempate es el de `todos()`.
+        self._indice = IndiceVectores(conexion, "episodios", orden="fecha, rowid")
 
     def agregar(self, episodio: Episodio) -> None:
         ultimo_acceso = episodio.ultimo_acceso or episodio.fecha
-        self._con.execute(
+        cursor = self._con.execute(
             """INSERT INTO episodios
                (id, contenido, fecha, fuente, confianza, embedding, ultimo_acceso, veces_accedido)
                VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
@@ -74,6 +76,9 @@ class AlmacenEpisodico:
             ),
         )
         self._con.commit()
+        self._indice.agregar(
+            episodio.id, (episodio.fecha.isoformat(), cursor.lastrowid), episodio.embedding
+        )
 
     def obtener(self, id: str) -> Episodio | None:
         fila = self._con.execute("SELECT * FROM episodios WHERE id = ?", (id,)).fetchone()
@@ -83,16 +88,30 @@ class AlmacenEpisodico:
         filas = self._con.execute("SELECT * FROM episodios ORDER BY fecha").fetchall()
         return [_fila_a_episodio(f) for f in filas]
 
+    def contar(self) -> int:
+        return self._indice.contar_filas()
+
     def buscar_por_similitud(
         self, embedding_consulta: np.ndarray, k: int = 5
     ) -> list[tuple[Episodio, float]]:
-        candidatos = [e for e in self.todos() if e.embedding is not None]
-        puntuados = [
-            (e, similitud_coseno(embedding_consulta, np.asarray(e.embedding, dtype=np.float32)))
-            for e in candidatos
-        ]
-        puntuados.sort(key=lambda par: par[1], reverse=True)
-        return puntuados[:k]
+        """Los k episodios más parecidos, de mayor a menor similitud coseno. Solo se
+        leen de la base los k elegidos."""
+        mejores = self._indice.mejores(embedding_consulta, k)
+        episodios = self._leer([id for id, _ in mejores])
+        return [(e, s) for e, (_, s) in zip(episodios, mejores)]
+
+    def maxima_similitud(self, embedding: np.ndarray) -> float | None:
+        """Similitud con el episodio más parecido (None si no hay episodios con vector)."""
+        return self._indice.maxima_similitud(embedding)
+
+    def _leer(self, ids: list[str]) -> list[Episodio]:
+        """Los episodios con esos ids, en el mismo orden."""
+        if not ids:
+            return []
+        marcas = ", ".join("?" * len(ids))
+        filas = self._con.execute(f"SELECT * FROM episodios WHERE id IN ({marcas})", ids)
+        por_id = {f["id"]: _fila_a_episodio(f) for f in filas}
+        return [por_id[id] for id in ids]
 
     def marcar_acceso(self, id: str, ahora: datetime | None = None) -> None:
         ahora = ahora or datetime.now()
@@ -105,17 +124,21 @@ class AlmacenEpisodico:
         self._con.commit()
 
     def eliminar(self, id: str) -> None:
-        self._con.execute("DELETE FROM episodios WHERE id = ?", (id,))
+        cursor = self._con.execute("DELETE FROM episodios WHERE id = ?", (id,))
         self._con.commit()
+        if cursor.rowcount:
+            self._indice.quitar(id)
 
     def actualizar_embedding(self, id: str, embedding: list[float]) -> None:
         self._con.execute(
             "UPDATE episodios SET embedding = ? WHERE id = ?", (_codificar_embedding(embedding), id)
         )
+        self._indice.invalidar()
 
     def vaciar(self) -> None:
         self._con.execute("DELETE FROM episodios")
         self._con.commit()
+        self._indice.invalidar()
 
     def no_usados_desde(self, fecha_corte: datetime) -> list[Episodio]:
         filas = self._con.execute(

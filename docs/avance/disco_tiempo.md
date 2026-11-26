@@ -117,3 +117,34 @@ Mejoras posibles en MMC (no hechas aquí, para no cambiar su comportamiento): le
 - `baselines/rag_vectorial.py`: parámetro opcional `ruta_db`; sin él, todo funciona igual que antes (en RAM). Se agregaron `__len__` y `cerrar()`.
 - `banco_pruebas/generador.py`: `generar_recuerdos(n, semilla, dias, proporcion_hechos)`; `generar_escenario` no cambió.
 - `banco_pruebas/rendimiento.py`: el script. En `mmc/` no se cambió nada; el script usa la conexión interna `motor._con` solo para `VACUUM` y `dbstat`.
+
+## Optimización de la búsqueda
+
+Se aplicaron las mejoras de arriba al camino de búsqueda y al filtro de novedad, sin tocar el puntaje (similitud, frescura, versiones) ni qué se guarda. Medido otra vez con `python -m banco_pruebas.rendimiento` (mismos vectores en caché, misma configuración), sin el modelo:
+
+| N | Búsqueda MMC antes (ms, mediana / p95) | Después | Escritura de episodio antes (ms, mediana / p95) | Después |
+|---:|---:|---:|---:|---:|
+| 1 000 | 20.7 / 22.4 | 0.91 / 3.6 | 13.4 / 14.5 | 0.19 / 0.37 |
+| 10 000 | 228 / 305 | 3.8 / 5.0 | 158 / 228 | 0.19 / 0.22 |
+| 50 000 | 1 406 / 1 480 | 18.3 / 19.4 | 884 / 925 | 1.05 / 1.10 |
+
+Con N = 50 000 la búsqueda de MMC baja 77 veces y queda por debajo del RAG en SQLite (136 ms) y del RAG en RAM (75 ms), que siguen con su ciclo de Python. MMC tras olvido: 169 → 16 ms. Memoria pico de Python en una búsqueda (`tracemalloc`) con N = 50 000: 731 MB → 6 MB.
+
+**RAM** (`python -m banco_pruebas.consumo --ram --tamanos 1000 10000 50000`, vectores sintéticos; detalle en `resultados/tokens_ram/ram.csv`), N = 50 000:
+
+| | Antes | Después |
+|---|---:|---:|
+| Huella pico al buscar, sobre el modelo (memoria / archivo) | 997 / 858 MB | 304 / 215 MB |
+| Python al buscar (`tracemalloc`) | 706 MB | 171 MB |
+| Búsqueda en ese script (ms/consulta) | 1 475 | 26 |
+
+Lo que queda del pico es armar la caché en la primera búsqueda (los BLOB leídos más la matriz, ~77 MB cada uno); las búsquedas siguientes casi no piden memoria. El RAG en RAM se mantiene en ~80 MB. Las medidas de RSS de ese script son ruidosas (otro proceso corría a la vez).
+
+**Qué cambió.**
+- `mmc/almacenes/vectores.py` (nuevo): `IndiceVectores`, una caché por almacén con la matriz float32 (N × 384) armada directo de los BLOB con `np.frombuffer`, las normas, los ids y el orden de la tabla. La similitud de todos sale de un producto matriz-vector; el top-k se toma con `np.partition` y solo se ordenan los que llegan al corte.
+- Coherencia: el almacén actualiza la caché al agregar (episodio o hecho), al marcar un hecho como superado y al borrar (así se entera de lo que pasa al almacén frío, que se borra de su tabla con `eliminar`); `actualizar_embedding` (incluido el recálculo de vectores por cambio de modelo) y `vaciar` la invalidan y se rearma en la siguiente búsqueda. Si la tabla cambió por otro lado (otra conexión, vía `PRAGMA data_version`, o filas agregadas o borradas sin pasar por el almacén, vía `COUNT(*)`), también se rearma.
+- Resultados idénticos: la matriz solo preselecciona. Los candidatos que quedan a menos de 1e-4 del corte se recalculan uno por uno con `similitud_coseno`, así que ids, orden, empates y puntajes son bit a bit los de antes (esto importa: con umbral de novedad 0, un redondeo de 1e-7 en un texto repetido cambiaba qué se guardaba). Solo se leen de la base los k recuerdos elegidos.
+- `recordar_con_traza`: cuenta episodios y hechos vigentes con `SELECT COUNT(*)` y lee los superados sin su vector.
+- Filtro de novedad: `escribir` usa la similitud máxima de la matriz; solo `escribir_con_traza` arma la lista completa de comparaciones (la usa la demo).
+- Costo: la caché ocupa en RAM lo que los vectores (~77 MB con 50 000), igual que un RAG en memoria.
+- Equivalencia comprobada: `ejecutar_comparacion` da exactamente lo mismo en el banco de personas (MMC 100 % / RAG 80.6 %, 0 % / 48.4 % con dato viejo, 36.6 / 38.8 tokens) y en el de validación (81.9 % / 76.6 %, 0 % / 34.0 %); `tests/almacenes/test_vectores.py` compara contra la implementación de antes con vectores repetidos, múltiplos, ceros, sin vector, fechas empatadas, borrados y recálculos. El disco y los episodios guardados en `rendimiento` no cambiaron.
