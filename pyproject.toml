@@ -16,6 +16,8 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "ruff>=0.6", "black>=24.0"]
+# Gráficas de banco_pruebas.consumo (sin matplotlib solo se escriben CSV y JSON).
+graficas = ["matplotlib>=3.8"]
 
 [build-system]
 requires = ["hatchling"]
