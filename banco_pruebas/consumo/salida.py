@@ -6,7 +6,7 @@ import csv
 import json
 from pathlib import Path
 
-from banco_pruebas.consumo.tokens import ENFOQUES, ResultadoTokens
+from banco_pruebas.consumo.tokens import ENFOQUES, RegistroTurno, ResultadoTokens
 
 NOMBRES = {"mmc": "MMC", "rag": "RAG plano", "sin_memoria": "Sin memoria"}
 
@@ -61,15 +61,15 @@ def tabla_desglose(resumen: dict) -> str:
 COLUMNAS_RAM = (
     "sistema",
     "n",
+    "huella_modelo_mb",
+    "huella_datos_mb",
+    "huella_pico_busqueda_sobre_modelo_mb",
     "modelo_mb",
     "datos_mb",
-    "rss_carga_mb",
-    "pico_busqueda_mb",
-    "pico_busqueda_sobre_modelo_mb",
     "py_carga_mb",
     "py_pico_busqueda_mb",
+    "sqlite_mb",
     "t_busqueda_ms",
-    "archivo_db_mb",
 )
 
 
@@ -161,10 +161,12 @@ def _graficar_ram(filas_ram: list[dict], carpeta: Path) -> list[Path]:
     for sistema in dict.fromkeys(f["sistema"] for f in filas_ram if f.get("datos_mb") is not None):
         filas = sorted((f for f in filas_ram if f["sistema"] == sistema), key=lambda f: f["n"])
         n = [f["n"] for f in filas]
-        eje.plot(n, [f["datos_mb"] for f in filas], marker="o", label=f"{sistema}: datos")
+        datos = "huella_datos_mb" if filas[0].get("huella_datos_mb") is not None else "datos_mb"
+        pico = datos.replace("datos_mb", "pico_busqueda_sobre_modelo_mb")
+        eje.plot(n, [f[datos] for f in filas], marker="o", label=f"{sistema}: datos")
         eje.plot(
             n,
-            [f["pico_busqueda_sobre_modelo_mb"] for f in filas],
+            [f[pico] for f in filas],
             marker="x",
             ls="--",
             label=f"{sistema}: pico al buscar",
@@ -177,3 +179,24 @@ def _graficar_ram(filas_ram: list[dict], carpeta: Path) -> list[Path]:
     figura.savefig(ruta, dpi=120)
     plt.close(figura)
     return [ruta]
+
+
+def graficar_desde_archivos(carpeta: Path) -> list[Path]:
+    """Vuelve a dibujar las gráficas con los CSV/JSON ya guardados, sin medir otra vez."""
+    rutas: list[Path] = []
+    ruta_tokens = carpeta / "tokens_por_turno.csv"
+    if ruta_tokens.exists():
+        resultado = ResultadoTokens(tokenizador="", k=0, turnos=0)
+        with ruta_tokens.open(encoding="utf-8") as archivo:
+            for fila in csv.DictReader(archivo):
+                datos = {
+                    clave: (valor if clave in ("persona", "tipo", "enfoque") else int(valor))
+                    for clave, valor in fila.items()
+                }
+                resultado.registros.append(RegistroTurno(**datos))
+        rutas += _graficar_tokens(resultado, carpeta)
+    ruta_ram = carpeta / "ram.json"
+    if ruta_ram.exists():
+        mediciones = json.loads(ruta_ram.read_text(encoding="utf-8"))["mediciones"]
+        rutas += _graficar_ram(mediciones, carpeta)
+    return rutas

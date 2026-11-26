@@ -63,10 +63,87 @@ def rss_pico() -> int:
     return pico if sys.platform == "darwin" else pico * 1024
 
 
+_CAMPOS_RUSAGE_V4 = (
+    "user_time",
+    "system_time",
+    "pkg_idle_wkups",
+    "interrupt_wkups",
+    "pageins",
+    "wired_size",
+    "resident_size",
+    "phys_footprint",
+    "proc_start_abstime",
+    "proc_exit_abstime",
+    "child_user_time",
+    "child_system_time",
+    "child_pkg_idle_wkups",
+    "child_interrupt_wkups",
+    "child_pageins",
+    "child_elapsed_abstime",
+    "diskio_bytesread",
+    "diskio_byteswritten",
+    "qos_default",
+    "qos_maintenance",
+    "qos_background",
+    "qos_utility",
+    "qos_legacy",
+    "qos_user_initiated",
+    "qos_user_interactive",
+    "billed_system_time",
+    "serviced_system_time",
+    "logical_writes",
+    "lifetime_max_phys_footprint",
+    "instructions",
+    "cycles",
+    "billed_energy",
+    "serviced_energy",
+    "interval_max_phys_footprint",
+    "runnable_time",
+)
+
+
+def huella_macos() -> tuple[int, int] | None:
+    """(huella física actual, máxima de toda la vida del proceso) en bytes, de
+    `proc_pid_rusage` (la "Memoria" del Monitor de Actividad). A diferencia de la RSS,
+    cuenta también lo comprimido y lo mandado a swap, así que no baja cuando la Mac está
+    corta de memoria. None fuera de macOS."""
+    if sys.platform != "darwin":
+        return None
+    import ctypes
+
+    # Campos de rusage_info_v4 (sys/resource.h), en orden: v2 + v3 + v4.
+    campos = [("uuid", ctypes.c_uint8 * 16)] + [
+        (nombre, ctypes.c_uint64) for nombre in _CAMPOS_RUSAGE_V4
+    ]
+
+    class RusageInfoV4(ctypes.Structure):
+        _fields_ = campos
+
+    try:
+        libproc = ctypes.CDLL("/usr/lib/libproc.dylib")
+        info = RusageInfoV4()
+        if libproc.proc_pid_rusage(os.getpid(), 4, ctypes.byref(info)) != 0:
+            return None
+    except OSError:
+        return None
+    return info.phys_footprint, info.lifetime_max_phys_footprint
+
+
 def _punto() -> dict:
     gc.collect()
     actual = rss_actual()
-    return {"rss_mb": None if actual is None else actual / MB, "pico_mb": rss_pico() / MB}
+    punto = {"rss_mb": None if actual is None else actual / MB, "pico_mb": rss_pico() / MB}
+    huella = huella_macos()
+    if huella is not None:
+        punto["huella_mb"], punto["huella_pico_mb"] = huella[0] / MB, huella[1] / MB
+    return punto
+
+
+def bytes_sqlite(conexion) -> int:
+    """Lo que ocupa la base (páginas x tamaño de página). Con ':memory:' todo eso está en
+    RAM; con archivo, en disco (en RAM solo queda la caché de páginas, 2 MiB por defecto)."""
+    paginas = conexion.execute("PRAGMA page_count").fetchone()[0]
+    return paginas * conexion.execute("PRAGMA page_size").fetchone()[0]
 
 
 # --------------------------------------------------------------------- datos
@@ -340,6 +417,8 @@ def medir_configuracion(
         memoria = _cargar(sistema, n, proveedor, lotes, textos, carpeta)
         resultado["t_carga_s"] = round(time.perf_counter() - inicio, 2)
         puntos["carga"] = _punto()
+        if sistema.startswith("mmc"):
+            resultado["sqlite_mb"] = bytes_sqlite(memoria._con) / MB
         if trazar:
             actual, pico = tracemalloc.get_traced_memory()
             resultado["py_carga_mb"] = actual / MB
@@ -381,6 +460,9 @@ def derivar(resultado: dict) -> dict:
     def resta(a, b):
         return None if a is None or b is None else round(a - b, 1)
 
+    def huella(nombre, campo="huella_mb"):
+        return p.get(nombre, {}).get(campo)
+
     fila = {
         "sistema": resultado["sistema"],
         "n": resultado["n"],
@@ -390,6 +472,11 @@ def derivar(resultado: dict) -> dict:
         "importes_mb": resta(rss("importes"), rss("inicio")),
         "modelo_mb": resta(rss("modelo"), rss("inicio")),  # (a)
         "rss_modelo_mb": round(rss("modelo"), 1) if rss("modelo") else None,
+        # Huella física (macOS): no baja cuando el sistema comprime o manda a swap.
+        "huella_modelo_mb": resta(huella("modelo"), huella("inicio")),  # (a)
+        # Cuánto subió la huella al cargar el modelo por encima de donde quedó: si una fase
+        # posterior no supera este pico, su "pico sobre el modelo" es solo una cota inferior.
+        "huella_pico_modelo_extra_mb": resta(huella("modelo", "huella_pico_mb"), huella("modelo")),
     }
     if "carga" in p:
         fila.update(
@@ -403,6 +490,10 @@ def derivar(resultado: dict) -> dict:
                 "t_carga_s": resultado.get("t_carga_s"),
                 "t_busqueda_ms": resultado.get("t_busqueda_ms"),
                 "vectores_crudos_mb": round(resultado["n"] * DIMENSION * 4 / MB, 1),
+                "huella_datos_mb": resta(huella("carga"), huella("modelo")),  # (b)
+                "huella_pico_busqueda_sobre_modelo_mb": resta(
+                    huella("busqueda", "huella_pico_mb"), huella("modelo")
+                ),
             }
         )
     if "escritura" in p:
@@ -410,9 +501,16 @@ def derivar(resultado: dict) -> dict:
         fila["t_escritura_ms"] = resultado.get("t_escritura_ms")
     if "llm_cargado" in p:
         fila["llm_mb"] = resta(rss("llm_cargado"), rss("modelo"))  # (c)
+        fila["huella_llm_mb"] = resta(huella("llm_cargado"), huella("modelo"))
         fila["pico_llm_generar_mb"] = round(p["llm_generar"]["pico_mb"], 1)
         fila["t_generar_s"] = resultado.get("t_generar_s")
-    for clave in ("py_carga_mb", "py_pico_carga_mb", "py_pico_busqueda_mb", "archivo_db_mb"):
+    for clave in (
+        "py_carga_mb",
+        "py_pico_carga_mb",
+        "py_pico_busqueda_mb",
+        "archivo_db_mb",
+        "sqlite_mb",
+    ):
         if clave in resultado:
             fila[clave] = round(resultado[clave], 1)
     return fila

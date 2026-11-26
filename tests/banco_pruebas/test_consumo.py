@@ -138,6 +138,9 @@ def test_script_rapido_escribe_resultados(tmp_path, capsys):
     assert (tmp_path / "tokens_por_turno.csv").exists()
     assert "MMC + clasificador" in capsys.readouterr().out
 
+    main(["--graficas", "--salida", str(tmp_path)])  # sin matplotlib, solo avisa
+    capsys.readouterr()
+
 
 def test_ram_en_subproceso_con_embeddings_falsos(tmp_path):
     filas = ram.medir_ram(
@@ -153,3 +156,19 @@ def test_ram_en_subproceso_con_embeddings_falsos(tmp_path):
     assert [f["sistema"] for f in filas] == ["modelo", "rag"]
     assert filas[1]["datos_mb"] is not None
     assert (tmp_path / "ram.csv").exists()
+
+
+def test_huella_macos_sube_al_reservar_memoria():
+    import sys
+
+    import numpy as np
+
+    if sys.platform != "darwin":
+        assert ram.huella_macos() is None
+        return
+    antes = ram.huella_macos()[0]
+    bloque = np.ones(20_000_000)  # 160 MB
+    despues = ram.huella_macos()[0]
+    del bloque
+
+    assert despues - antes > 100 * 2**20

@@ -4,6 +4,7 @@
     python -m banco_pruebas.consumo --tokens        # solo tokens (50, 200 y 500 turnos)
     python -m banco_pruebas.consumo --ram --tamanos 100 1000 10000 50000
     python -m banco_pruebas.consumo --rapido        # tamaños chicos, para probar
+    python -m banco_pruebas.consumo --graficas      # redibuja las PNG con lo ya guardado
     python -m banco_pruebas.consumo --ram --llm paquete.modulo:fabrica   # + LLM local
 
 Resultados en resultados/tokens_ram/ (CSV, JSON y PNG si hay matplotlib)."""
@@ -52,8 +53,11 @@ def _argumentos(argv=None) -> argparse.Namespace:
     p.add_argument("--sin-tracemalloc", action="store_true", help="no hacer la corrida trazada")
     p.add_argument("--llm", help="RAM del LLM local: 'paquete.modulo:fabrica' -> ClienteLLM")
     p.add_argument("--salida", default="resultados/tokens_ram")
+    p.add_argument(
+        "--graficas", action="store_true", help="solo redibujar las gráficas con lo ya guardado"
+    )
     args = p.parse_args(argv)
-    if not args.tokens and not args.ram:
+    if not args.tokens and not args.ram and not args.graficas:
         args.tokens = args.ram = True
     return args
 
@@ -127,6 +131,12 @@ def _correr_ram(args, carpeta: Path) -> None:
 def main(argv=None) -> None:
     args = _argumentos(argv)
     carpeta = Path(args.salida)
+    if args.graficas:
+        rutas = salida.graficar_desde_archivos(carpeta)
+        for ruta in rutas:
+            print(f"  -> {ruta}")
+        if not rutas:
+            print("No se dibujó nada: falta matplotlib o no hay resultados en", carpeta)
     if args.tokens:
         _correr_tokens(args, carpeta)
     if args.ram:
