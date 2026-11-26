@@ -62,7 +62,7 @@ _HTML = """
 _CSS = """
 .flujo {
   font-family: var(--st-font, sans-serif);
-  color: var(--st-text-color, #e5e7eb);
+  color: var(--st-text-color, #13212E);
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -73,33 +73,34 @@ button {
   font: inherit;
   font-size: 0.9rem;
   color: inherit;
-  background: var(--st-secondary-background-color, #151a28);
-  border: 1px solid var(--st-border-color, #262d40);
+  background: var(--st-secondary-background-color, #ECE7DC);
+  border: 1px solid var(--st-border-color, #D9D2C3);
   border-radius: var(--st-button-radius, 0.5rem);
   padding: 0.35rem 0.9rem;
   cursor: pointer;
 }
-button:hover:not(:disabled) { border-color: var(--st-primary-color, #7c8cff); }
+button:hover:not(:disabled) { border-color: var(--st-primary-color, #94540F); }
 button:disabled { opacity: 0.4; cursor: default; }
-button.principal { background: var(--st-primary-color, #7c8cff); color: #0d0f17; border-color: transparent; }
-button.activo { border-color: var(--st-primary-color, #7c8cff); color: var(--st-primary-color, #7c8cff); }
+button.principal { background: var(--st-primary-color, #94540F); color: #FFFDF8; border-color: transparent; }
+button.activo { border-color: var(--st-primary-color, #94540F); color: var(--st-primary-color, #94540F); }
 .progreso { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.85rem; }
-.progreso-fondo { height: 6px; border-radius: 3px; background: var(--st-border-color, #262d40); }
+.progreso-fondo { height: 6px; border-radius: 3px; background: var(--st-border-color, #D9D2C3); }
 .progreso-barra {
   height: 100%;
   border-radius: 3px;
-  background: var(--st-primary-color, #7c8cff);
+  background: var(--st-primary-color, #94540F);
   transition: width 0.3s ease;
 }
 .explicacion {
-  border: 1px solid var(--st-border-color, #262d40);
+  background: #FFFDF8;
+  border: 1px solid var(--st-border-color, #D9D2C3);
   border-radius: var(--st-base-radius, 0.6rem);
   padding: 0.8rem 1rem;
 }
 .titulo { font-weight: 600; margin-bottom: 0.35rem; }
-.texto, .nota, .ayuda, .aviso { font-size: 0.88rem; color: var(--st-gray-text-color, #9ca3af); }
+.texto, .nota, .ayuda, .aviso { font-size: 0.88rem; color: var(--st-gray-text-color, #5D6874); }
 .nota:empty { display: none; }
-.nota { margin-top: 0.5rem; color: var(--st-orange-text-color, #fbbf24); }
+.nota { margin-top: 0.5rem; color: var(--st-orange-text-color, #94540F); }
 .diagrama { display: flex; justify-content: center; }
 .diagrama svg { max-width: 100%; height: auto; }
 .diagrama g.node { cursor: pointer; }
@@ -119,7 +120,20 @@ function cargarMermaid() {
   if (!mermaidCargado) {
     mermaidCargado = import(MERMAID).then((modulo) => {
       const mermaid = modulo.default
-      mermaid.initialize({ startOnLoad: false, theme: "dark", securityLevel: "strict" })
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: "base",
+        securityLevel: "strict",
+        themeVariables: {
+          fontFamily: "IBM Plex Sans, -apple-system, sans-serif",
+          background: "transparent",
+          primaryColor: "#FFFDF8",
+          primaryBorderColor: "#D9D2C3",
+          primaryTextColor: "#13212E",
+          lineColor: "#A3ACB5",
+          edgeLabelBackground: "#F6F4EF",
+        },
+      })
       return mermaid
     })
   }
@@ -137,10 +151,10 @@ function definicionEnPaso(base, pasos, paso) {
   if (nodos.length) lineas.push(`    class ${nodos.join(",")} recorrido`)
   lineas.push(`    class ${actual.nodo} actual`)
   if (flujos.length) {
-    lineas.push(`    linkStyle ${flujos.join(",")} stroke:#7c8cff,stroke-width:2px,color:#c7d2fe`)
+    lineas.push(`    linkStyle ${flujos.join(",")} stroke:#2F5F8A,stroke-width:2px,color:#2F5F8A`)
   }
   if (actual.flujos.length) {
-    lineas.push(`    linkStyle ${actual.flujos.join(",")} stroke:#fbbf24,stroke-width:3px,color:#fbbf24`)
+    lineas.push(`    linkStyle ${actual.flujos.join(",")} stroke:#E8A33D,stroke-width:4px,color:#94540F`)
   }
   return lineas.join("\\n") + "\\n"
 }

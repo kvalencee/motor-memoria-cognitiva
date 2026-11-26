@@ -97,11 +97,11 @@ export GEMINI_API_KEY="tu-api-key"   # se saca gratis en https://aistudio.google
 streamlit run demo/app.py
 ```
 
-La página "Chat con Gemini" necesita la API key (también se puede pegar en la barra lateral). La página "Cerebro sin LLM" no usa ningún LLM y funciona sin ella.
+La página "Chat con un agente" usa Gemini y necesita la API key (también se puede pegar en la página). La página "Cerebro sin LLM" no usa ningún LLM y funciona sin ella.
 
-La memoria de la demo se guarda en `mmc.db` (en la raíz del repo, ignorado por git), así que sobrevive entre sesiones. Para usar otro archivo: `export MMC_DB=/ruta/otra.db`. Para empezar de cero, usa "Borrar memoria" en la barra lateral.
+La memoria de la demo se guarda en `mmc.db` (en la raíz del repo, ignorado por git), así que sobrevive entre sesiones. Para usar otro archivo: `export MMC_DB=/ruta/otra.db`. Para empezar de cero, usa "Borrar memoria", arriba a la derecha del chat.
 
-Para probar con una memoria grande hay tres personas de ejemplo (Ana, Carlos y Lucía, de 58 a 75 memorias cada una, con hechos que cambian y episodios de seis meses). Se cargan desde "Cargar ejemplo" en "Cerebro sin LLM", o desde "Cargar memoria de ejemplo" en la barra lateral del chat (reemplaza la memoria actual).
+Para probar con una memoria grande hay tres personas de ejemplo (Ana, Carlos y Lucía, de 58 a 75 memorias cada una, con hechos que cambian y episodios de seis meses). Se cargan desde "Cargar ejemplo" en "Cerebro sin LLM", o desde "Cargar memoria de ejemplo", arriba a la derecha del chat (reemplaza la memoria actual).
 
 En "Cerebro sin LLM", el grafo de la memoria está siempre a un lado del chat, y el diagrama de flujo de datos se recorre paso a paso y cada cuadro se puede clicar para ver qué hizo en ese paso. La velocidad se elige en la página, o se fija con `export MMC_DEMO_PASO_S=3` (segundos por paso). El diagrama usa Mermaid desde un CDN; sin internet aparece una lista de pasos en su lugar.
 

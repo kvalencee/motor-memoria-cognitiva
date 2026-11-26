@@ -130,3 +130,40 @@ def test_si_falla_la_respuesta_el_error_dice_que_se_guardo(proveedor_fake):
     assert [e.contenido for e in error.value.eventos] == ["Vive en CDMX"]
     assert isinstance(error.value, ErrorLLM)
     assert agente.historial == []
+
+
+def test_la_respuesta_siempre_recibe_los_hechos_vigentes_y_no_los_superados(proveedor_fake):
+    agente = _agente(
+        proveedor_fake,
+        [
+            [
+                _hecho("nombre_usuario", "El usuario se llama Ana"),
+                _hecho("ciudad_usuario", "El usuario vive en CDMX"),
+            ],
+            [_hecho("ciudad_usuario", "El usuario vive en Monterrey")],
+            [],
+        ],
+    )
+    agente.conversar("me llamo Ana y vivo en CDMX", ahora=datetime(2024, 1, 3))
+    agente.conversar("me mudé a Monterrey", ahora=datetime(2024, 1, 20))
+
+    turno = agente.conversar("¿cómo me llamo y dónde vivo?", ahora=datetime(2024, 1, 21))
+
+    prompt = agente.llm.prompts_respuesta[-1]
+    datos = prompt.split("Datos vigentes del usuario:")[1].split("Recuerdos relevantes")[0]
+    assert "nombre_usuario: El usuario se llama Ana" in datos
+    assert "ciudad_usuario: El usuario vive en Monterrey" in datos
+    assert "CDMX" not in prompt.split("Conversación reciente")[0]
+    assert [h.clave for h in turno.perfil] == ["ciudad_usuario", "nombre_usuario"]
+
+
+def test_el_perfil_se_limita_a_los_hechos_mas_recientes(proveedor_fake):
+    agente = _agente(
+        proveedor_fake,
+        [[_hecho(f"dato_{i}", f"El usuario tiene el dato {i}")] for i in range(3)],
+    )
+    agente.max_hechos_perfil = 2
+    for dia in range(3):
+        agente.conversar(f"dato {dia}", ahora=datetime(2024, 1, 1 + dia))
+
+    assert [h.clave for h in agente.perfil()] == ["dato_1", "dato_2"]

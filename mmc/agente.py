@@ -9,10 +9,16 @@ from mmc.modelos import Hecho, Recuerdo, ResultadoEscritura, TrazaRecuperacion
 from mmc.motor import MotorMemoria
 
 _SISTEMA = """Eres un asistente conversacional con memoria a largo plazo. En cada turno \
-recibes los recuerdos relevantes que tienes del usuario. Úsalos con naturalidad cuando \
-ayuden a responder; si no sabes algo, dilo en vez de inventarlo. Responde en español, breve."""
+recibes los datos vigentes del usuario y los recuerdos relevantes a su mensaje. Úsalos con \
+naturalidad cuando ayuden a responder. Lo que digas del usuario tiene que salir de esos \
+datos, de esos recuerdos o de la conversación: no agregues detalles que no estén ahí \
+(lugares, nombres, motivos, fechas). Si te falta un dato, dilo. Responde en español, breve."""
 
 MAX_TURNOS_HISTORIAL_DEFECTO = 6
+# Los hechos vigentes son pocos y cortos (las personas de ejemplo tienen 14 a 16, ~200
+# tokens), así que van siempre: una pregunta que junta varios temas ("¿cómo me llamo y
+# dónde vivo?") puede dejar uno de ellos fuera de los k recuerdos más parecidos.
+MAX_HECHOS_PERFIL_DEFECTO = 30
 
 
 @dataclass
@@ -41,6 +47,7 @@ class Turno:
     eventos: list[EventoMemoria] = field(default_factory=list)
     recuerdos: list[Recuerdo] = field(default_factory=list)
     traza: TrazaRecuperacion | None = None
+    perfil: list[Hecho] = field(default_factory=list)  # hechos vigentes que siempre recibe
 
 
 def _mismo_texto(a: str, b: str) -> bool:
@@ -63,10 +70,12 @@ class Agente:
         motor: MotorMemoria,
         llm: ClienteLLM,
         max_turnos_historial: int = MAX_TURNOS_HISTORIAL_DEFECTO,
+        max_hechos_perfil: int = MAX_HECHOS_PERFIL_DEFECTO,
     ):
         self.motor = motor
         self.llm = llm
         self.max_turnos_historial = max_turnos_historial
+        self.max_hechos_perfil = max_hechos_perfil
         self.historial: list[tuple[str, str]] = []
 
     def conversar(self, mensaje: str, ahora: datetime | None = None) -> Turno:
@@ -75,15 +84,27 @@ class Agente:
         eventos = self._memorizar(mensaje, ahora)
         traza = self.motor.recordar_con_traza(mensaje, ahora=ahora)
         recuerdos = traza.seleccionados
+        perfil = self.perfil()
         try:
             respuesta = self.llm.generar(
-                self._prompt_respuesta(mensaje, recuerdos), sistema=_SISTEMA
+                self._prompt_respuesta(mensaje, recuerdos, perfil), sistema=_SISTEMA
             )
         except ErrorLLM as error:
             raise ErrorTurno(error, eventos) from error
 
         self.historial.append((mensaje, respuesta))
-        return Turno(respuesta=respuesta, eventos=eventos, recuerdos=recuerdos, traza=traza)
+        return Turno(
+            respuesta=respuesta, eventos=eventos, recuerdos=recuerdos, traza=traza, perfil=perfil
+        )
+
+    def perfil(self) -> list[Hecho]:
+        """Los hechos vigentes que van siempre en el contexto; si son más que
+        `max_hechos_perfil`, los más recientes. Solo la versión vigente de cada clave."""
+        vigentes = self.motor.semantica.vigentes()
+        if len(vigentes) <= self.max_hechos_perfil:
+            return vigentes
+        recientes = sorted(vigentes, key=lambda h: h.fecha, reverse=True)
+        return sorted(recientes[: self.max_hechos_perfil], key=lambda h: h.clave)
 
     def _memorizar(self, mensaje: str, ahora: datetime) -> list[EventoMemoria]:
         vigentes = {h.clave: h for h in self.motor.semantica.vigentes()}
@@ -118,14 +139,23 @@ class Agente:
                 vigentes[memoria.clave] = self.motor.semantica.obtener(resultado.id)
         return eventos
 
-    def _prompt_respuesta(self, mensaje: str, recuerdos: list[Recuerdo]) -> str:
-        memoria = "\n".join(formatear_recuerdo(r) for r in recuerdos) or "(sin recuerdos)"
+    def _prompt_respuesta(
+        self, mensaje: str, recuerdos: list[Recuerdo], perfil: list[Hecho] | None = None
+    ) -> str:
+        perfil = perfil or []
+        en_perfil = {h.id for h in perfil}
+        datos = "\n".join(formatear_recuerdo(h) for h in perfil) or "(ninguno)"
+        memoria = (
+            "\n".join(formatear_recuerdo(r) for r in recuerdos if r.id not in en_perfil)
+            or "(ninguno más)"
+        )
         recientes = self.historial[-self.max_turnos_historial :]
         conversacion = (
             "\n".join(f"Usuario: {u}\nAsistente: {a}" for u, a in recientes) or "(inicio)"
         )
         return (
-            f"Recuerdos relevantes:\n{memoria}\n\n"
+            f"Datos vigentes del usuario:\n{datos}\n\n"
+            f"Recuerdos relevantes a este mensaje:\n{memoria}\n\n"
             f"Conversación reciente:\n{conversacion}\n\n"
             f"Usuario: {mensaje}"
         )

@@ -10,6 +10,7 @@ from banco_pruebas.generador import generar_escenario
 from banco_pruebas.metricas import precision, tabla_comparativa, tokens_promedio
 from banco_pruebas.personas import EJEMPLOS, cargar_memoria_ejemplo
 from baselines.rag_vectorial import RAGVectorial
+from demo.estilo import CAJA_CHAT, COLUMNA_FIJA, encabezado_memoria, encabezado_pagina
 from demo.grafo import grafo_a_html
 from demo.recursos import RUTA_DB, cargar_proveedor, crear_motor
 from mmc.agente import Agente, ErrorTurno, EventoMemoria, Turno
@@ -93,6 +94,18 @@ def _mostrar_proceso(turno: Turno) -> None:
         else:
             st.caption("No había versiones viejas que descartar.")
 
+    with st.expander(
+        f"Agregó {_plural(len(turno.perfil), 'dato vigente', 'datos vigentes')} del usuario",
+        icon=":material/badge:",
+        type="step",
+    ):
+        st.caption(
+            "Van siempre, sin importar la pregunta, para que no se pierda ninguno cuando "
+            "preguntas por varias cosas a la vez. Solo la versión vigente de cada dato."
+        )
+        for hecho in turno.perfil:
+            st.markdown(f"`{hecho.clave}` {hecho.contenido}")
+
     seleccionados = traza.seleccionados
     with st.expander(
         f"Le pasó {_plural(len(seleccionados), 'recuerdo', 'recuerdos')} a Gemini "
@@ -149,25 +162,12 @@ def _reemplazar_memoria(con_ejemplo: bool) -> None:
     st.session_state.chat_menu_ejemplo = False
 
 
-with st.sidebar:
-    st.subheader("Memoria", icon=":material/database:")
-    col_hechos, col_episodios = st.columns(2)
-    col_hechos.metric("Hechos", len(motor.semantica.claves()), border=True)
-    col_episodios.metric("Episodios", len(motor.episodica.todos()), border=True)
-    st.caption(f"Guardada en `{Path(RUTA_DB).name}`", help=RUTA_DB)
-    with st.popover(
-        "Borrar memoria",
-        icon=":material/delete:",
-        width="stretch",
-        key="chat_menu_borrar",
-        on_change="rerun",
-    ):
-        st.write("Se borran todos los hechos, episodios y el almacén frío. No se puede deshacer.")
-        st.button("Sí, borrar todo", type="primary", on_click=_reemplazar_memoria, args=(False,))
+api_key = clave_api_gemini()
+
+with encabezado_pagina("Motor de memoria cognitiva", ":material/hub:"):
     with st.popover(
         "Cargar memoria de ejemplo",
         icon=":material/playlist_add:",
-        width="stretch",
         key="chat_menu_ejemplo",
         on_change="rerun",
     ):
@@ -182,20 +182,20 @@ with st.sidebar:
             on_click=_reemplazar_memoria,
             args=(True,),
         )
+    with st.popover(
+        "Borrar memoria",
+        icon=":material/delete:",
+        key="chat_menu_borrar",
+        on_change="rerun",
+    ):
+        st.write("Se borran todos los hechos, episodios y el almacén frío. No se puede deshacer.")
+        st.button("Sí, borrar todo", type="primary", on_click=_reemplazar_memoria, args=(False,))
 
-    api_key = clave_api_gemini()
-    if not api_key:
-        st.subheader("Gemini", icon=":material/key:")
-        api_key = st.text_input(
-            "API key de Gemini",
-            type="password",
-            help="O define GEMINI_API_KEY antes de arrancar.",
-        )
-
-st.title("Motor de memoria cognitiva", icon=":material/hub:")
 st.caption(
     "Un agente que decide qué recordar mientras conversa: hechos versionados, episodios "
-    "con saliencia y olvido a almacén frío."
+    "con saliencia y olvido a almacén frío. "
+    f"La memoria se guarda en `{Path(RUTA_DB).name}`.",
+    help=RUTA_DB,
 )
 
 tab_chat, tab_memoria, tab_grafo, tab_comparacion = st.tabs(
@@ -208,48 +208,59 @@ tab_chat, tab_memoria, tab_grafo, tab_comparacion = st.tabs(
 )
 
 with tab_chat:
-    col_chat, col_memoria = st.columns([1, 1], gap="large")
+    col_chat, col_memoria = st.columns([5, 7], gap="large")
 
-    with col_chat:
-        st.subheader("Conversación", icon=":material/forum:")
-        caja_chat = st.container(height=560, border=True)
-        entrada = st.chat_input("Cuéntale algo al agente", disabled=not api_key)
+    with col_chat, st.container(key=COLUMNA_FIJA):
+        with st.container(horizontal=True, vertical_alignment="center"):
+            st.subheader("Conversación", icon=":material/forum:", width="content")
         if not api_key:
-            st.caption("Agrega tu API key de Gemini en la barra lateral para empezar.")
+            api_key = st.text_input(
+                "API key de Gemini",
+                type="password",
+                help="O define GEMINI_API_KEY antes de arrancar.",
+            )
+        caja_chat = st.container(height=520, border=True, key=CAJA_CHAT)
+        entrada = st.chat_input("Cuéntale algo al agente", disabled=not api_key)
 
     if entrada:
         if chat["agente"] is None:
             chat["agente"] = Agente(motor, ClienteGemini(api_key=api_key))
         elif chat["api_key"] != api_key:
-            # La key cambió en la barra lateral: nuevo cliente, misma conversación.
+            # La key cambió: nuevo cliente, misma conversación.
             chat["agente"].llm = ClienteGemini(api_key=api_key)
         chat["api_key"] = api_key
         try:
             with caja_chat, st.spinner("Pensando..."):
                 turno = chat["agente"].conversar(entrada)
         except ErrorTurno as error:
-            st.error(f"Gemini no pudo responder: {error}", icon=":material/error:")
-            if any(e.resultado.guardado for e in error.eventos):
-                st.caption(
-                    "Lo que dijiste sí quedó guardado (lo ves en el panel de memoria). "
-                    "Si reenvías el mensaje no se duplica."
-                )
+            with caja_chat:
+                st.error(f"Gemini no pudo responder: {error}", icon=":material/error:")
+                if any(e.resultado.guardado for e in error.eventos):
+                    st.caption(
+                        "Lo que dijiste sí quedó guardado (lo ves en el panel de memoria). "
+                        "Si reenvías el mensaje no se duplica."
+                    )
             chat["ultimo_turno"] = Turno(respuesta="", eventos=error.eventos)
         except ErrorLLM as error:
-            st.error(f"No se pudo consultar a Gemini: {error}", icon=":material/error:")
+            with caja_chat:
+                st.error(f"No se pudo consultar a Gemini: {error}", icon=":material/error:")
         else:
             chat["mensajes"] += [("user", entrada), ("assistant", turno.respuesta)]
             chat["ultimo_turno"] = turno
 
     with caja_chat:
         if not chat["mensajes"]:
-            st.caption("Cuéntale quién eres, dónde vives o qué hiciste hoy, y luego pregúntale.")
+            st.caption(
+                "Cuéntale quién eres, dónde vives o qué hiciste hoy, y luego pregúntale."
+                if api_key
+                else "Escribe tu API key de Gemini arriba para empezar."
+            )
         for rol, texto in chat["mensajes"]:
             avatar = ":material/person:" if rol == "user" else ":material/smart_toy:"
             st.chat_message(rol, avatar=avatar).markdown(texto)
 
     with col_memoria:
-        st.subheader("Memoria", icon=":material/hub:")
+        encabezado_memoria(motor)
         ultimo_turno = chat["ultimo_turno"]
         eventos = ultimo_turno.eventos if ultimo_turno else []
 
@@ -266,17 +277,17 @@ with tab_chat:
                 _id_nodo(r) for r in (ultimo_turno.recuerdos if ultimo_turno else [])
             )
             st.iframe(
-                grafo_a_html(grafo_chat, resaltados=nuevos, alto_px=380, consultados=consultados),
-                height=392,
+                grafo_a_html(grafo_chat, resaltados=nuevos, alto_px=440, consultados=consultados),
+                height=452,
                 alt="Grafo de la memoria del agente",
             )
             st.caption(
-                "Borde blanco: recién escrito. Borde ámbar: consultado para responder. "
+                "Anillo blanco: recién escrito. Borde ámbar: consultado para responder. "
                 "Pasa el cursor sobre un nodo para ver sus vecinos."
             )
 
         if ultimo_turno:
-            st.markdown("**Cómo llegó a la respuesta**")
+            st.subheader("Cómo llegó a la respuesta", icon=":material/route:")
             _mostrar_proceso(ultimo_turno)
 
 with tab_memoria:
@@ -323,26 +334,6 @@ with tab_memoria:
             "Los episodios prioritarios (alergias, cumpleaños, «no olvides»…) no se olvidan."
         )
 
-        st.subheader("Consolidar", icon=":material/merge:")
-        st.caption(
-            "Agrupa episodios que tratan de lo mismo (3 o más) y guarda un hecho que resume el "
-            "patrón. Con API key, Gemini redacta el hecho. Los episodios se conservan."
-        )
-        if st.button("Consolidar ahora", icon=":material/play_arrow:"):
-            llm = ClienteGemini(api_key=api_key) if api_key else None
-            with st.spinner("Buscando patrones..."):
-                try:
-                    resultados = motor.consolidar(llm=llm)
-                except ErrorLLM as error:
-                    st.error(f"No se pudo consultar a Gemini: {error}", icon=":material/error:")
-                    resultados = []
-            if not resultados:
-                st.caption("No hay grupos de 3 o más episodios parecidos.")
-            for r in resultados:
-                etiqueta = ":blue-badge[Nuevo hecho]" if r.guardado else ":gray-badge[Ya estaba]"
-                st.markdown(f"{etiqueta} `{r.clave}` {r.contenido}")
-                st.caption(f"De {_plural(len(r.episodios), 'episodio', 'episodios')}")
-
     with col_recordar:
         st.subheader("Recordar", icon=":material/search:")
         with st.form("form_recordar"):
@@ -370,16 +361,36 @@ with tab_memoria:
             info = motor.verificar(id_verificar)
             st.json(info if info is not None else {"error": "id no encontrado"})
 
+        st.subheader("Consolidar", icon=":material/merge:")
+        st.caption(
+            "Agrupa episodios que tratan de lo mismo (3 o más) y guarda un hecho que resume el "
+            "patrón. Con API key, Gemini redacta el hecho. Los episodios se conservan."
+        )
+        if st.button("Consolidar ahora", icon=":material/play_arrow:"):
+            llm = ClienteGemini(api_key=api_key) if api_key else None
+            with st.spinner("Buscando patrones..."):
+                try:
+                    resultados = motor.consolidar(llm=llm)
+                except ErrorLLM as error:
+                    st.error(f"No se pudo consultar a Gemini: {error}", icon=":material/error:")
+                    resultados = []
+            if not resultados:
+                st.caption("No hay grupos de 3 o más episodios parecidos.")
+            for r in resultados:
+                etiqueta = ":blue-badge[Nuevo hecho]" if r.guardado else ":gray-badge[Ya estaba]"
+                st.markdown(f"{etiqueta} `{r.clave}` {r.contenido}")
+                st.caption(f"De {_plural(len(r.episodios), 'episodio', 'episodios')}")
+
     st.subheader("Estado de los almacenes", icon=":material/inventory_2:")
     col_ep, col_sem, col_frio = st.columns(3)
 
-    with col_ep, st.container(border=True):
+    with col_ep, st.container(border=True, height=420):
         st.markdown("**Episódica**")
         for e in motor.episodica.todos():
             st.markdown(f"{e.contenido}")
             st.caption(f"Accedido {e.veces_accedido} veces")
 
-    with col_sem, st.container(border=True):
+    with col_sem, st.container(border=True, height=420):
         st.markdown("**Semántica (vigentes)**")
         for clave in motor.semantica.claves():
             vigente = motor.semantica.obtener_vigente(clave)
@@ -387,7 +398,7 @@ with tab_memoria:
             st.markdown(f"`{clave}` {vigente.contenido}")
             st.caption(_plural(n_versiones, "versión", "versiones"))
 
-    with col_frio, st.container(border=True):
+    with col_frio, st.container(border=True, height=420):
         st.markdown("**Frío**")
         for registro in motor.frio.listar():
             st.markdown(registro["contenido"])

@@ -72,8 +72,10 @@ def test_el_chat_reemplaza_su_memoria_con_un_ejemplo(app):
     app.selectbox(key="chat_ejemplo").set_value("carlos")
     next(b for b in app.button if b.label == "Reemplazar mi memoria").click().run()
     _sin_errores(app)
-    hechos, episodios = (m.value for m in app.metric[:2])
-    assert (hechos, episodios) == ("14", "44")  # claves distintas de Carlos y sus episodios
+    insignias = [m.value for m in app.markdown]
+    # claves distintas de Carlos y sus episodios
+    assert any("14 hechos" in v for v in insignias)
+    assert any("44 episodios" in v for v in insignias)
 
 
 @pytest.mark.slow
