@@ -90,6 +90,15 @@ pytest -m slow          # incluye el modelo real de sentence-transformers
 python -m banco_pruebas.ejecutar_comparacion
 ```
 
+## Medir tokens y RAM
+
+```bash
+python -m banco_pruebas.consumo            # tokens por turno (50/200/500) y RAM (100 a 50 000 recuerdos)
+python -m banco_pruebas.consumo --rapido   # versión corta, para probar
+```
+
+Compara MMC, RAG plano y sin memoria. Resultados en `resultados/tokens_ram/`; método y cifras en `docs/avance/tokens_ram.md`.
+
 ## Correr la demo
 
 ```bash
