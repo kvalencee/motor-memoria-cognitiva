@@ -213,3 +213,16 @@ gráficas necesitan `pip install -e ".[graficas]"` (matplotlib); sin él quedan 
 
 Archivos: `tokens_por_turno.csv` (cada turno, enfoque y persona, con desglose),
 `tokens_resumen.json`, `ram.csv`, `ram.json`, `tokens_por_turno.png`, `ram_vs_n.png`.
+
+## Después de optimizar la búsqueda
+
+Medido con la Mac sola, después de juntar la búsqueda con matriz de numpy y el almacén frío en binario (`python -m banco_pruebas.consumo --ram`). Huella pico al buscar, sobre el modelo de embeddings (1.7 GB, igual en los dos), N = 50 000:
+
+| Sistema | Antes | Después |
+|---|---:|---:|
+| MMC, SQLite en memoria | 997 MB | 297 MB |
+| MMC, SQLite en archivo | 858 MB | 185 MB |
+| RAG en RAM | 80 MB | 73 MB |
+| RAG en SQLite | — | 9 MB |
+
+La búsqueda en este script pasa de ~1.5 s a 26–36 ms. MMC sigue usando más RAM que el RAG: la primera búsqueda arma la matriz de vectores (unos 77 MB con 50 000) y lee los datos de cada recuerdo (pico de Python 171 MB). Lo que se ve de RSS sigue siendo ruidoso (deltas negativos por memoria que macOS devuelve o comprime); la huella física es la métrica confiable.
