@@ -1,0 +1,27 @@
+{
+ "base": {
+  "JSON válido": "100.0% (n=30)",
+  "JSON válido a la primera": "100.0% (n=30)",
+  "Tipo exacto (hecho/episodio/nada)": "13.3% (n=30)",
+  "Clave correcta": "50.0% (n=12)",
+  "Usa el dato correcto": "75.0% (n=8)",
+  "Inventa datos (automático)": "6.7% (n=30)",
+  "Dice que no sabe (dato ausente)": "33.3% (n=3)",
+  "Tiempo clasificacion mediana / p95 (s)": "1.69 / 2.02",
+  "Tiempo respuesta mediana / p95 (s)": "1.56 / 1.86",
+  "Tokens de salida por segundo (mediana)": "44.9",
+  "RAM máxima del proceso (GB)": "1.48 (mlx pico 1.67)"
+ },
+ "gemini": {
+  "JSON válido": "100.0% (n=30)",
+  "JSON válido a la primera": "100.0% (n=30)",
+  "Tipo exacto (hecho/episodio/nada)": "80.0% (n=30)",
+  "Clave correcta": "66.7% (n=12)",
+  "Usa el dato correcto": "87.5% (n=8)",
+  "Inventa datos (automático)": "6.7% (n=30)",
+  "Dice que no sabe (dato ausente)": "100.0% (n=3)",
+  "Tiempo clasificacion mediana / p95 (s)": "2.64 / 6.51",
+  "Tiempo respuesta mediana / p95 (s)": "2.51 / 4.27",
+  "Tokens de salida por segundo (mediana)": "-"
+ }
+}

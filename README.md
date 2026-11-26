@@ -38,6 +38,7 @@ mmc/
   palabras.py           # piezas, peso y aporte de cada palabra (explicación, no decisión)
   motor.py              # MotorMemoria: escribir/recordar/olvidar/verificar/consolidar
   llm.py                # ClienteLLM (contrato) y ClienteGemini
+  llm_local.py          # ClienteLocal: Qwen2.5-1.5B con mlx-lm (extra [local]); ver docs/avance/modelo_propio.md
   agente.py             # Agente: clasifica, escribe, recuerda y responde
   almacenes/             # episodica.py, semantica.py, frio.py
   controlador/            # saliencia.py (solo novedad por ahora), clasificador.py

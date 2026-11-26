@@ -21,7 +21,7 @@ from mmc.controlador.claves import resolver_clave
 from mmc.llm import ClienteLLM, ErrorLLM, clave_api_gemini
 
 DIR_MODELOS = Path(os.environ.get("MMC_DIR_MODELOS", Path.home() / "Proyectos" / "tesia-modelos"))
-DIR_DATOS = DIR_MODELOS / "datos"
+DIR_DATOS = Path(os.environ.get("MMC_DIR_DATOS", DIR_MODELOS / "datos"))
 DIR_MLX = DIR_DATOS / "mlx"
 DIR_ADAPTADORES = DIR_MODELOS / "adaptadores"
 
@@ -45,9 +45,11 @@ class Grabadora:
     llm: ClienteLLM
     llamadas: list[Llamada] = field(default_factory=list)
     reintentos: int = 4
+    pausa_s: float = 0.0  # espera (sin cronometrar) antes de cada llamada: cuota por minuto
 
     def generar(self, prompt: str, *, sistema: str | None = None, como_json: bool = False) -> str:
         for intento in range(self.reintentos + 1):
+            time.sleep(self.pausa_s)
             inicio = time.perf_counter()
             try:
                 salida = self.llm.generar(prompt, sistema=sistema, como_json=como_json)

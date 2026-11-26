@@ -295,6 +295,42 @@ class _ProveedorConCandado:
         return envuelto
 
 
+def etiquetar_guion(
+    guion: dict, proveedor, personas: dict[str, MemoriaEjemplo], grabadora: Grabadora
+) -> list[dict]:
+    """Corre el Agente real sobre un guion y devuelve, por turno, las dos llamadas
+    grabadas (clasificación y respuesta) con la anotación del mensaje."""
+    motor = MotorMemoria(proveedor, ruta_db=":memory:")
+    if guion["escenario"] == "cargada":
+        cargar_memoria_ejemplo(
+            motor, recortar(personas[guion["persona"]], guion["corte"]), ahora=AHORA_BASE
+        )
+    agente = Agente(motor, grabadora)
+    filas = []
+    for i, m in enumerate(guion["mensajes"]):
+        vigentes = {h.clave: h.contenido for h in motor.semantica.vigentes()}
+        n0 = len(grabadora.llamadas)
+        try:
+            agente.conversar(m["texto"], ahora=AHORA_BASE + timedelta(minutes=2 * i + 1))
+        except ErrorLLM as error:
+            print(f"  {guion['id']} turno {i}: {error}")
+            break
+        clasif, resp = grabadora.llamadas[n0], grabadora.llamadas[-1]
+        filas.append(
+            {
+                "guion": guion["id"],
+                "persona": guion["persona"],
+                "particion": particion(guion["persona"]),
+                "turno": i,
+                "mensaje": m,
+                "vigentes": vigentes,
+                "clasificacion": vars(clasif),
+                "respuesta": vars(resp),
+            }
+        )
+    return filas
+
+
 def etiquetar(contador: ContadorLlamadas, hilos: int) -> None:
     from mmc.embeddings import ProveedorEmbeddings
 
@@ -304,36 +340,7 @@ def etiquetar(contador: ContadorLlamadas, hilos: int) -> None:
     candado = threading.Lock()
 
     def uno(guion: dict) -> list[dict]:
-        motor = MotorMemoria(proveedor, ruta_db=":memory:")
-        if guion["escenario"] == "cargada":
-            cargar_memoria_ejemplo(
-                motor, recortar(personas[guion["persona"]], guion["corte"]), ahora=AHORA_BASE
-            )
-        grabadora = _gemini(contador)
-        agente = Agente(motor, grabadora)
-        filas = []
-        for i, m in enumerate(guion["mensajes"]):
-            vigentes = {h.clave: h.contenido for h in motor.semantica.vigentes()}
-            n0 = len(grabadora.llamadas)
-            try:
-                agente.conversar(m["texto"], ahora=AHORA_BASE + timedelta(minutes=2 * i + 1))
-            except ErrorLLM as error:
-                print(f"  {guion['id']} turno {i}: {error}")
-                break
-            clasif, resp = grabadora.llamadas[n0], grabadora.llamadas[-1]
-            filas.append(
-                {
-                    "guion": guion["id"],
-                    "persona": guion["persona"],
-                    "particion": particion(guion["persona"]),
-                    "turno": i,
-                    "mensaje": m,
-                    "vigentes": vigentes,
-                    "clasificacion": vars(clasif),
-                    "respuesta": vars(resp),
-                }
-            )
-        return filas
+        return etiquetar_guion(guion, proveedor, personas, _gemini(contador))
 
     pendientes = [g for g in leer_jsonl(RUTA_GUIONES) if g["id"] not in hechos]
     with ThreadPoolExecutor(hilos) as pool:

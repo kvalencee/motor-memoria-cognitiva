@@ -25,16 +25,17 @@ chat = st.session_state.setdefault(
     "chat", {"mensajes": [], "ultimo_turno": None, "agente": None, "api_key": None}
 )
 
-GEMINI, LOCAL = "Gemini", "Nuestro modelo (local)"
-# El modelo propio solo se ofrece si en esta máquina están mlx-lm y el adaptador entrenado.
-HAY_MODELO_LOCAL = mlx_disponible() and adaptador_disponible()
+GEMINI, LOCAL = "Gemini", "Modelo local"
+# El modelo local solo se ofrece si mlx-lm está instalado (Mac con Apple Silicon). Usa el
+# adaptador LoRA si ya se entrenó; si no, el modelo base.
+HAY_MODELO_LOCAL = mlx_disponible()
 
 
 @st.cache_resource
 def cargar_cliente_local():
     from mmc.llm_local import ADAPTADOR_DEFECTO, ClienteLocal
 
-    return ClienteLocal(adaptador=ADAPTADOR_DEFECTO)
+    return ClienteLocal(adaptador=ADAPTADOR_DEFECTO if adaptador_disponible() else None)
 
 
 def _modelo_elegido() -> str:
@@ -237,8 +238,8 @@ with tab_chat:
                     default=GEMINI,
                     key="chat_modelo",
                     label_visibility="collapsed",
-                    help="Nuestro modelo: Qwen2.5-1.5B con un adaptador LoRA entrenado por "
-                    "nosotros para clasificar y responder. Corre en esta Mac.",
+                    help="Modelo local: Qwen2.5-1.5B-Instruct (4 bits) con mlx-lm, en esta "
+                    "Mac, sin API key. La primera respuesta tarda mientras carga el modelo.",
                 )
         usa_local = _modelo_elegido() == LOCAL
         if not api_key and not usa_local:

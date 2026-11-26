@@ -1,0 +1,5424 @@
+[
+ {
+  "nombre": "Esteban Ricalde Medina",
+  "descripcion": "Chef yucateco de 45 años, dueño de una fonda tradicional en Mérida y apasionado de la cocina de recado.",
+  "entradas": [
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "nombre_usuario",
+    "contenido": "El usuario se llama Esteban Ricalde Medina."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "edad_usuario",
+    "contenido": "El usuario tiene 45 años de edad."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cumpleanos_usuario",
+    "contenido": "El cumpleaños del usuario es el 14 de agosto."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "ciudad_usuario",
+    "contenido": "El usuario vive en Mérida, Yucatán."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario trabaja como chef y es dueño de la fonda 'El Sabor de Antaño'."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario está casado con Carmen desde hace 18 años."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "hijos_usuario",
+    "contenido": "El usuario tiene dos hijos llamados Sofía y Mateo."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario tiene un perro raza criolla llamado Chuchín."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario es la cochinita pibil al carbón."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "musica_favorita",
+    "contenido": "La música favorita del usuario es la trova yucateca."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "color_favorito",
+    "contenido": "El color favorito del usuario es el verde jade."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "equipo_favorito",
+    "contenido": "El equipo de fútbol favorito del usuario son los Venados de Yucatán."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "deporte_usuario",
+    "contenido": "El deporte favorito del usuario es el béisbol."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pasatiempo_usuario",
+    "contenido": "El pasatiempo del usuario es coleccionar discos de vinilo antiguos."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "idioma_usuario",
+    "contenido": "El usuario habla español y tiene nociones básicas de maya."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "alergia_usuario",
+    "contenido": "El usuario es alérgico a los mariscos, especialmente al camarón."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "auto_usuario",
+    "contenido": "El usuario maneja una camioneta Nissan estacas modelo 2012 para surtir la fonda."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta a corto plazo del usuario es abrir una segunda sucursal de su fonda en el norte de Mérida."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "receta_secreta",
+    "contenido": "La receta secreta del usuario para el recado negro incluye chiles secos quemados al comal con pimienta tabasco."
+   },
+   {
+    "dias_atras": 178,
+    "tipo": "episodio",
+    "contenido": "Me desperté a las 4:00 a.m. para ir a la Central de Abastos a comprar 15 kilos de pierna de cerdo y tres paquetes de hoja de plátano."
+   },
+   {
+    "dias_atras": 170,
+    "tipo": "episodio",
+    "contenido": "Fui con Carmen a cenar papadzules al mercado de Santiago y discutimos sobre si debíamos subir el precio de la orden a 70 pesos."
+   },
+   {
+    "dias_atras": 165,
+    "tipo": "episodio",
+    "contenido": "Me gasté 1,200 pesos en una feria de discos usados en el centro y compré un LP original de los Juglares de Yucatán de 1974."
+   },
+   {
+    "dias_atras": 158,
+    "tipo": "episodio",
+    "contenido": "Llegó un cliente gringo que se comió dos tortas de lechón asado seguidas y me dejó una propina de 200 pesos en la fonda."
+   },
+   {
+    "dias_atras": 150,
+    "tipo": "episodio",
+    "contenido": "Tuve que cerrar la fonda al mediodía porque se rompió la tubería principal del baño y el plomero Don Goyo me cobró 800 pesos por arreglarla."
+   },
+   {
+    "dias_atras": 142,
+    "tipo": "episodio",
+    "contenido": "Me fui a pescar con mi hijo Mateo al puerto de Progreso; no sacamos nada más que dos mojarras chicas que terminamos regresando al mar."
+   },
+   {
+    "dias_atras": 135,
+    "tipo": "episodio",
+    "contenido": "Fui al estadio Kukulcán a ver el juego de los Leones de Yucatán contra los Tigres; perdieron en la novena entrada pero nos comimos unas marquesitas buenísimas."
+   },
+   {
+    "dias_atras": 128,
+    "tipo": "episodio",
+    "contenido": "Me corté el dedo índice de la mano derecha con el cuchillo cebollero mientras picaba 5 kilos de cebolla morada para el escabeche."
+   },
+   {
+    "dias_atras": 120,
+    "tipo": "episodio",
+    "contenido": "Visité a mi compadre Wilbert en su taller mecánico en la colonia Itzimná para que revisara el clutch de la Nissan estacas que ya andaba fallando."
+   },
+   {
+    "dias_atras": 112,
+    "tipo": "episodio",
+    "contenido": "Organicé una parrillada familiar en el patio de la casa por el cumpleaños de Sofía y preparamos 3 kilos de longaniza de Valladolid."
+   },
+   {
+    "dias_atras": 105,
+    "tipo": "episodio",
+    "contenido": "Me quedé dormido viendo la tele en la hamaca y se me quemó toda la olla de frijol con puerco que tenía en la lumbre de la fonda."
+   },
+   {
+    "dias_atras": 98,
+    "tipo": "episodio",
+    "contenido": "Fui a una reunión con el comité de locatarios del mercado para exigir al Ayuntamiento mejor recolección de basura en la zona."
+   },
+   {
+    "dias_atras": 90,
+    "tipo": "episodio",
+    "contenido": "Me metí a un curso rápido de repostería yucateca en el DIF municipal para aprender a hacer bien el marquesote y el caballero pobre."
+   },
+   {
+    "dias_atras": 82,
+    "tipo": "episodio",
+    "contenido": "Salí a caminar con el perro Chuchín por el Paseo de Montejo y nos agarró un aguacero tremendo que nos dejó empapados antes de llegar a la casa."
+   },
+   {
+    "dias_atras": 75,
+    "tipo": "episodio",
+    "contenido": "Llegó un inspector de sanidad a la fonda a revisar la temperatura de los refrigeradores; por fortuna todo salió bien y no hubo multas."
+   },
+   {
+    "dias_atras": 68,
+    "tipo": "episodio",
+    "contenido": "Fui al cementerio Xoclán a dejar flores a las tumbas de mis abuelos aprovechando que era fin de semana libre en el negocio."
+   },
+   {
+    "dias_atras": 60,
+    "tipo": "episodio",
+    "contenido": "Me compré una licuadora industrial nueva de uso rudo marca Torrey que me costó 4,500 pesos y hace unos licuados de chaya increíbles."
+   },
+   {
+    "dias_atras": 52,
+    "tipo": "episodio",
+    "contenido": "Tuve una discusión fuerte con mi proveedor de carne porque me quiso entregar costilla en mal estado y se la regresé completa."
+   },
+   {
+    "dias_atras": 45,
+    "tipo": "episodio",
+    "contenido": "Me inscribí en un torneo de sóftbol dominical con el equipo de los 'Cocineros Unidos' y jugé en la tercera base."
+   },
+   {
+    "dias_atras": 38,
+    "tipo": "episodio",
+    "contenido": "Fui a cenar panuchos con Carmen a un puesto callejero en la colonia San Sebastián y nos gastamos 180 pesos entre los dos con todo y refrescos de cola."
+   },
+   {
+    "dias_atras": 30,
+    "tipo": "episodio",
+    "contenido": "Me robaron la bicicleta vieja que usaba para ir a comprar los limones al mercado de la esquina, justo cuando la había dejado sin cadena 10 minutos."
+   },
+   {
+    "dias_atras": 22,
+    "tipo": "episodio",
+    "contenido": "Llevé a mi hija Sofía a la terminal de autobuses porque se fue a un viaje escolar de tres días a la zona arqueológica de Palenque."
+   },
+   {
+    "dias_atras": 15,
+    "tipo": "episodio",
+    "contenido": "Me caí de la escalera de aluminio mientras colgaba adornos de papel picado para las fiestas patrias en el techo de la fonda y me lastimé la rodilla."
+   },
+   {
+    "dias_atras": 8,
+    "tipo": "episodio",
+    "contenido": "Fui a la clínica del IMSS a hacerme análisis de rutina porque andaba sintiendo mucha sed y quería descartar problemas de azúcar."
+   },
+   {
+    "dias_atras": 2,
+    "tipo": "episodio",
+    "contenido": "Me compré un teléfono celular nuevo marca Motorola porque la pantalla del viejito ya no servía y no podía ver bien los pedidos de comida a domicilio."
+   },
+   {
+    "dias_atras": 30,
+    "tipo": "hecho",
+    "clave": "auto_usuario",
+    "contenido": "El usuario vendió la camioneta vieja y ahora maneja un coche sedán Chevrolet Chevy 2008 para moverse por Mérida."
+   },
+   {
+    "dias_atras": 45,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario adoptó un segundo perro cachorro de la calle al que nombraron Lentejo."
+   },
+   {
+    "dias_atras": 60,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario cambió y ahora prefiere los panuchos de pavo asado con recado rojo."
+   },
+   {
+    "dias_atras": 90,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta del usuario cambió a lanzar un canal de YouTube sobre recetas tradicionales de la península de Yucatán en lugar de abrir otra sucursal."
+   },
+   {
+    "dias_atras": 120,
+    "tipo": "hecho",
+    "clave": "pasatiempo_usuario",
+    "contenido": "El pasatiempo del usuario ahora es la jardinería y cultiva chiles habaneros en macetas en su patio."
+   }
+  ],
+  "clave": "s01"
+ },
+ {
+  "nombre": "Ximena Cruz Morales",
+  "descripcion": "Maestra de primaria en Oaxaca apasionada por la enseñanza y las tradiciones locales.",
+  "entradas": [
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "nombre_usuario",
+    "contenido": "El usuario se llama Ximena Cruz Morales."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "edad_usuario",
+    "contenido": "El usuario tiene 38 años."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cumpleanos_usuario",
+    "contenido": "El cumpleaños del usuario es el 14 de marzo."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "ciudad_usuario",
+    "contenido": "El usuario vive en Oaxaca de Juárez, Oaxaca."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario trabaja como profesora de primaria en la escuela Benito Juárez."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "carrera_usuario",
+    "contenido": "El usuario estudió Licenciatura en Educación Primaria."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario está soltera."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "hijos_usuario",
+    "contenido": "El usuario no tiene hijos."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario tiene un perro mestizo llamado 'Chocolate'."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario son las tlayudas con tasajo."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "musica_favorita",
+    "contenido": "La música favorita del usuario es la chilena oaxaqueña y la música folclórica."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "color_favorito",
+    "contenido": "El color favorito del usuario es el amarillo cempasúchil."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "equipo_favorito",
+    "contenido": "El usuario es aficionada a los Alebrijes de Oaxaca FC."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "deporte_usuario",
+    "contenido": "El deporte favorito del usuario es correr por las mañanas."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pasatiempo_usuario",
+    "contenido": "El pasatiempo del usuario es tejer gabanes y servilletas de ixtle."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "idioma_usuario",
+    "contenido": "El usuario habla español y un nivel básico de zapoteco."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "alergia_usuario",
+    "contenido": "El usuario tiene alergia leve al polvo y al polen."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "transporte_usuario",
+    "contenido": "El usuario se transporta en camiones urbanos y a pie."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta del usuario es terminar una maestría en pedagogía crítica."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cafe_favorito",
+    "contenido": "El café favorito del usuario es el de olla con piloncillo y canela."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "libro_favorito",
+    "contenido": "El libro favorito del usuario es 'Pedro Páramo' de Juan Rulfo."
+   },
+   {
+    "dias_atras": 90,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario inició una relación sentimental con un compañero de trabajo llamado Roberto."
+   },
+   {
+    "dias_atras": 60,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario adoptó un gato negro llamado 'Frijol' además de su perro Chocolate."
+   },
+   {
+    "dias_atras": 45,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario cambió a las memelas de picadillo con asiento."
+   },
+   {
+    "dias_atras": 30,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario cambió de trabajo a la escuela primaria rural 'Ignacio Manuel Altamirano' en Tlacolula."
+   },
+   {
+    "dias_atras": 15,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta del usuario ahora es escribir un libro de cuentos infantiles bilingües."
+   },
+   {
+    "dias_atras": 178,
+    "tipo": "episodio",
+    "contenido": "Fui al mercado 20 de Noviembre a desayunar un tasajo con chorizo y un chocolate con agua."
+   },
+   {
+    "dias_atras": 172,
+    "tipo": "episodio",
+    "contenido": "Me reuní con los 28 alumnos de tercer grado para planear la kermés del Día del Niño."
+   },
+   {
+    "dias_atras": 165,
+    "tipo": "episodio",
+    "contenido": "Compré 3 metros de tela de manta en el centro para confeccionar los trajes del bailable de la Guelaguetza escolar."
+   },
+   {
+    "dias_atras": 158,
+    "tipo": "episodio",
+    "contenido": "Fui a una clínica en la colonia Reforma a ponerme la vacuna contra la influenza."
+   },
+   {
+    "dias_atras": 150,
+    "tipo": "episodio",
+    "contenido": "Visité a mis papás en su casa del barrio de Xochimilco y comimos mole negro con pollo."
+   },
+   {
+    "dias_atras": 142,
+    "tipo": "episodio",
+    "contenido": "Me caí levemente en las escaleras de la escuela pero solo fue un susto y un rasponcito en la rodilla."
+   },
+   {
+    "dias_atras": 135,
+    "tipo": "episodio",
+    "contenido": "Fui a la Biblioteca Pública Central a buscar libros de poesía oaxaqueña para mis dinámicas de lectura."
+   },
+   {
+    "dias_atras": 128,
+    "tipo": "episodio",
+    "contenido": "Me gasté 450 pesos en la compra de libretas y lápices de colores para los niños de escasos recursos."
+   },
+   {
+    "dias_atras": 120,
+    "tipo": "episodio",
+    "contenido": "Fui a dar un paseo dominical con mi perro Chocolate por el Llano y nos tomamos una nieve deelote."
+   },
+   {
+    "dias_atras": 112,
+    "tipo": "episodio",
+    "contenido": "Me enteré de que reprobé por un punto una tarea clave de mi maestría y me puse muy triste."
+   },
+   {
+    "dias_atras": 105,
+    "tipo": "episodio",
+    "contenido": "Fui a Tlacolula de Matamoros a visitar el tianguis dominical y compré barro negro y dos piezas de pan de yema."
+   },
+   {
+    "dias_atras": 98,
+    "tipo": "episodio",
+    "contenido": "Me invitó un café Roberto, el maestro de educación física, en la plazuela de Santo Domingo."
+   },
+   {
+    "dias_atras": 90,
+    "tipo": "episodio",
+    "contenido": "Fui al médico general porque traía una tos terca que duró más de una semana."
+   },
+   {
+    "dias_atras": 82,
+    "tipo": "episodio",
+    "contenido": "Me compré unos huaraches de cuero tradicionales en Mitla para estrenarlos en el festival."
+   },
+   {
+    "dias_atras": 75,
+    "tipo": "episodio",
+    "contenido": "Fui a la fiesta patronal de Santa María del Tule y me subí a la rueda de la fortuna."
+   },
+   {
+    "dias_atras": 68,
+    "tipo": "episodio",
+    "contenido": "Me gasté 1,200 pesos en la veterinaria para desparasitar y vacunar al gato Frijol que acababa de rescatar."
+   },
+   {
+    "dias_atras": 60,
+    "tipo": "episodio",
+    "contenido": "Fui a la feria del libro en el Jardín Conzatti y compré tres novelas de autores mexicanos."
+   },
+   {
+    "dias_atras": 52,
+    "tipo": "episodio",
+    "contenido": "Me tocó organizar la clausura del ciclo escolar y terminamos ensayando hasta las 6 de la tarde."
+   },
+   {
+    "dias_atras": 44,
+    "tipo": "episodio",
+    "contenido": "Fui a comer memelas con Roberto al puesto de doña Lupita cerca de la terminal."
+   },
+   {
+    "dias_atras": 36,
+    "tipo": "episodio",
+    "contenido": "Me mudé provisionalmente con ayuda de mi hermano menor a una recámara más cerca de mi nuevo trabajo."
+   },
+   {
+    "dias_atras": 28,
+    "tipo": "episodio",
+    "contenido": "Fui a conocer a mis nuevos 22 alumnos en Tlacolula y me recibieron con dibujos muy bonitos."
+   },
+   {
+    "dias_atras": 20,
+    "tipo": "episodio",
+    "contenido": "Me compré una libreta de pasta dura artesanal para empezar a redactar los cuentos infantiles."
+   },
+   {
+    "dias_atras": 12,
+    "tipo": "episodio",
+    "contenido": "Fui al mirador de San Felipe del Agua a ver el atardecer con Roberto y Chocolate."
+   },
+   {
+    "dias_atras": 5,
+    "tipo": "episodio",
+    "contenido": "Me dio una fuerte indigestión por comer salsa de chicatana muy picante y tuve que faltar un día a clases."
+   },
+   {
+    "dias_atras": 1,
+    "tipo": "episodio",
+    "contenido": "Fui al cajero automático a retirar dinero para pagar la renta y hacer despensa en el mercado."
+   }
+  ],
+  "clave": "s02"
+ },
+ {
+  "nombre": "Donaciano Garza Menchaca",
+  "descripcion": "Jubilado ferrocarrilero de 67 años, originario de Monterrey pero radicado en Querétaro, apasionado de la carpintería y la historia de los trenes.",
+  "entradas": [
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "nombre_usuario",
+    "contenido": "El usuario se llama Donaciano Garza Menchaca."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "edad_usuario",
+    "contenido": "El usuario tiene 67 años de edad."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cumpleanos_usuario",
+    "contenido": "El cumpleaños del usuario es el 12 de abril."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "ciudad_usuario",
+    "contenido": "El usuario vive en la ciudad de Querétaro, Qro."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario está jubilado tras trabajar como maquinista de trenes."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "carrera_usuario",
+    "contenido": "La carrera del usuario fue en mecánica y operación ferroviaria en Ferrocarriles Nacionales de México."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario es viudo desde hace tres años."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "hijos_usuario",
+    "contenido": "El usuario tiene dos hijos llamados Rogelio y Sofía."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario tiene una gata llamada Princesa de raza caguama (calico)."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario es el cabrito al pastor y las enchiladas queretanas."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "musica_favorita",
+    "contenido": "La música favorita del usuario es la norteña clásica y los huapangos."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "color_favorito",
+    "contenido": "El color favorito del usuario es el azul marino."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "equipo_favorito",
+    "contenido": "El equipo de fútbol favorito del usuario son los Gallos Blancos de Querétaro."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pasatiempo_usuario",
+    "contenido": "El pasatiempo principal del usuario es la carpintería fina y restaurar muebles viejos."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "idioma_usuario",
+    "contenido": "El idioma nativo del usuario es el español."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "alergia_usuario",
+    "contenido": "El usuario es alérgico a la penicilina."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "auto_usuario",
+    "contenido": "El usuario maneja un Ford Maverick modelo 1978 color verde."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "transporte_usuario",
+    "contenido": "El usuario prefiere transportarse en su propio auto clásico o en camiones urbanos locales."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta principal del usuario es terminar una maqueta a escala de la antigua estación de trenes de Querétaro."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "tipo_de_sangre",
+    "contenido": "El tipo de sangre del usuario es O positivo."
+   },
+   {
+    "dias_atras": 178,
+    "tipo": "episodio",
+    "contenido": "Fui al mercado de La Cruz a comprar chiles toreados y cecina para almorzar con mi hijo Rogelio."
+   },
+   {
+    "dias_atras": 172,
+    "tipo": "episodio",
+    "contenido": "Me caí levemente en el patio trasero tratando de arreglar una tubería de cobre que goteaba."
+   },
+   {
+    "dias_atras": 165,
+    "tipo": "episodio",
+    "contenido": "Recibí una llamada de mi hija Sofía desde Monterrey para avisarme que ascendieron a su esposo en la maquiladora."
+   },
+   {
+    "dias_atras": 158,
+    "tipo": "episodio",
+    "contenido": "Fui a la tlapalería 'El Candado' en la colonia Calesa para buscar lija del 120 y manerales de bronce."
+   },
+   {
+    "dias_atras": 150,
+    "tipo": "episodio",
+    "contenido": "Me reuní en el Jardín Zenea con mis excompañeros jubilados de los ferrocarriles para recordar anécdotas de la ruta México-Nuevo Laredo."
+   },
+   {
+    "dias_atras": 142,
+    "tipo": "episodio",
+    "contenido": "Llevé a mi gata Princesa al veterinario en la clínica 'San Judas' porque traía una garrapata; le pusieron su vacuna antirrábica."
+   },
+   {
+    "dias_atras": 135,
+    "tipo": "episodio",
+    "contenido": "Fui a comer carnitas a 'El Pata' en Avenida Constituyentes y me tomé una cerveza Corona bien fría."
+   },
+   {
+    "dias_atras": 128,
+    "tipo": "episodio",
+    "contenido": "Me puse a afilar mis formones con una piedra de agua japonesa que me regaló mi sobrino el año pasado."
+   },
+   {
+    "dias_atras": 120,
+    "tipo": "episodio",
+    "contenido": "Fui a la sucursal de BBVA en Plaza Galerías para cobrar mi pensión y hacer el pago de la luz."
+   },
+   {
+    "dias_atras": 112,
+    "tipo": "episodio",
+    "contenido": "Me armé de paciencia y logré pintar la reja frontal de mi casa con esmalte color negro mate."
+   },
+   {
+    "dias_atras": 105,
+    "tipo": "episodio",
+    "contenido": "Fui al Estadio Corregidora a ver el partido del Querétaro contra el Atlas; perdimos dos a uno con un gol de último minuto."
+   },
+   {
+    "dias_atras": 98,
+    "tipo": "episodio",
+    "contenido": "Me enteré por el periódico de Querétaro que van a demoler una antigua bodega de carga en la vieja estación."
+   },
+   {
+    "dias_atras": 90,
+    "tipo": "episodio",
+    "contenido": "Fui al consultorio del doctor Estrada para mi revisión de la presión arterial; la traía en 130/85, un poco alta por el coraje del partido."
+   },
+   {
+    "dias_atras": 82,
+    "tipo": "episodio",
+    "contenido": "Me puse a armar los rieles de latón para la maqueta de la estación y se me rompió una unión con el soldador eléctrico."
+   },
+   {
+    "dias_atras": 75,
+    "tipo": "episodio",
+    "contenido": "Fui al tianguis de la dawn (El Tepe) a buscar piezas viejas de relojería y encontré una llave stilson de 10 pulgadas marca Crescent por 80 pesos."
+   },
+   {
+    "dias_atras": 68,
+    "tipo": "episodio",
+    "contenido": "Me visitó doña Chuy, mi vecina de enfrente, para regalarme un trozo de pan de elote recién horneado."
+   },
+   {
+    "dias_atras": 60,
+    "tipo": "episodio",
+    "contenido": "Fui a la Agencia Fiscal a pagar la tenencia de mi Ford Maverick 1978 y me tocó hacer dos horas de fila."
+   },
+   {
+    "dias_atras": 52,
+    "tipo": "episodio",
+    "contenido": "Me dio un fuerte dolor estomacal después de comerme unos tacos de tripa en la esquina de Zaragoza; tuve que tomarme un enterogermina."
+   },
+   {
+    "dias_atras": 45,
+    "tipo": "episodio",
+    "contenido": "Fui a la librería 'La Hoja' a hojear un libro ilustrado sobre las locomotoras de vapor en México que costaba 850 pesos."
+   },
+   {
+    "dias_atras": 38,
+    "tipo": "episodio",
+    "contenido": "Me compré una televisión nueva marca LG de 32 pulgadas en Elektra porque la anterior ya parpadeaba mucho de la pantalla."
+   },
+   {
+    "dias_atras": 30,
+    "tipo": "episodio",
+    "contenido": "Fui al taller mecánico de Don Beto a afinar el carburador del Maverick porque andaba echando mucho humo negro."
+   },
+   {
+    "dias_atras": 22,
+    "tipo": "episodio",
+    "contenido": "Me inscribí al taller de grabado en madera en el Centro Cultural Casa de la Contraparte en el centro histórico."
+   },
+   {
+    "dias_atras": 15,
+    "tipo": "episodio",
+    "contenido": "Fui a Tequisquiapan a pasar el fin de semana con mi hijo Rogelio y fuimos a comer barbacoa al pozo."
+   },
+   {
+    "dias_atras": 8,
+    "tipo": "episodio",
+    "contenido": "Me caí en la banqueta mojada saliendo de la panadería y me raspé la rodilla izquierda; nada grave, puras sarna."
+   },
+   {
+    "dias_atras": 2,
+    "tipo": "episodio",
+    "contenido": "Fui a la tienda de pinturas Comex a surtir galón y medio de barniz natural marino para proteger una mesa de pino que restauré."
+   },
+   {
+    "dias_atras": 40,
+    "tipo": "hecho",
+    "clave": "auto_usuario",
+    "contenido": "El usuario vendió su Ford Maverick y ahora maneja un Nissan Tsuru modelo 2011 color gris plata."
+   },
+   {
+    "dias_atras": 30,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario adoptó un perro mestizo de color café llamado 'Fierabrás' además de su gata Princesa."
+   },
+   {
+    "dias_atras": 20,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario comenzó una relación de noviazgo con una señora llamada Doña Carmen a quien conoció en el centro cultural."
+   },
+   {
+    "dias_atras": 10,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario cambió a las gorditas de migajas típicas del Mercado de la Cruz."
+   },
+   {
+    "dias_atras": 5,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta actual del usuario es montar una pequeña exposición comunitaria de carpintería y maquetas en el centro cívico."
+   }
+  ],
+  "clave": "s03"
+ },
+ {
+  "nombre": "Mateo Valdés Cruz",
+  "descripcion": "Estudiante de preparatoria de 17 años en Toluca, aficionado a la programación y al básquetbol.",
+  "entradas": [
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "nombre_usuario",
+    "contenido": "El usuario se llama Mateo Valdés Cruz."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "edad_usuario",
+    "contenido": "El usuario tiene 17 años."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cumpleanos_usuario",
+    "contenido": "El cumpleaños del usuario es el 14 de marzo."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "ciudad_usuario",
+    "contenido": "El usuario vive en Toluca, Estado de México."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "ocupacion_usuario",
+    "contenido": "El usuario es estudiante de preparatoria en el Plantel Dr. Ángel María Garibay K."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario tiene una perra rescatada llamada Lola."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario son las tortas de chilaquil verde."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "musica_favorita",
+    "contenido": "La música favorita del usuario es el rock alternativo y el indie en español."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "color_favorito",
+    "contenido": "El color favorito del usuario es el azul marino."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "deporte_usuario",
+    "contenido": "El deporte favorito del usuario es el básquetbol."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pasatiempo_usuario",
+    "contenido": "El pasatiempo principal del usuario es armar cubos de Rubik y programar en Python."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "idioma_usuario",
+    "contenido": "El idioma nativo del usuario es el español y estudia inglés de forma autodidacta."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "alergia_usuario",
+    "contenido": "El usuario es alérgico al polen y a la penicilina."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "transporte_usuario",
+    "contenido": "El usuario se desplaza por Toluca usando camiones urbanos y el sistema interurbano."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta a corto plazo del usuario es ganar el torneo estatal de programación de preparatorias."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "genero_videojuego_favorito",
+    "contenido": "El género de videojuegos favorito del usuario son los de estrategia en tiempo real."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario está soltero."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "equipo_favorito",
+    "contenido": "El equipo de fútbol favorito del usuario es el Club Deportivo Toluca."
+   },
+   {
+    "dias_atras": 90,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario empezó una relación con una compañera de clase llamada Sofía."
+   },
+   {
+    "dias_atras": 60,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario cambió a los tacos al pastor de una taquería cerca de su casa."
+   },
+   {
+    "dias_atras": 45,
+    "tipo": "hecho",
+    "clave": "transporte_usuario",
+    "contenido": "El usuario ahora se transporta principalmente en una bicicleta de montaña que le regalaron sus tíos."
+   },
+   {
+    "dias_atras": 30,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta del usuario cambió a conseguir una beca deportiva y académica en el Tec de Monterrey Campus Toluca."
+   },
+   {
+    "dias_atras": 15,
+    "tipo": "hecho",
+    "clave": "equipo_favorito",
+    "contenido": "El usuario dejó de interesarse en el fútbol local y ahora prefiere seguir la NBA."
+   },
+   {
+    "dias_atras": 175,
+    "tipo": "episodio",
+    "contenido": "Fui a Galerías Toluca con mi amigo Kevin a comer helado de mamey y a ver una película de terror que nos aburrió."
+   },
+   {
+    "dias_atras": 170,
+    "tipo": "episodio",
+    "contenido": "Me desvelé hasta las 3:00 a.m. intentando resolver un error de sintaxis en un script de Python para mi clase de computación."
+   },
+   {
+    "dias_atras": 162,
+    "tipo": "episodio",
+    "contenido": "Fui al Parque Alameda 2000 a correr con mi perra Lola, pero empezó a llover granizo y tuvimos que regresar corriendo empapados."
+   },
+   {
+    "dias_atras": 155,
+    "tipo": "episodio",
+    "contenido": "Me comí tres tortas de chilaquil verde en la fonda de doña Carmen afuera de la prepa y me dio una indigestión horrible."
+   },
+   {
+    "dias_atras": 148,
+    "tipo": "episodio",
+    "contenido": "Fui a la Librería Gandhi del centro de Toluca y gasté quinientos pesos en una novela gráfica de ciencia ficción."
+   },
+   {
+    "dias_atras": 140,
+    "tipo": "episodio",
+    "contenido": "Me caí de la patineta bajando una pendiente en la colonia San Bernardino y me raspé las dos palmas de las manos."
+   },
+   {
+    "dias_atras": 131,
+    "tipo": "episodio",
+    "contenido": "Fui al Estadio Nemesio Díez con mi papá para ver un partido del Toluca contra el América que terminó empatado a un gol."
+   },
+   {
+    "dias_atras": 120,
+    "tipo": "episodio",
+    "contenido": "Me saqué un 9.8 en el examen parcial de Física gracias a que estudié toda la noche con mi compañero Daniel."
+   },
+   {
+    "dias_atras": 110,
+    "tipo": "episodio",
+    "contenido": "Fui al Mercado 16 de Septiembre a comprar chiles en nogada con mi mamá para celebrar el cumpleaños de mi abuelita."
+   },
+   {
+    "dias_atras": 102,
+    "tipo": "episodio",
+    "contenido": "Me compré unos audífonos inalámbricos económicos en un puesto del centro porque los anteriores se rompieron en el transporte público."
+   },
+   {
+    "dias_atras": 95,
+    "tipo": "episodio",
+    "contenido": "Fui a una carne asada en casa de mi tío Roberto en Metepec y jugamos retas de básquetbol toda la tarde."
+   },
+   {
+    "dias_atras": 88,
+    "tipo": "episodio",
+    "contenido": "Me declaré a Sofía en la biblioteca de la prepa con una carta escrita a mano y aceptó ser mi novia."
+   },
+   {
+    "dias_atras": 75,
+    "tipo": "episodio",
+    "contenido": "Fui al Cosmovitral con Sofía en nuestra primera cita oficial; estuvimos dos horas admirando los vitrales y platicando de música."
+   },
+   {
+    "dias_atras": 65,
+    "tipo": "episodio",
+    "contenido": "Me pasé todo el sábado ayudando a mi papá a pintar la fachada de la casa de color gris perla."
+   },
+   {
+    "dias_atras": 54,
+    "tipo": "episodio",
+    "contenido": "Fui a la Marquesa con Sofía y unos amigos; comimos quesadillas de hongos y nos subimos a las cuatrimotos."
+   },
+   {
+    "dias_atras": 42,
+    "tipo": "episodio",
+    "contenido": "Me armé una PC de escritorio viejita comprando piezas usadas por Marketplace para poder compilar mis programas más rápido."
+   },
+   {
+    "dias_atras": 35,
+    "tipo": "episodio",
+    "contenido": "Fui al dentista en la zona centro para una limpieza dental y me diagnosticaron una caries que tuvieron que empastar."
+   },
+   {
+    "dias_atras": 27,
+    "tipo": "episodio",
+    "contenido": "Me quedé dormido en el camión urbano de regreso a casa y desperté hasta la base final en Zinacantepec."
+   },
+   {
+    "dias_atras": 18,
+    "tipo": "episodio",
+    "contenido": "Fui al concierto de una banda indie local en un foro underground cerca de Los Portales junto con Sofía y Kevin."
+   },
+   {
+    "dias_atras": 10,
+    "tipo": "episodio",
+    "contenido": "Me inscribí oficialmente al torneo de proyectos tecnológicos del Tec de Monterrey con una aplicación móvil para reportar baches."
+   },
+   {
+    "dias_atras": 3,
+    "tipo": "episodio",
+    "contenido": "Fui a cenar tacos al pastor con Sofía para festejar nuestro segundo mes de novios en la taquería El Pata."
+   },
+   {
+    "dias_atras": 1,
+    "tipo": "episodio",
+    "contenido": "Me compré unos tenis de básquetbol marca Charly en descuento para poder entrenar mejor en la cancha de la colonia."
+   }
+  ],
+  "clave": "s04"
+ },
+ {
+  "nombre": "Valeria Domínguez Soto",
+  "descripcion": "Enfermera de 31 años residente en Tijuana, apasionada por la música indie y los tacos de birria.",
+  "entradas": [
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "nombre_usuario",
+    "contenido": "El usuario se llama Valeria Domínguez Soto."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "edad_usuario",
+    "contenido": "El usuario tiene 31 años de edad."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cumpleanos_usuario",
+    "contenido": "El cumpleaños del usuario es el 14 de marzo."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "ciudad_usuario",
+    "contenido": "El usuario vive en Tijuana, Baja California."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario trabaja como enfermera en el Hospital General de Tijuana."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "carrera_usuario",
+    "contenido": "El usuario estudió la Licenciatura en Enfermería."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario está soltera."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "hijos_usuario",
+    "contenido": "El usuario no tiene hijos."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario tiene un perro pug llamado Chato."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario son los tacos de birria."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "musica_favorita",
+    "contenido": "El género musical favorito del usuario es el indie rock."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "color_favorito",
+    "contenido": "El color favorito del usuario es el verde olivo."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "equipo_favorito",
+    "contenido": "El equipo de fútbol favorito del usuario son los Xolos de Tijuana."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "deporte_usuario",
+    "contenido": "El deporte que practica el usuario es el yoga."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pasatiempo_usuario",
+    "contenido": "El pasatiempo del usuario es la jardinería de suculentas."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "idioma_usuario",
+    "contenido": "El idioma nativo del usuario es el español y habla inglés avanzado."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "alergia_usuario",
+    "contenido": "El usuario es alérgica a la penicilina."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "auto_usuario",
+    "contenido": "El usuario maneja un Honda Civic 2015 color gris."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cafe_favorito",
+    "contenido": "La bebida de café favorita del usuario es el latte con leche de avena."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "episodio",
+    "contenido": "Fui a cenar a la taquería 'El Francosas' en la Zona Río y me gasté 280 pesos en cuatro tacos y una sidral."
+   },
+   {
+    "dias_atras": 172,
+    "tipo": "episodio",
+    "contenido": "Me tocó doblar turno en urgencias; atendí a 14 pacientes durante la noche y salí agotada a las 7 de la mañana."
+   },
+   {
+    "dias_atras": 165,
+    "tipo": "episodio",
+    "contenido": "Compré tres macetas nuevas de barro en el mercado florido de la colonia Libertad para mis suculentas."
+   },
+   {
+    "dias_atras": 158,
+    "tipo": "episodio",
+    "contenido": "Fui al concierto de una banda local de indie en la Cacho y me encontré a mi excompañera de la prepa, Mariana."
+   },
+   {
+    "dias_atras": 150,
+    "tipo": "episodio",
+    "contenido": "Llevé a Chato al veterinario en la Cacho; le pusieron su vacuna antirrábica y me cobraron 450 pesos."
+   },
+   {
+    "dias_atras": 142,
+    "tipo": "episodio",
+    "contenido": "Me caí levemente en las escaleras del hospital por ir corriendo con el expediente 302, pero solo me raspé la rodilla."
+   },
+   {
+    "dias_atras": 135,
+    "tipo": "episodio",
+    "contenido": "Fui a Playas de Tijuana a ver el atardecer con un café americano y me quedé meditando en el malecón por dos horas."
+   },
+   {
+    "dias_atras": 128,
+    "tipo": "episodio",
+    "contenido": "Compré despensa en el Calimax de Cacho y gasté 1,200 pesos en verduras, leche de avena y pollo."
+   },
+   {
+    "dias_atras": 120,
+    "tipo": "episodio",
+    "contenido": "Me inscribí a una clase de repostería francesa en un centro comunitario de la Zona Centro."
+   },
+   {
+    "dias_atras": 112,
+    "tipo": "episodio",
+    "contenido": "Fui a Rosarito con mi amiga Sofía a comer mariscos al restaurante 'La Palapa' y nos gastamos 900 pesos en total."
+   },
+   {
+    "dias_atras": 105,
+    "tipo": "episodio",
+    "contenido": "Le cambié las llantas delanteras a mi Honda Civic en un taller de la Vía Rápida y me dolieron los 3,500 pesos."
+   },
+   {
+    "dias_atras": 98,
+    "tipo": "episodio",
+    "contenido": "Conocí a Mateo en una reunión de cumpleaños de mi prima en la Zona Este y estuvimos platicando toda la noche."
+   },
+   {
+    "dias_atras": 90,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario ahora tiene novio y se llama Mateo."
+   },
+   {
+    "dias_atras": 88,
+    "tipo": "episodio",
+    "contenido": "Fui a la Clínica San José a entregar mi renuncia porque acepté una plaza de supervisora en otro lado."
+   },
+   {
+    "dias_atras": 85,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario trabaja como enfermera supervisora en una clínica privada de Tijuana."
+   },
+   {
+    "dias_atras": 82,
+    "tipo": "episodio",
+    "contenido": "Me mudé de departamento; ahora rento un lugar más iluminado en la colonia Cacho con balcón."
+   },
+   {
+    "dias_atras": 80,
+    "tipo": "hecho",
+    "clave": "ciudad_usuario",
+    "contenido": "El usuario vive en la colonia Cacho en Tijuana, Baja California."
+   },
+   {
+    "dias_atras": 75,
+    "tipo": "episodio",
+    "contenido": "Adopté un gatito gris atigrado que encontré abandonado afuera de la farmacia y le puse por nombre 'Simón'."
+   },
+   {
+    "dias_atras": 70,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario tiene un perro pug llamado Chato y un gato gris llamado Simón."
+   },
+   {
+    "dias_atras": 62,
+    "tipo": "episodio",
+    "contenido": "Fui a cenar comida tailandesa con Mateo a un lugar nuevo en la Cacho y descubrí que ya no me gusta tanto el picante."
+   },
+   {
+    "dias_atras": 55,
+    "tipo": "episodio",
+    "contenido": "Compré boletos en preventa para el festival Tecate Coordenada que será en Guadalajara el próximo mes."
+   },
+   {
+    "dias_atras": 48,
+    "tipo": "episodio",
+    "contenido": "Me compré una bicicleta de montaña usada marca Raleigh en Mercado Libre por 2,800 pesos."
+   },
+   {
+    "dias_atras": 45,
+    "tipo": "hecho",
+    "clave": "deporte_usuario",
+    "contenido": "El deporte que practica el usuario es ciclismo de montaña y ya dejó el yoga."
+   },
+   {
+    "dias_atras": 38,
+    "tipo": "episodio",
+    "contenido": "Fui a hacerme un tatuaje de un pequeño helecho en el antebrazo derecho con un estudio en la Zona Centro."
+   },
+   {
+    "dias_atras": 30,
+    "tipo": "episodio",
+    "contenido": "Me inscribe a un diplomado en administración hospitalaria que tomaré en línea los fines de semana."
+   },
+   {
+    "dias_atras": 25,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta actual del usuario es terminar el diplomado en administración hospitalaria y conseguir un puesto directivo."
+   },
+   {
+    "dias_atras": 18,
+    "tipo": "episodio",
+    "contenido": "Choque el espejo retrovisor de mi Civic contra el portón de la clínica por salir distraída buscando las llaves."
+   },
+   {
+    "dias_atras": 10,
+    "tipo": "episodio",
+    "contenido": "Fui a comer con mis papás a su casa en Playas de Rosarito y mi mamá me preparó pozole verde."
+   },
+   {
+    "dias_atras": 5,
+    "tipo": "episodio",
+    "contenido": "Compré una cafetera espresso italiana en Amazon por 1,600 pesos porque me cansé de las cápsulas."
+   },
+   {
+    "dias_atras": 2,
+    "tipo": "episodio",
+    "contenido": "Me fui a rodar en bicicleta con Mateo por la ruta del Valle de Guadalupe y terminamos almorzando pan artesanal."
+   }
+  ],
+  "clave": "s05"
+ },
+ {
+  "nombre": "Esteban Garza Valdés",
+  "descripcion": "Abogado litigante de 42 años radicado en León, Guanajuato, apasionado por el derecho corporativo y el buen café.",
+  "entradas": [
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "nombre_usuario",
+    "contenido": "El usuario se llama Esteban Garza Valdés."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "edad_usuario",
+    "contenido": "El usuario tiene 42 años de edad."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cumpleanos_usuario",
+    "contenido": "El cumpleaños del usuario es el 14 de marzo."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "ciudad_usuario",
+    "contenido": "El usuario vive en León, Guanajuato."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario trabaja como abogado socio en el despacho Garza & Asociados."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "carrera_usuario",
+    "contenido": "El usuario estudió la carrera de Derecho en la Universidad de Guanajuato."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario está casado con Sofía desde hace 12 años."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "hijos_usuario",
+    "contenido": "El usuario tiene dos hijos llamados Mateo y Lucía."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario tiene un perro Golden Retriever llamado Bruno."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario son las enchiladas mineras estilo Guanajuato."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "musica_favorita",
+    "tipo_musica": "El usuario escucha principalmente rock en español de los ochenta y noventa.",
+    "contenido": "Al usuario le gusta escuchar rock clásico en español de los ochenta."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "color_favorito",
+    "contenido": "El color favorito del usuario es el azul marino."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "equipo_favorito",
+    "contenido": "El equipo de fútbol favorito del usuario es el Club León."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "deporte_usuario",
+    "contenido": "El usuario practica tenis los fines de semana."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pasatiempo_usuario",
+    "contenido": "El pasatiempo del usuario es leer novela histórica y coleccionar vinilos."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "auto_usuario",
+    "contenido": "El usuario maneja una camioneta SUV Mazda CX-5 modelo 2021."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cafetera_favorita",
+    "contenido": "El método de extracción de café favorito del usuario es la prensa francesa."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta a corto plazo del usuario es certificar su despacho en mediación mercantil."
+   },
+   {
+    "dias_atras": 175,
+    "tipo": "episodio",
+    "contenido": "Fui a cenar con Sofía al restaurante Panteón Taurino en el centro de León para celebrar nuestro aniversario número 12."
+   },
+   {
+    "dias_atras": 168,
+    "tipo": "episodio",
+    "contenido": "Me gané un juicio mercantil bastante pesado contra una empresa textil en Irapuato, logrando recuperar 1.8 millones de pesos para mi cliente."
+   },
+   {
+    "dias_atras": 160,
+    "tipo": "episodio",
+    "contenido": "Saqué a pasear a Bruno al Parque Metropolitano de León a las 7:00 am y se metió a la presa a nadar, me tocó regresarlo mojado en la cajuela."
+   },
+   {
+    "dias_atras": 152,
+    "tipo": "episodio",
+    "contenido": "Fui a una carne asada en casa de mi compadre Gerardo en el fraccionamiento El Molino y nos quedamos viendo el partido del León contra el América."
+   },
+   {
+    "dias_atras": 145,
+    "tipo": "episodio",
+    "contenido": "Me compré una tornamesa Audio-Technica usada en un bazar de la Zona Centro y estuve todo el domingo limpiando discos de Soda Stereo."
+   },
+   {
+    "dias_atras": 138,
+    "tipo": "episodio",
+    "contenido": "Fui a dar una plática sobre contratos mercantiles en la Facultad de Derecho de la Salle Bajío ante unos 80 alumnos."
+   },
+   {
+    "dias_atras": 130,
+    "tipo": "episodio",
+    "contenido": "Me dio una gastroenteritis fuerte el martes pasado por comer unos tacos de suadero en la calle López Mateos; tuve que cancelar tres audiencias."
+   },
+   {
+    "dias_atras": 121,
+    "tipo": "episodio",
+    "contenido": "Fui con Lucía a comprar sus útiles escolares a la papelería D릭터 en Plaza Mayor; se gastaron como 2,500 pesos en puras libretas."
+   },
+   {
+    "dias_atras": 115,
+    "tipo": "episodio",
+    "contenido": "Me fui a jugar un torneo relámpago de pádel en el club Campestre y mi pareja y yo perdimos en semifinales por un marcador de 6-4 y 7-5."
+   },
+   {
+    "dias_atras": 108,
+    "tipo": "episodio",
+    "contenido": "Fui al Consulado de Estados Unidos en Guadalajara a tramitar la renovación de mi visa láser acompañado de toda la familia."
+   },
+   {
+    "dias_atras": 100,
+    "tipo": "episodio",
+    "contenido": "Me puse a revisar escrituras públicas con un notario público en Silao hasta las 10 de la noche para cerrar la compraventa de una bodega industrial."
+   },
+   {
+    "dias_atras": 92,
+    "tipo": "episodio",
+    "contenido": "Fui a desayunar cabrito y gorditas a Silao con mi papá para festejar su cumpleaños setenta."
+   },
+   {
+    "dias_atras": 85,
+    "tipo": "episodio",
+    "contenido": "Me compré un libro nuevo de historia de México en la librería Gandhi de Plaza Mayor y me lo acabé en tres días."
+   },
+   {
+    "dias_atras": 77,
+    "tipo": "episodio",
+    "contenido": "Fui a visitar a mi hermana Claudia que vive en San Luis Potosí; nos fuimos en la Mazda y tardamos como dos horas y media de camino."
+   },
+   {
+    "dias_atras": 70,
+    "tipo": "episodio",
+    "contenido": "Me caí de la bicicleta fija en el gimnasio Smart Fit y me lastimé la rodilla izquierda; el doctor me mandó una semana de reposo."
+   },
+   {
+    "dias_atras": 62,
+    "tipo": "episodio",
+    "contenido": "Fui a firmar una alianza estratégica con otro despacho jurídico en la Ciudad de México, viajando en vuelo redondo por Aeroméxico."
+   },
+   {
+    "dias_atras": 55,
+    "tipo": "episodio",
+    "contenido": "Me armé una carnita asada en mi casa para ver la pelea de Saúl 'Canelo' Álvarez con mis cuñados."
+   },
+   {
+    "dias_atras": 48,
+    "tipo": "episodio",
+    "contenido": "Fui al Outlet Mulza a comprarme unos zapatos formales de piel color negro de la marca Flexi para los juicios orales."
+   },
+   {
+    "dias_atras": 40,
+    "tipo": "episodio",
+    "contenido": "Me inscribí en un diplomado en línea de arbitraje comercial internacional que imparte la Barra Mexicana de Abogados."
+   },
+   {
+    "dias_atras": 33,
+    "tipo": "episodio",
+    "contenido": "Fui con Mateo a su partido de fútbol llanero en la Deportiva del Estado; anotó dos goles y ganaron 3-1."
+   },
+   {
+    "dias_atras": 25,
+    "tipo": "episodio",
+    "contenido": "Me cambié de oficina a un edificio corporativo nuevo en el Blvd. Campestre, ahora tengo una vista hermosa hacia todo el norte de la ciudad."
+   },
+   {
+    "dias_atras": 18,
+    "tipo": "episodio",
+    "contenido": "Fui a cenar tacos de aire y caldos de oso al Barrio del Coecillo con Sofía aprovechando que soplaba aire fresco por la noche."
+   },
+   {
+    "dias_atras": 10,
+    "tipo": "episodio",
+    "contenido": "Me compré una cafetera espresso automática Breville porque ya me cansé de usar la prensa francesa todas las mañanas."
+   },
+   {
+    "dias_atras": 3,
+    "tipo": "episodio",
+    "contenido": "Fui al autolavado a dejar la camioneta y de paso compré boletos para el concierto de Luis Miguel que será en la Velaria de la Feria."
+   },
+   {
+    "dias_atras": 30,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario ahora es socio fundador de su propio despacho independiente 'Garza Consultores Legales'."
+   },
+   {
+    "dias_atras": 20,
+    "tipo": "hecho",
+    "clave": "auto_usuario",
+    "contenido": "El usuario vende su camioneta anterior y ahora maneja un auto eléctrico BYD Seal modelo 2023."
+   },
+   {
+    "dias_atras": 15,
+    "tipo": "hecho",
+    "clave": "cafetera_favorita",
+    "contenido": "El método de preparación de café favorito del usuario cambió a espresso automático con cafetera Breville."
+   },
+   {
+    "dias_atras": 10,
+    "tipo": "hecho",
+    "clave": "deporte_usuario",
+    "contenido": "El usuario dejó el tenis temporalmente y ahora practica pádel tres veces por semana."
+   },
+   {
+    "dias_atras": 5,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La nueva meta a corto plazo del usuario es abrir una sucursal de su despacho en la ciudad de Irapuato antes de que termine el año."
+   }
+  ],
+  "clave": "s06"
+ },
+ {
+  "nombre": "Valeria Garza Morales",
+  "descripcion": "Diseñadora gráfica independiente de 26 años que vive en la colonia Narvarte, CDMX.",
+  "entradas": [
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "nombre_usuario",
+    "contenido": "El usuario se llama Valeria Garza Morales."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "edad_usuario",
+    "contenido": "El usuario tiene 26 años."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cumpleanos_usuario",
+    "contenido": "El cumpleaños del usuario es el 14 de marzo."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "ciudad_usuario",
+    "contenido": "El usuario vive en la Ciudad de México, específicamente en la colonia Narvarte."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "carrera_usuario",
+    "contenido": "El usuario estudió la carrera de Diseño Gráfico en la UNAM."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario trabaja como diseñadora gráfica junior en una agencia de publicidad llamada Creativa MX."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario tiene un novio llamado Rodrigo que es programador."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario tiene una gata llamada Menta de dos años."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario son los tacos al pastor con mucha piña."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "musica_favorita",
+    "contenido": "La música favorita del usuario es el indie rock y el pop alternativo."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "color_favorito",
+    "contenido": "El color favorito del usuario es el verde menta."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "equipo_favorito",
+    "contenido": "El equipo de fútbol favorito del usuario es el Cruz Azul."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "transporte_usuario",
+    "contenido": "El usuario se transporta principalmente en Metrobús y ECOBICI."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta a corto plazo del usuario es ahorrar para comprar una tableta gráfica iPad Pro."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cafe_favorito",
+    "contenido": "La cafetería favorita del usuario es Chiquitito Café en la Condesa."
+   },
+   {
+    "dias_atras": 178,
+    "tipo": "episodio",
+    "contenido": "Fui a cenar tacos al pastor a El Vilsito con Rodrigo para celebrar nuestro aniversario de tres años."
+   },
+   {
+    "dias_atras": 172,
+    "tipo": "episodio",
+    "contenido": "Me compré una planta Monstera deliciosa en el mercado de Jamaica para la sala de mi depa."
+   },
+   {
+    "dias_atras": 165,
+    "tipo": "episodio",
+    "contenido": "Fui al concierto de una banda indie llamada Little Jesus en el Lunario del Auditorio Nacional."
+   },
+   {
+    "dias_atras": 158,
+    "tipo": "episodio",
+    "contenido": "Me quedé trabajando hasta las 11 de la noche en la agencia Creativa MX terminando una campaña para una marca de zapatos."
+   },
+   {
+    "dias_atras": 150,
+    "tipo": "episodio",
+    "contenido": "Fui a desayunar chilaquiles verdes con mi amiga Sofía a una fondita cerca del Parque Delta."
+   },
+   {
+    "dias_atras": 142,
+    "tipo": "episodio",
+    "contenido": "Me caí de la ECOBICI en Eje Central por esquivar un bache, por suerte solo fue un susto y un raspón en la rodilla."
+   },
+   {
+    "dias_atras": 135,
+    "tipo": "episodio",
+    "contenido": "Fui al Museo Tamayo a ver la exposición de arte contemporáneo con Rodrigo el domingo por la tarde."
+   },
+   {
+    "dias_atras": 128,
+    "tipo": "episodio",
+    "contenido": "Me compré la tableta gráfica iPad Pro que tanto quería después de juntar mis ahorros durante seis meses."
+   },
+   {
+    "dias_atras": 120,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta actual del usuario es aprender animación 3D en Blender."
+   },
+   {
+    "dias_atras": 115,
+    "tipo": "episodio",
+    "contenido": "Fui a visitar a mis papás que viven en Coyoacán y comimos barbacoa el domingo en familia."
+   },
+   {
+    "dias_atras": 108,
+    "tipo": "episodio",
+    "contenido": "Me intoxiqué bien feo comiendo unos mariscos en un local de la Narvarte y tuve que ir al doctor."
+   },
+   {
+    "dias_atras": 100,
+    "tipo": "episodio",
+    "contenido": "Renuncié a mi puesto en Creativa MX porque me sentía muy estresada y mal pagada."
+   },
+   {
+    "dias_atras": 98,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario trabaja actualmente como diseñadora gráfica freelance independiente."
+   },
+   {
+    "dias_atras": 92,
+    "tipo": "episodio",
+    "contenido": "Me adopté un perrito cachorro mestizo que rescaté de la calle y le puse por nombre Bruno."
+   },
+   {
+    "dias_atras": 90,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario tiene una gata llamada Menta y un perrito recién adoptado llamado Bruno."
+   },
+   {
+    "dias_atras": 85,
+    "tipo": "episodio",
+    "contenido": "Fui a la Roma a comprar café de grano en Buna y me compré un panqué de plátano delicioso."
+   },
+   {
+    "dias_atras": 78,
+    "tipo": "episodio",
+    "contenido": "Me mudé a otro departamento más iluminado, todavía en la Narvarte pero más cerca del Parque Pilares."
+   },
+   {
+    "dias_atras": 75,
+    "tipo": "hecho",
+    "clave": "ciudad_usuario",
+    "contenido": "El usuario vive en la CDMX, en la colonia Narvarte Poniente, cerca del Parque Pilares."
+   },
+   {
+    "dias_atras": 70,
+    "tipo": "episodio",
+    "contenido": "Fui al cine Tonalá a ver una película independiente mexicana con mi amiga Sofía."
+   },
+   {
+    "dias_atras": 62,
+    "tipo": "episodio",
+    "contenido": "Terminé mi relación con Rodrigo de mutuo acuerdo porque queríamos cosas distintas para el futuro."
+   },
+   {
+    "dias_atras": 60,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario está soltera actualmente."
+   },
+   {
+    "dias_atras": 55,
+    "tipo": "episodio",
+    "contenido": "Me compré una cafetera italiana de émbolo porque decidí empezar a hacerme mi propio café de especialidad en casa."
+   },
+   {
+    "dias_atras": 48,
+    "tipo": "episodio",
+    "contenido": "Fui a correr con Bruno por primera vez al Parque Hundido a las 7:00 de la mañana."
+   },
+   {
+    "dias_atras": 40,
+    "tipo": "episodio",
+    "contenido": "Me inscribí a un curso online avanzado de animación 3D y motion graphics en Domestika."
+   },
+   {
+    "dias_atras": 32,
+    "tipo": "episodio",
+    "contenido": "Fui a comer ramen con Sofía a un lugar muy bueno en la Juárez llamado Rokai."
+   },
+   {
+    "dias_atras": 25,
+    "tipo": "episodio",
+    "contenido": "Me enfermé de gripe estacional y tuve que guardar reposo en cama durante todo el fin de semana."
+   },
+   {
+    "dias_atras": 18,
+    "tipo": "episodio",
+    "contenido": "Fui al concierto de Taylor Swift en el Foro Sol y canté todas las canciones a todo pulmón con mis amigas."
+   },
+   {
+    "dias_atras": 15,
+    "tipo": "hecho",
+    "clave": "musica_favorita",
+    "contenido": "La música favorita del usuario ahora incluye pop comercial y música pop en español de los 2000s además del indie rock."
+   },
+   {
+    "dias_atras": 10,
+    "tipo": "episodio",
+    "contenido": "Me contrataron para diseñar toda la identidad visual y branding de una nueva marca de mezcal artesanal oaxaqueño."
+   },
+   {
+    "dias_atras": 5,
+    "tipo": "episodio",
+    "contenido": "Fui a la Cineteca Nacional a ver una función al aire libre con Bruno y Sofía."
+   },
+   {
+    "dias_atras": 1,
+    "tipo": "episodio",
+    "contenido": "Me compré un libro de ilustración botánica en la polar de la Roma y estuve dibujando toda la tarde en mi balcón."
+   }
+  ],
+  "clave": "s07"
+ },
+ {
+  "nombre": "Regino Beltrán Duarte",
+  "descripcion": "Agricultor sinaloense de 50 años dedicado al cultivo de hortalizas y granos en las afueras de Culiacán.",
+  "entradas": [
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "nombre_usuario",
+    "contenido": "El usuario se llama Regino Beltrán Duarte."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "edad_usuario",
+    "contenido": "El usuario tiene 50 años de edad."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cumpleanos_usuario",
+    "contenido": "El cumpleaños del usuario es el 7 de septiembre."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "ciudad_usuario",
+    "contenido": "El usuario vive en las afueras de Culiacán, Sinaloa."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario trabaja como agricultor y ejidatario."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "La pareja del usuario se llama Martha Elena Soto."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "hijos_usuario",
+    "contenido": "El usuario tiene dos hijos llamados Regino junior y Sofía."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario tiene un perro pastor alemán llamado Capitán."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario son los tacos gobernador de camarón."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "musica_favorita",
+    "contenido": "La música favorita del usuario son los corridos sinaloenses y la banda tradicional."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "color_favorito",
+    "contenido": "El color favorito del usuario es el verde olivo."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "equipo_favorito",
+    "contenido": "El equipo de béisbol favorito del usuario son los Tomateros de Culiacán."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "deporte_usuario",
+    "contenido": "El deporte favorito del usuario es el béisbol."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pasatiempo_usuario",
+    "contenido": "El pasatiempo del usuario es reparar motores antiguos de tractores."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "idioma_usuario",
+    "contenido": "El idioma nativo del usuario es el español."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "alergia_usuario",
+    "contenido": "El usuario es alérgico a la picadura de avispa."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "auto_usuario",
+    "contenido": "El usuario maneja una camioneta Ford F-150 modelo 2008."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cultivo_principal",
+    "contenido": "El cultivo principal del usuario es el tomate saladette."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta del usuario es exportar su producción de tomate directamente a Estados Unidos."
+   },
+   {
+    "dias_atras": 90,
+    "tipo": "hecho",
+    "clave": "auto_usuario",
+    "contenido": "El usuario cambió de vehículo y ahora maneja una Chevrolet Cheyenne 2021."
+   },
+   {
+    "dias_atras": 75,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario adoptó un nuevo cachorro mestizo llamado Centauro además de Capitán."
+   },
+   {
+    "dias_atras": 60,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "El usuario ahora prefiere el aguachile de callo de hacha por encima de los tacos gobernador."
+   },
+   {
+    "dias_atras": 45,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario dejó el ejido libre para asociarse formalmente en una nueva sociedad cooperativa agrícola."
+   },
+   {
+    "dias_atras": 30,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La nueva meta del usuario es certificar toda su parcela bajo normas orgánicas internacionales."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "episodio",
+    "contenido": "Fui a la junta ejidal en el poblado El Diez para revisar el suministro de agua para riego del canal Principal."
+   },
+   {
+    "dias_atras": 172,
+    "tipo": "episodio",
+    "contenido": "Me quedé tirado en la carretera Culiacán-Eldorado porque la bomba de gasolina de la Ford falló."
+   },
+   {
+    "dias_atras": 165,
+    "tipo": "episodio",
+    "contenido": "Compré 50 sacos de abono orgánico en la bodega de insumos agrícolas del Indio en el centro de Culiacán."
+   },
+   {
+    "dias_atras": 158,
+    "tipo": "episodio",
+    "contenido": "Fui con Martha a cenar mariscos al restaurante El Farallón y pedimos una torre de callo y camarón."
+   },
+   {
+    "dias_atras": 150,
+    "tipo": "episodio",
+    "contenido": "Contraté a cuatro jornaleros del estado de Oaxaca para ayudarme en la cosecha de tomate."
+   },
+   {
+    "dias_atras": 142,
+    "tipo": "episodio",
+    "contenido": "Me picó una avispa en la mano derecha mientras revisaba la manguera de riego por goteo; tuve que ponerme una inyección."
+   },
+   {
+    "dias_atras": 135,
+    "tipo": "episodio",
+    "contenido": "Fui al estadio Tomateros a ver el juego inaugural de la temporada con mi hijo Regino junior."
+   },
+   {
+    "dias_atras": 128,
+    "tipo": "episodio",
+    "contenido": "Me reuní con el ingeniero agrónomo Leonardo Estrada para analizar una plaga de mosquita blanca en el terreno norte."
+   },
+   {
+    "dias_atras": 120,
+    "tipo": "episodio",
+    "contenido": "Fui al banco a tramitar un crédito refaccionario de 200,000 pesos para comprar un tractor nuevo."
+   },
+   {
+    "dias_atras": 112,
+    "tipo": "episodio",
+    "contenido": "Celebré mi cumpleaños número 50 con una carnita asada en el rancho junto a toda la familia."
+   },
+   {
+    "dias_atras": 105,
+    "tipo": "episodio",
+    "contenido": "Me pasé todo el domingo desarmando la transmisión de un tractor John Deere modelo 1980 en el taller."
+   },
+   {
+    "dias_atras": 98,
+    "tipo": "episodio",
+    "contenido": "Fui a la feria ganadera regional en Culiacán y compré dos toros cebú para engorda."
+   },
+   {
+    "dias_atras": 90,
+    "tipo": "episodio",
+    "contenido": "Vendí mi vieja camioneta Ford F-150 y compré la Cheyenne 2021 en una agencia del bulevar Pedro Infante."
+   },
+   {
+    "dias_atras": 82,
+    "tipo": "episodio",
+    "contenido": "Me cayó una fuerte tormenta local que inundó dos hectáreas de cultivo de chile serrano."
+   },
+   {
+    "dias_atras": 75,
+    "tipo": "episodio",
+    "contenido": "Encontré un perrito abandonado a la orilla del dren pluvial y me lo llevé al rancho para nombrarlo Centauro."
+   },
+   {
+    "dias_atras": 68,
+    "tipo": "episodio",
+    "contenido": "Fui al mercado Garmendia a desayunar birria de chivo con Martha y a comprar chiles secos."
+   },
+   {
+    "dias_atras": 60,
+    "tipo": "episodio",
+    "contenido": "Me reuní con los líderes de la Asociación de Agricultores del Río Culiacán para discutir los precios de garantía del maíz."
+   },
+   {
+    "dias_atras": 52,
+    "tipo": "episodio",
+    "contenido": "Llevé a mi hija Sofía a la Universidad Autónoma de Sinaloa a entregar sus documentos de inscripción."
+   },
+   {
+    "dias_atras": 45,
+    "tipo": "episodio",
+    "contenido": "Firmé los papeles de constitución de la nueva cooperativa agrícola con otros seis productores locales."
+   },
+   {
+    "dias_atras": 38,
+    "tipo": "episodio",
+    "contenido": "Me fracturé levemente un dedo del pie al caerse una tarima de madera en el empaque de hortalizas."
+   },
+   {
+    "dias_atras": 30,
+    "tipo": "episodio",
+    "contenido": "Fui a Guadalajara a una convención de agricultura orgánica para conocer nuevos métodos de control biológico."
+   },
+   {
+    "dias_atras": 22,
+    "tipo": "episodio",
+    "contenido": "Instalé un sistema nuevo de paneles solares en la bodega principal para bajar el costo de la luz eléctrica."
+   },
+   {
+    "dias_atras": 15,
+    "tipo": "episodio",
+    "contenido": "Me fui a pescar al río Tamazula con mi compadre Efraín y sacamos tres mojarras grandes."
+   },
+   {
+    "dias_atras": 8,
+    "tipo": "episodio",
+    "contenido": "Recibí la visita de los inspectores de sanidad vegetal para la primera revisión de certificación orgánica."
+   },
+   {
+    "dias_atras": 2,
+    "tipo": "episodio",
+    "contenido": "Fui a cenar tacos de asada al puesto de Don Chayo en la salida norte para festejar el fin de semana."
+   }
+  ],
+  "clave": "s08"
+ },
+ {
+  "nombre": "Esteban Morales Cruz",
+  "descripcion": "Músico veracruzano de 29 años que toca en bodas y eventos tropicales.",
+  "entradas": [
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "nombre_usuario",
+    "contenido": "El usuario se llama Esteban Morales Cruz."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "edad_usuario",
+    "contenido": "El usuario tiene 29 años."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cumpleanos_usuario",
+    "contenido": "El cumpleaños del usuario es el 14 de marzo."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "ciudad_usuario",
+    "contenido": "El usuario vive en el puerto de Veracruz."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario trabaja tocando teclado y sintetizador en el grupo musical 'Sabor Jarocho' para bodas y XV años."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario tiene una novia llamada Sofía que estudia enfermería."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario tiene un perro bóxer llamado 'Pirata'."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario son los camarones al mojo de ajo."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "musica_favorita",
+    "contenido": "La música favorita del usuario es la salsa gorda y el son jarocho tradicional."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "color_favorito",
+    "contenido": "El color favorito del usuario es el azul marino."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "equipo_favorito",
+    "contenido": "El equipo de fútbol favorito del usuario son los Tiburones Rojos de Veracruz (aunque ya no jueguen)."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "deporte_usuario",
+    "contenido": "Al usuario le gusta jugar béisbol los martes por la tarde con sus amigos del barrio."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "auto_usuario",
+    "contenido": "El usuario maneja un Nissan Tsuru modelo 2011 color blanco que usa para cargar sus teclados."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta del usuario es comprar su propio equipo de sonido profesional valorado en 45 mil pesos."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "instrumento_principal",
+    "contenido": "El instrumento musical principal del usuario es el teclado Yamaha PSR-S970."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "episodio",
+    "contenido": "Fui a tocar a una boda en Boca del Río en el salón 'Costa de Oro', terminamos a las 4 de la mañana y nos pagaron 2,500 pesos a cada uno."
+   },
+   {
+    "dias_atras": 175,
+    "tipo": "episodio",
+    "contenido": "Me compré unas cuerdas nuevas para la guitarra de respaldo en la tienda 'Música del Puerto' sobre la avenida Independencia."
+   },
+   {
+    "dias_atras": 170,
+    "tipo": "episodio",
+    "contenido": "Fui a cenar unas picadas jarochas con Sofía en el mercado Hidalgo, nos gastamos 120 pesos entre los dos."
+   },
+   {
+    "dias_atras": 165,
+    "tipo": "episodio",
+    "contenido": "Me quedé tirado con el Tsuru en pleno bulevar Ávila Camacho porque se calentó el radiador; tuve que llamar a una grúa que me cobró 600 pesos."
+   },
+   {
+    "dias_atras": 160,
+    "tipo": "episodio",
+    "contenido": "Fui a ensayar con el grupo 'Sabor Jarocho' al garage de Don Beto en la colonia Formando Hogar; montamos una versión nueva de 'La múcura'."
+   },
+   {
+    "dias_atras": 150,
+    "tipo": "episodio",
+    "contenido": "Me invitó mi compadre Charly a jugar un partido de béisbol en el parquequito de la Zamorana, dimos un jonrón y ganamos 8 a 6."
+   },
+   {
+    "dias_atras": 140,
+    "tipo": "episodio",
+    "contenido": "Fui a dejar a Sofía a la clínica donde hace sus prácticas de enfermería en la zona norte de Veracruz."
+   },
+   {
+    "dias_atras": 130,
+    "tipo": "episodio",
+    "contenido": "Me salió un contrato para tocar en una boda en Xalapa, tuvimos que rentar una camioneta Van con los muchachos para llevar todo el equipo de audio."
+   },
+   {
+    "dias_atras": 120,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta del usuario ahora es abrir su propio estudio de grabación casero para producir cumbias."
+   },
+   {
+    "dias_atras": 115,
+    "tipo": "episodio",
+    "contenido": "Fui al puerto a ver la llegada de los pesqueros al malecón temprano por la mañana; aproveché para comprar un kilo de jaiba fresca por 90 pesos."
+   },
+   {
+    "dias_atras": 110,
+    "tipo": "episodio",
+    "contenido": "Me compré una interfaz de audio Focusrite Scarlett 2i2 usada en Marketplace por 2,800 pesos para empezar mi estudio casero."
+   },
+   {
+    "dias_atras": 100,
+    "tipo": "episodio",
+    "contenido": "Fui a tocar a unos XV años en el salón 'Los Faroles'; al cumpleañero le armamos un set especial de cumbias rebajadas."
+   },
+   {
+    "dias_atras": 95,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario terminó su relación con Sofía y ahora está soltero."
+   },
+   {
+    "dias_atras": 90,
+    "tipo": "episodio",
+    "contenido": "Me puse a limpiar a fondo el Tsuru blanco y le saqué todos los cables de audio viejos que rodaban en la cajuela desde el año pasado."
+   },
+   {
+    "dias_atras": 85,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario adoptó un gatito gris al que llamó 'Moño'."
+   },
+   {
+    "dias_atras": 80,
+    "tipo": "episodio",
+    "contenido": "Fui al veterinario con Moño porque traía una pequeña infección en la oreja; la consulta y las gotas salieron en 450 pesos."
+   },
+   {
+    "dias_atras": 75,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario cambiaron a los tacos dorados de cazón."
+   },
+   {
+    "dias_atras": 70,
+    "tipo": "episodio",
+    "contenido": "Me fui a comer unos buenos tacos de cazón a la marisquería 'El Pescadito' en la avenida Díaz Mirón."
+   },
+   {
+    "dias_atras": 60,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario dejó el grupo 'Sabor Jarocho' y ahora toca como tecladista invitado en el 'Grupo K-Ch Be'."
+   },
+   {
+    "dias_atras": 55,
+    "tipo": "episodio",
+    "contenido": "Fui al primer ensayo formal con el 'Grupo K-Ch Be' en un estudio rentado por la zona de Laguna del Coyol; nos tardamos tres horas sacando puras cumbias sonorenses."
+   },
+   {
+    "dias_atras": 45,
+    "tipo": "episodio",
+    "contenido": "Me tocó tocar en una boda en la ex hacienda de San José en Cardel; el calor estaba a 38 grados y casi se nos quema un amplificador por el sol."
+   },
+   {
+    "dias_atras": 35,
+    "tipo": "hecho",
+    "clave": "auto_usuario",
+    "contenido": "El usuario vendió el Nissan Tsuru y ahora maneja un Chevrolet Chevy monza 2006 color gris."
+   },
+   {
+    "dias_atras": 30,
+    "tipo": "episodio",
+    "contenido": "Fui a tramitar la tenencia del Chevy gris recién comprado a las oficinas de hacienda del estado en el centro de Veracruz."
+   },
+   {
+    "dias_atras": 20,
+    "tipo": "episodio",
+    "contenido": "Me invitaron a tocar palomazo en un bar bohemio llamado 'La Casona de Doña Lucha' en el Callejón de la Campana; canté unas de Agustín Lara."
+   },
+   {
+    "dias_atras": 10,
+    "tipo": "episodio",
+    "contenido": "Fui a comprar un micrófono Shure SM58 nuevo en la tienda de instrumentos musical 'Yamaha' del centro comercial Plaza Américas, me costó 2,499 pesos."
+   },
+   {
+    "dias_atras": 3,
+    "tipo": "episodio",
+    "contenido": "Me armé una carnita asada en mi casa con los muchachos del grupo 'K-Ch Be' para celebrar que nos contrataron para tocar en tres bodas seguidas el próximo mes."
+   }
+  ],
+  "clave": "s09"
+ },
+ {
+  "nombre": "Mariana Garza Villarreal",
+  "descripcion": "Contadora pública de 36 años, apasionada por el café de grano y la contabilidad forense, residente en Saltillo, Coahuila.",
+  "entradas": [
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "nombre_usuario",
+    "contenido": "El usuario se llama Mariana Garza Villarreal."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "edad_usuario",
+    "contenido": "El usuario tiene 36 años."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cumpleanos_usuario",
+    "contenido": "El cumpleaños del usuario es el 14 de marzo."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "ciudad_usuario",
+    "contenido": "El usuario vive en Saltillo, Coahuila."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario trabaja como contadora senior en una consultora fiscal llamada Soluciones Saltillo."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "carrera_usuario",
+    "contenido": "El usuario estudió la carrera de Contaduría Pública."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario está soltera."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "hijos_usuario",
+    "contenido": "El usuario no tiene hijos."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario tiene una gata llamada Lola de tres años."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario son los tacos de trompo con salsa de chile manzano."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "musica_favorita",
+    "contenido": "La música favorita del usuario es el pop en español de los noventa y la música indie."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "color_favorito",
+    "contenido": "El color favorito del usuario es el verde esmeralda."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "equipo_favorito",
+    "contenido": "El equipo de fútbol favorito del usuario son los Tigres de la UANL."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "deporte_usuario",
+    "contenido": "El deporte favorito del usuario para practicar es el pádel."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pasatiempo_usuario",
+    "contenido": "El pasatiempo favorito del usuario es leer novelas de misterio y armar rompecabezas de mil piezas."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "idioma_usuario",
+    "contenido": "Los idiomas que domina el usuario son el español y el inglés."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "alergia_usuario",
+    "contenido": "El usuario tiene alergia diagnosticada a la penicilina."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "auto_usuario",
+    "contenido": "El usuario maneja un carro Nissan Versa modelo 2020 de color gris."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cafe_favorito",
+    "contenido": "El café favorito del usuario es el americano con un chorrito de leche deslactosada."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta a corto plazo del usuario es terminar una especialidad en impuestos internacionales."
+   },
+   {
+    "dias_atras": 178,
+    "tipo": "episodio",
+    "contenido": "Fui a cenar con mi amiga Sofía a un restaurante llamado El Rinconada en Saltillo; pedimos una orden de tacos y pagué 450 pesos en total."
+   },
+   {
+    "dias_atras": 170,
+    "tipo": "episodio",
+    "contenido": "Me compré un suéter verde esmeralda en la tienda Zara de Galerías Saltillo que me costó 899 pesos."
+   },
+   {
+    "dias_atras": 162,
+    "tipo": "episodio",
+    "contenido": "Fui al veterinario con mi gata Lola para su vacuna anual; el doctor Pérez me cobró 650 pesos por la consulta."
+   },
+   {
+    "dias_atras": 155,
+    "tipo": "episodio",
+    "contenido": "Me quedé hasta las 11 de la noche en la oficina revisando las declaraciones anuales de tres clientes difíciles."
+   },
+   {
+    "dias_atras": 148,
+    "tipo": "episodio",
+    "contenido": "Fui a la librerías El Péndulo en un viaje exprés a Monterrey y compré tres novelas de Stephen King gastando 1,200 pesos."
+   },
+   {
+    "dias_atras": 140,
+    "tipo": "episodio",
+    "contenido": "Me inscribí a un torneo relámpago de pádel en el club Campestre de Saltillo; mi pareja y yo perdimos en cuartos de final."
+   },
+   {
+    "dias_atras": 130,
+    "tipo": "episodio",
+    "contenido": "Fui al taller mecánico porque mi Nissan Versa rechinaba de los frenos; me salió en 2,300 pesos la reparación."
+   },
+   {
+    "dias_atras": 120,
+    "tipo": "episodio",
+    "contenido": "Me entrevisté con los directores de una empresa constructora local llamada Arcos para ofrecerles mis servicios independientes de auditoría."
+   },
+   {
+    "dias_atras": 110,
+    "tipo": "episodio",
+    "contenido": "Fui a desayunar machacado con huevo con mi papá en el mercado de Abastos; gastamos 180 pesos los dos."
+   },
+   {
+    "dias_atras": 100,
+    "tipo": "episodio",
+    "contenido": "Me compré una cafetera italiana de émbolo en HEB porque la vieja se rompió; me costó 550 pesos."
+   },
+   {
+    "dias_atras": 90,
+    "tipo": "episodio",
+    "contenido": "Fui a una carne asada en casa de mi primo Esteban en Ramos Arizpe y llevé dos botellas de vino tinto queretano."
+   },
+   {
+    "dias_atras": 82,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario ahora trabaja como contadora independiente con despacho propio."
+   },
+   {
+    "dias_atras": 80,
+    "tipo": "episodio",
+    "contenido": "Me mudé a un departamento nuevo de dos recámaras en la colonia República Poniente; la renta es de 9,500 pesos mensuales."
+   },
+   {
+    "dias_atras": 80,
+    "tipo": "hecho",
+    "clave": "ciudad_usuario",
+    "contenido": "El usuario sigue viviendo en Saltillo, Coahuila, pero se mudó a la colonia República Poniente."
+   },
+   {
+    "dias_atras": 75,
+    "tipo": "episodio",
+    "contenido": "Fui a la mueblería Dico a comprar un escritorio de madera para mi nueva oficina en casa, gastando 4,200 pesos."
+   },
+   {
+    "dias_atras": 65,
+    "tipo": "episodio",
+    "contenido": "Me adoptaron un perrito pug de dos meses que encontré en la calle; lo llevé al veterinario y le puse de nombre Bruno."
+   },
+   {
+    "dias_atras": 65,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario tiene dos mascotas: una gata llamada Lola y un pug llamado Bruno."
+   },
+   {
+    "dias_atras": 55,
+    "tipo": "episodio",
+    "contenido": "Fui a cenar sushi con un chavo que conocí en la aplicación Bumble llamado Rodrigo; fuimos a un local en el bulevar Cárdenas."
+   },
+   {
+    "dias_atras": 50,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario está saliendo formalmente con un hombre llamado Rodrigo."
+   },
+   {
+    "dias_atras": 40,
+    "tipo": "episodio",
+    "contenido": "Me compré una bicicleta de montaña marca Benotto para empezar a rodar los fines de semana en el parque Las Maravillas; me costó 6,800 pesos."
+   },
+   {
+    "dias_atras": 40,
+    "tipo": "hecho",
+    "clave": "deporte_usuario",
+    "contenido": "El usuario practica ciclismo de montaña y dejó de jugar pádel."
+   },
+   {
+    "dias_atras": 30,
+    "tipo": "episodio",
+    "contenido": "Fui al cine a ver la nueva película de terror mexicana en Cinépolis Sendero; compré palomitas grandes y gasté 240 pesos."
+   },
+   {
+    "dias_atras": 20,
+    "tipo": "episodio",
+    "contenido": "Me pinté el cabello de un tono castaño claro con destellos cobrizos en un salón del centro histórico de Saltillo."
+   },
+   {
+    "dias_atras": 12,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La nueva meta del usuario es abrir una sucursal física de su despacho contable y contratar a un asistente para el próximo año."
+   },
+   {
+    "dias_atras": 10,
+    "tipo": "episodio",
+    "contenido": "Fui a la feria del libro de Arteaga con Rodrigo y compramos dos poemarios y un café de olla."
+   },
+   {
+    "dias_atras": 3,
+    "tipo": "episodio",
+    "contenido": "Me puse a armar un rompecabezas de la ciudad de París con Bruno durmiendo a mis pies mientras escuchaba discos de Natalia Lafourcade."
+   }
+  ],
+  "clave": "s10"
+ },
+ {
+  "nombre": "Gumesindo \"Gume\" Pérez Valdés",
+  "descripcion": "Chofer de aplicación de 40 años en Puebla, amante del café de olla y los tacos al pastor, con un Nissan Versa gris y aspiraciones de poner su propia taquería.",
+  "entradas": [
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "nombre_usuario",
+    "contenido": "El usuario se llama Gumesindo Pérez Valdés, aunque todos le dicen Gume."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "edad_usuario",
+    "contenido": "El usuario tiene 40 años cumplidos."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cumpleanos_usuario",
+    "contenido": "El cumpleaños del usuario es el 12 de abril."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "ciudad_usuario",
+    "contenido": "El usuario vive en Puebla de Zaragoza, México."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario trabaja como chofer de aplicaciones de transporte privado."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "auto_usuario",
+    "contenido": "El usuario maneja un Nissan Versa modelo 2018 de color gris."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario está casado con su esposa llamada Lupita desde hace 12 años."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "hijos_usuario",
+    "contenido": "El usuario tiene dos hijos, un niño de 10 años llamado Mateo y una niña de 7 llamada Sofía."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario tiene una perra mestiza llamada Canela."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario son los tacos al pastor de la taquería El Pata Salada."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "musica_favorita",
+    "contenido": "La música favorita del usuario es la cumbia sonidera y el rock en español de los ochenta."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "color_favorito",
+    "contenido": "El color favorito del usuario es el azul rey."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "equipo_favorito",
+    "contenido": "El equipo de fútbol favorito del usuario es La Franja del Puebla."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pasatiempo_usuario",
+    "contenido": "El pasatiempo del usuario es armar rompecabezas los domingos libres."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "alergia_usuario",
+    "contenido": "El usuario es alérgico al marisco, en especial al camarón."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta del usuario es ahorrar para abrir un puesto de tacos estilo Puebla."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "zona_operacion",
+    "contenido": "La zona principal donde opera el usuario es Cholula y el centro histórico de Puebla."
+   },
+   {
+    "dias_atras": 178,
+    "tipo": "episodio",
+    "contenido": "Fui a cargar gasolina a la estación Pemex de la Diagonal Defensores de la República y gasté 650 pesos."
+   },
+   {
+    "dias_atras": 170,
+    "tipo": "episodio",
+    "contenido": "Me subió un cliente borracho a las 3 de la mañana saliendo del antro Black en Cholula que casi se queda dormido en el asiento trasero."
+   },
+   {
+    "dias_atras": 165,
+    "tipo": "episodio",
+    "contenido": "Fui con Lupita y los niños a comer cemitas al mercado El Carmen; gastamos 320 pesos en total."
+   },
+   {
+    "dias_atras": 158,
+    "tipo": "episodio",
+    "contenido": "Me tocó llevar a una doctora desde Amalucan hasta el Hospital de San José, y me dejó una propina de 50 pesos."
+   },
+   {
+    "dias_atras": 150,
+    "tipo": "episodio",
+    "contenido": "Fui a verificar el auto y afortunadamente pasó la verificación vehicular sin broncas en el verificentro de Las Torres."
+   },
+   {
+    "dias_atras": 142,
+    "tipo": "episodio",
+    "contenido": "Me estacioné cerca del zócalo de Puebla para comerme unas cemitas de carnitas mientras esperaba mi siguiente viaje."
+   },
+   {
+    "dias_atras": 135,
+    "tipo": "episodio",
+    "contenido": "Fui al partido del Puebla contra el América en el Estadio Cuauhtémoc; perdimos 2 a 1 con un gol de último minuto."
+   },
+   {
+    "dias_atras": 127,
+    "tipo": "episodio",
+    "contenido": "Me agarró una fuerte granizada en la zona de Angelópolis y tuve que esperarme debajo de un puente por media hora."
+   },
+   {
+    "dias_atras": 120,
+    "tipo": "hecho",
+    "clave": "auto_usuario",
+    "contenido": "El usuario vendió el Versa y ahora maneja un Chevrolet Aveo 2021 blanco para trabajar."
+   },
+   {
+    "dias_atras": 115,
+    "tipo": "episodio",
+    "contenido": "Fui al taller mecánico del maestro Chucho en la colonia Clavijero porque el Aveo empezó a hacer un ruido raro en la suspensión."
+   },
+   {
+    "dias_atras": 105,
+    "tipo": "episodio",
+    "contenido": "Me contrataron para hacer un viaje especial de Puebla a la Ciudad de México y gané 1,800 pesos libres de gasolina."
+   },
+   {
+    "dias_atras": 98,
+    "tipo": "episodio",
+    "contenido": "Fui a comprar croquetas a granel para Canela en el mercado de la 4 Norte; compré 5 kilos por 250 pesos."
+   },
+   {
+    "dias_atras": 90,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario cambió a las cemitas de milanesa con quesillo del mercado Hidalgo."
+   },
+   {
+    "dias_atras": 85,
+    "tipo": "episodio",
+    "contenido": "Me paró un tránsito abusivo en la Juárez porque dizque di mal la vuelta, pero lo arreglé con una propina de 200 pesos."
+   },
+   {
+    "dias_atras": 77,
+    "tipo": "episodio",
+    "contenido": "Fui al centro comercial Galerías Serdán al cine con Sofía a ver la nueva película de Pixar; nos gastamos 400 pesos en boletos y palomitas."
+   },
+   {
+    "dias_atras": 70,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario adoptó un gatito negro al que nombró Michi, además de tener a su perra Canela."
+   },
+   {
+    "dias_atras": 64,
+    "tipo": "episodio",
+    "contenido": "Me cancelaron un viaje de última hora justo cuando iba a recoger al pasajero en Lomas de Angelópolis; coraje me dio."
+   },
+   {
+    "dias_atras": 55,
+    "tipo": "episodio",
+    "contenido": "Fui a visitar a mi compadre Efraín a su casa en San Pedro Cholula y nos tomamos unas cervezas Victoria bien frías."
+   },
+   {
+    "dias_atras": 48,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta del usuario ahora es comprar un local rentado en la zona de San Manuel para iniciar su taquería."
+   },
+   {
+    "dias_atras": 40,
+    "tipo": "episodio",
+    "contenido": "Me multaron con 900 pesos por meterme accidentalmente a un carril exclusivo de la Red Urbana de Transporte Articulado (RUTA)."
+   },
+   {
+    "dias_atras": 32,
+    "tipo": "episodio",
+    "contenido": "Fui al tianguis de Los Lunes en San Martín Texmelucan a buscar refacciones usadas para el espejo retrovisor del Aveo."
+   },
+   {
+    "dias_atras": 25,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario sigue manejando en Uber por las mañanas, pero por las tardes ya atiende un puesto propio de tacos."
+   },
+   {
+    "dias_atras": 20,
+    "tipo": "episodio",
+    "contenido": "Me dio un fuerte dolor de estómago por comer tacos callejeros en la 14 Poniente y tuve que descansar todo el día."
+   },
+   {
+    "dias_atras": 12,
+    "tipo": "episodio",
+    "contenido": "Fui a la fayuca de la 10 Poniente a comprar un soporte nuevo para el celular que uso en el carro, me costó 150 pesos."
+   },
+   {
+    "dias_atras": 5,
+    "tipo": "episodio",
+    "contenido": "Me subió una señora muy amable que me regaló un pan de elote casero en agradecimiento por ayudarle con sus maletas pesadas."
+   },
+   {
+    "dias_atras": 1,
+    "tipo": "episodio",
+    "contenido": "Fui a cambiarle el aceite al Aveo y le compré llantas nuevas delanteras que me costaron 3,200 pesos en total."
+   }
+  ],
+  "clave": "s11"
+ },
+ {
+  "nombre": "Ximena Rivas Solís",
+  "descripcion": "Bióloga marina apasionada por la conservación de ecosistemas en Baja California Sur.",
+  "entradas": [
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "nombre_usuario",
+    "contenido": "El usuario se llama Ximena Rivas Solís."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "edad_usuario",
+    "contenido": "El usuario tiene 33 años."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cumpleanos_usuario",
+    "contenido": "El cumpleaños del usuario es el 14 de marzo."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "ciudad_usuario",
+    "contenido": "El usuario vive en La Paz, Baja California Sur."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario trabaja como investigadora marina en el Centro de Investigaciones Biológicas."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "carrera_usuario",
+    "contenido": "El usuario estudió Biología Marina en la Universidad Autónoma de Baja California Sur."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario está soltero."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "hijos_usuario",
+    "contenido": "El usuario no tiene hijos."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario tiene una gata llamada Sombra."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario son los tacos de pescado estilo baja."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "musica_favorita",
+    "contenido": "La música favorita del usuario es el rock alternativo y el indie en español."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "color_favorito",
+    "contenido": "El color favorito del usuario es el azul turquesa."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "deporte_usuario",
+    "contenido": "El deporte favorito del usuario es el buceo autónomo y la natación en aguas abiertas."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pasatiempo_usuario",
+    "contenido": "El pasatiempo del usuario es la fotografía submarina y la cerámica."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "idioma_usuario",
+    "contenido": "Los idiomas que habla el usuario son español e inglés fluido."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "alergia_usuario",
+    "contenido": "El usuario es alérgico al marisco, específicamente a los camarones."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "transporte_usuario",
+    "contenido": "El medio de transporte principal del usuario es una camioneta Nissan Pick-up modelo 2012."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta principal del usuario es publicar un artículo científico sobre arrecifes de coral en el Golfo de California."
+   },
+   {
+    "dias_atras": 90,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario comenzó una relación con un colega biólogo llamado Mateo."
+   },
+   {
+    "dias_atras": 60,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario cambió de trabajo y ahora es coordinadora de proyectos en una ONG ambientalista."
+   },
+   {
+    "dias_atras": 45,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario adoptó un perro mestizo llamado Pirata junto con su pareja."
+   },
+   {
+    "dias_atras": 30,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario cambió a los tacos de birria después de probar un puesto nuevo en el centro."
+   },
+   {
+    "dias_atras": 15,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La nueva meta del usuario es organizar una jornada de limpieza de playas en la Bahía de La Paz para el próximo mes."
+   },
+   {
+    "dias_atras": 178,
+    "tipo": "episodio",
+    "contenido": "Fui a bucear a la Isla Espíritu Santo y logré fotografiar a tres lobos marinos jugando con mi cámara subacuática."
+   },
+   {
+    "dias_atras": 172,
+    "tipo": "episodio",
+    "contenido": "Me quedé hasta tarde analizando muestras de plancton en el laboratorio con mi compañero Esteban."
+   },
+   {
+    "dias_atras": 165,
+    "tipo": "episodio",
+    "contenido": "Fui al malecón de La Paz a cenar tacos de pescado en 'El Estadio' y me encontré con una amiga de la universidad, Mariana."
+   },
+   {
+    "dias_atras": 158,
+    "tipo": "episodio",
+    "contenido": "Me inscribí a un taller de cerámica en la colonia Esterito; mi primera taza quedó completamente chueca."
+   },
+   {
+    "dias_atras": 150,
+    "tipo": "episodio",
+    "contenido": "Fui a una expedición de cuatro días en lancha por Loreto para censar poblaciones de ballena piloto."
+   },
+   {
+    "dias_atras": 142,
+    "tipo": "episodio",
+    "contenido": "Me desperté a las 5:00 am para ver el amanecer en Playa Balandra antes de que llegaran los turistas."
+   },
+   {
+    "dias_atras": 135,
+    "tipo": "episodio",
+    "contenido": "Fui al taller mecánico porque la batería de mi camioneta Nissan murió justo afuera del supermercado Chedraui."
+   },
+   {
+    "dias_atras": 128,
+    "tipo": "episodio",
+    "contenido": "Me compré un nuevo traje de neopreno de 3 milímetros marca Cressi en la tienda de buceo del centro."
+   },
+   {
+    "dias_atras": 120,
+    "tipo": "episodio",
+    "contenido": "Fui a cenar pozole a la casa de mis papás, quienes viven en la colonia El Mezquitito."
+   },
+   {
+    "dias_atras": 112,
+    "tipo": "episodio",
+    "contenido": "Me pasé todo el domingo editando 200 fotografías submarinas para un reporte técnico."
+   },
+   {
+    "dias_atras": 105,
+    "tipo": "episodio",
+    "contenido": "Fui a dar una plática sobre cambio climático a un grupo de 30 alumnos de preparatoria en el CBTIS 62."
+   },
+   {
+    "dias_atras": 98,
+    "tipo": "episodio",
+    "contenido": "Me compré boletos para ir al concierto de una banda tributo a Caifanes en un bar local llamado 'La Miserable'."
+   },
+   {
+    "dias_atras": 90,
+    "tipo": "episodio",
+    "contenido": "Fui a comer mariscos por error y olvidé mi alergia; terminé con una leve urticaria y tomando antihistamínicos."
+   },
+   {
+    "dias_atras": 82,
+    "tipo": "episodio",
+    "contenido": "Me mudé temporalmente a una casa más cerca de la playa en El Tecolote para facilitar el monitoreo de campo."
+   },
+   {
+    "dias_atras": 75,
+    "tipo": "episodio",
+    "contenido": "Fui a buceo nocturno y vi un pulpo mimético cazando; fue una experiencia fascinante."
+   },
+   {
+    "dias_atras": 68,
+    "tipo": "episodio",
+    "contenido": "Me entrevistaron en una radiodifusora local para hablar sobre la protección de los arrecifes coralinos."
+   },
+   {
+    "dias_atras": 60,
+    "tipo": "episodio",
+    "contenido": "Fui a firmar mi contrato con la nueva ONG ambientalista 'Océanos Vivos'."
+   },
+   {
+    "dias_atras": 52,
+    "tipo": "episodio",
+    "contenido": "Me caí de la tabla de paddle surf intentando rescatar una boya científica en la bahía."
+   },
+   {
+    "dias_atras": 45,
+    "tipo": "episodio",
+    "contenido": "Fui al refugio de animales municipal y adoptamos a Pirata, un perro juguetón de orejas grandes."
+   },
+   {
+    "dias_atras": 38,
+    "tipo": "episodio",
+    "contenido": "Me pasé la tarde armando un corral para los juguetes de Pirata en el patio de la casa."
+   },
+   {
+    "dias_atras": 30,
+    "tipo": "episodio",
+    "contenido": "Fui a cenar a un puesto callejero en la zona dorada y descubrí los mejores tacos de birria de La Paz."
+   },
+   {
+    "dias_atras": 22,
+    "tipo": "episodio",
+    "contenido": "Me reuní con los líderes de la comunidad pesquera de San Juan de los Planes para coordinar el monitoreo comunitario."
+   },
+   {
+    "dias_atras": 14,
+    "tipo": "episodio",
+    "contenido": "Fui a comprar 50 bolsas ecológicas y guantes de carnaza para la limpieza de playa que organicé."
+   },
+   {
+    "dias_atras": 7,
+    "tipo": "episodio",
+    "contenido": "Me pasé el sábado entero sacando 300 kilos de basura plástica de la playa junto a 45 voluntarios."
+   },
+   {
+    "dias_atras": 1,
+    "tipo": "episodio",
+    "contenido": "Me relajé viendo el atardecer en el malecón con Mateo y el perro Pirata tomando un café."
+   }
+  ],
+  "clave": "s12"
+ },
+ {
+  "nombre": "Mauricio Valadez Medina",
+  "descripcion": "Joven entusiasta del código que busca destacar en el desarrollo de software mientras disfruta de la feria y los videojuegos en Aguascalientes.",
+  "entradas": [
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "nombre_usuario",
+    "contenido": "El usuario se llama Mauricio Valadez Medina."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "edad_usuario",
+    "contenido": "El usuario tiene 23 años."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cumpleanos_usuario",
+    "contenido": "El cumpleaños del usuario es el 14 de marzo."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "ciudad_usuario",
+    "contenido": "El usuario vive en Aguascalientes, Ags."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario trabaja como programador junior en una consultora local llamada TechAgs."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "carrera_usuario",
+    "contenido": "El usuario es egresado de Ingeniería en Sistemas Computacionales."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario está soltero."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "hijos_usuario",
+    "contenido": "El usuario no tiene hijos."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario tiene un perro pug llamado Chispas."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario son las enchiladas placeras."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "musica_favorita",
+    "contenido": "Al usuario le gusta escuchar rock alternativo y música indie en español."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "color_favorito",
+    "contenido": "El color favorito del usuario es el azul marino."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "equipo_favorito",
+    "contenido": "El equipo de fútbol favorito del usuario es el Necaxa."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "deporte_usuario",
+    "contenido": "El usuario practica fútbol rápido los jueves por la noche."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pasatiempo_usuario",
+    "contenido": "El pasatiempo principal del usuario es jugar videojuegos en su PC los fines de semana."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "idioma_usuario",
+    "contenido": "El usuario habla español nativo y tiene un nivel B2 de inglés."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "alergia_usuario",
+    "contenido": "El usuario es alérgico al marisco, específicamente al camarón."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "auto_usuario",
+    "contenido": "El usuario maneja un Nissan Tsuru modelo 2011 color gris."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "transporte_usuario",
+    "contenido": "El usuario se transporta principalmente en su propio automóvil y ocasionalmente en camión urbano."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "lenguaje_favorito",
+    "contenido": "El lenguaje de programación favorito del usuario es JavaScript con TypeScript."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta a corto plazo del usuario es dominar React y Node.js para conseguir un aumento."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cafe_favorito",
+    "contenido": "Al usuario le encanta tomar café americano bien cargado por las mañanas."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "vivienda_usuario",
+    "contenido": "El usuario renta un departamento pequeño en la zona norte de Aguascalientes."
+   },
+   {
+    "dias_atras": 178,
+    "tipo": "episodio",
+    "contenido": "Fui a cenar tacos de carnitas al puesto de 'Don Gato' en la colonia Primo Verdad; gasté 120 pesos y estaban buenísimos."
+   },
+   {
+    "dias_atras": 170,
+    "tipo": "episodio",
+    "contenido": "Me quedé hasta las 2 de la mañana depurando un bug terrible en la base de datos de la chamba; al final era un error de sintaxis en SQL."
+   },
+   {
+    "dias_atras": 165,
+    "tipo": "episodio",
+    "contenido": "Fui al centro comercial Altaria con mi amigo Kevin a ver una película de terror que no me gustó tanto."
+   },
+   {
+    "dias_atras": 158,
+    "tipo": "episodio",
+    "contenido": "Compré una cafetera nueva de goteo en la tienda Coppel porque la anterior se quemó el fin de semana pasado."
+   },
+   {
+    "dias_atras": 150,
+    "tipo": "episodio",
+    "contenido": "Me armé un triatlon gamer de 12 horas jugando Elden Ring con mis cuates del Tec."
+   },
+   {
+    "dias_atras": 142,
+    "tipo": "episodio",
+    "contenido": "Fui a la Feria Nacional de San Marcos a comer una gordita y me subí a la rueda de la fortuna con una chava que conocí ahí."
+   },
+   {
+    "dias_atras": 135,
+    "tipo": "episodio",
+    "contenido": "Me chocó levemente un motociclista despistado sobre Avenida Madero; por suerte solo fue el tallón en la defensa del Tsuru."
+   },
+   {
+    "dias_atras": 120,
+    "tipo": "episodio",
+    "contenido": "Fui al Estadio Victoria a ver el partido del Necaxa contra el Atlas; perdimos 2 a 1 en el último minuto."
+   },
+   {
+    "dias_atras": 110,
+    "tipo": "episodio",
+    "contenido": "Me inscribí en un curso en línea de arquitectura de software para mejorar mi perfil profesional."
+   },
+   {
+    "dias_atras": 98,
+    "tipo": "episodio",
+    "contenido": "Fui a visitar a mis papás que viven rumbos a Calvillo; mi mamá me hizo un mole de olla excelente."
+   },
+   {
+    "dias_atras": 90,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario ahora trabaja como desarrollador frontend remoto para una empresa con sede en Guadalajara llamada KoderMx."
+   },
+   {
+    "dias_atras": 88,
+    "tipo": "episodio",
+    "contenido": "Me compré una nueva laptop Lenovo Legion con tarjeta gráfica dedicada para programar y viciar a gusto."
+   },
+   {
+    "dias_atras": 80,
+    "tipo": "episodio",
+    "contenido": "Fui a hacerme unos exámenes de rutina al laboratorio biomédico y salí bien de todo, aunque algo bajo en triglicéridos."
+   },
+   {
+    "dias_atras": 75,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario ahora tiene novia formal llamada Valeria."
+   },
+   {
+    "dias_atras": 70,
+    "tipo": "episodio",
+    "contenido": "Me fui de fin de semana a Guanajuato capital con Valeria; visitamos el callejón del beso y comimos enchiladas mineras."
+   },
+   {
+    "dias_atras": 60,
+    "tipo": "hecho",
+    "clave": "auto_usuario",
+    "contenido": "El usuario vendió su Tsuru y ahora maneja un Chevrolet Chevy modelo 2007 color rojo."
+   },
+   {
+    "dias_atras": 55,
+    "tipo": "episodio",
+    "contenido": "Me mudé a una casa un poco más grande junto con un roomie cerca de la clínica 8 del IMSS."
+   },
+   {
+    "dias_atras": 50,
+    "tipo": "hecho",
+    "clave": "vivienda_usuario",
+    "contenido": "El usuario comparte una casa rentada cerca de la clínica 8 del IMSS con un amigo."
+   },
+   {
+    "dias_atras": 45,
+    "tipo": "episodio",
+    "contenido": "Fui al cerro del Muerto a hacer senderismo con Valeria y casi no la cuento por la condición física."
+   },
+   {
+    "dias_atras": 35,
+    "tipo": "hecho",
+    "clave": "cafe_favorito",
+    "contenido": "Al usuario ahora le gusta tomar téchai latte en lugar de café negro por las mañanas."
+   },
+   {
+    "dias_atras": 30,
+    "tipo": "episodio",
+    "contenido": "Me compré un teclado mecánico inalambrico Keychron K2 con switches marrones que suena hermoso al teclear."
+   },
+   {
+    "dias_atras": 20,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La nueva meta del usuario es ahorrar para comprarse un terreno pequeño en las afueras de Aguascalientes."
+   },
+   {
+    "dias_atras": 15,
+    "tipo": "episodio",
+    "contenido": "Fui al concierto de una banda indie local llamada Los Daniels en un bar del centro llamado El Codo; gasté 350 pesos en la entrada."
+   },
+   {
+    "dias_atras": 10,
+    "tipo": "episodio",
+    "contenido": "Me puse a armar un bot de Discord en Node.js para automatizar la moderación del servidor de mis amigos."
+   },
+   {
+    "dias_atras": 3,
+    "tipo": "episodio",
+    "contenido": "Fui a cenar pozole con la familia de Valeria en su casa y me tocó lavar todos los platos."
+   },
+   {
+    "dias_atras": 1,
+    "tipo": "episodio",
+    "contenido": "Me desvelé configurando Linux en mi laptop personal para dejar Windows por completo."
+   }
+  ],
+  "clave": "s13"
+ },
+ {
+  "nombre": "Ximena Garza Valdés",
+  "descripcion": "Veterinaria apasionada de 35 años que vive en Morelia, Michoacán.",
+  "entradas": [
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "nombre_usuario",
+    "contenido": "El usuario se llama Ximena Garza Valdés."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "edad_usuario",
+    "contenido": "El usuario tiene 35 años."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cumpleanos_usuario",
+    "contenido": "El cumpleaños del usuario es el 14 de marzo."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "ciudad_usuario",
+    "contenido": "El usuario vive en Morelia, Michoacán."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario trabaja como veterinaria en la Clínica VetMorelia."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "carrera_usuario",
+    "contenido": "El usuario estudió Medicina Veterinaria y Zootecnia."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario está soltera."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "hijos_usuario",
+    "contenido": "El usuario no tiene hijos."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario tiene una perra bóxer llamada Frida."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario son las corundas y las uchepos."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "musica_favorita",
+    "contenido": "La música favorita del usuario es el rock en español de los ochenta."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "color_favorito",
+    "contenido": "El color favorito del usuario es el verde olivo."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "equipo_favorito",
+    "contenido": "El equipo de fútbol favorito del usuario es Monarcas Morelia."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "deporte_usuario",
+    "contenido": "El deporte que practica el usuario es el yoga."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pasatiempo_usuario",
+    "contenido": "El pasatiempo del usuario es la cerámica artesanal."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "alergia_usuario",
+    "contenido": "El usuario es alérgico al marisco, especialmente a los camarones."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "auto_usuario",
+    "contenido": "El usuario maneja un Nissan Tsuru modelo 2010."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta a corto plazo del usuario es abrir su propio consultorio móvil."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cafe_favorito",
+    "contenido": "El café favorito del usuario es el americano con un toque de canela."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "libro_favorito",
+    "contenido": "El libro favorito del usuario es Pedro Páramo de Juan Rulfo."
+   },
+   {
+    "dias_atras": 90,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario empezó una relación con un colega llamado Rodrigo."
+   },
+   {
+    "dias_atras": 60,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario renunció a VetMorelia y abrió su propia clínica llamada Huellitas."
+   },
+   {
+    "dias_atras": 45,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario adoptó a un gatito persa sordo llamado Pancho."
+   },
+   {
+    "dias_atras": 30,
+    "tipo": "hecho",
+    "clave": "auto_usuario",
+    "contenido": "El usuario vendió su Tsuru y compró una camioneta Renault Duster usada."
+   },
+   {
+    "dias_atras": 15,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La nueva meta del usuario es certificar su clínica en medicina felina."
+   },
+   {
+    "dias_atras": 178,
+    "tipo": "episodio",
+    "contenido": "Fui a cenar unas corundas con mi amiga Sofía al mercado de San Juan en Morelia."
+   },
+   {
+    "dias_atras": 172,
+    "tipo": "episodio",
+    "contenido": "Me tocó operar a un perro labrador de 7 años que se tragó tres calcetines enteros."
+   },
+   {
+    "dias_atras": 165,
+    "tipo": "episodio",
+    "contenido": "Compré 5 kilos de arcilla roja en el tianguis artesanal de Capula para mis clases de cerámica."
+   },
+   {
+    "dias_atras": 158,
+    "tipo": "episodio",
+    "contenido": "Fui al Cine Morelos a ver una función especial de cine mexicano independiente con Frida."
+   },
+   {
+    "dias_atras": 150,
+    "tipo": "episodio",
+    "contenido": "Me perdí manejando el Tsuru bajo la lluvia torrencial cerca de la calzada de San Diego."
+   },
+   {
+    "dias_atras": 142,
+    "tipo": "episodio",
+    "contenido": "Conocí a Rodrigo en un congreso de veterinaria en Pátzcuaro; platicamos sobre parasitología."
+   },
+   {
+    "dias_atras": 135,
+    "tipo": "episodio",
+    "contenido": "Me preparé un café americano cargado con canela mientras revisaba expedientes médicos a las 6 de la mañana."
+   },
+   {
+    "dias_atras": 128,
+    "tipo": "episodio",
+    "contenido": "Fui a la tenencia de Santa María a vacunar a 12 perros comunitarios con la brigada municipal."
+   },
+   {
+    "dias_atras": 120,
+    "tipo": "episodio",
+    "contenido": "Me tropecé en la clínica y tiré una bandeja con 15 frascos de vacunas antirrábicas."
+   },
+   {
+    "dias_atras": 112,
+    "tipo": "episodio",
+    "contenido": "Comí unos tacos de carnitas en el establecimiento 'Don Lupe' en Quiroga junto a mis papás."
+   },
+   {
+    "dias_atras": 105,
+    "tipo": "episodio",
+    "contenido": "Me compré unos tenis verdes para empezar a correr por las mañanas en el Bosque Cuauhtémoc."
+   },
+   {
+    "dias_atras": 98,
+    "tipo": "episodio",
+    "contenido": "Fui al taller mecánico porque el alternador del Tsuru falló justo frente a la fuente de Las Tarascas."
+   },
+   {
+    "dias_atras": 90,
+    "tipo": "episodio",
+    "contenido": "Me fui a cenar pozole con Rodrigo en su cumpleaños número 37."
+   },
+   {
+    "dias_atras": 82,
+    "tipo": "episodio",
+    "contenido": "Firmé el contrato de renta del local comercial en la colonia Las Americas para mi nueva clínica."
+   },
+   {
+    "dias_atras": 75,
+    "tipo": "episodio",
+    "contenido": "Me pasé todo el sábado pintando las paredes de la clínica de color verde olivo y blanco."
+   },
+   {
+    "dias_atras": 68,
+    "tipo": "episodio",
+    "contenido": "Fui a la feria del libro en el Centro Cultural Universitario y compré una edición ilustrada de Pedro Páramo."
+   },
+   {
+    "dias_atras": 60,
+    "tipo": "episodio",
+    "contenido": "Inauguré la veterinaria Huellitas con un brindis pequeño al que asistieron 20 personas cercanas."
+   },
+   {
+    "dias_atras": 52,
+    "tipo": "episodio",
+    "contenido": "Me equivoqué de ruta y llegué tarde a una cita con el contador por culpa del tráfico en Camelinas."
+   },
+   {
+    "dias_atras": 45,
+    "tipo": "episodio",
+    "contenido": "Rescaté a Pancho de una caja de cartón abandonada afuera del mercado de abastos."
+   },
+   {
+    "dias_atras": 38,
+    "tipo": "episodio",
+    "contenido": "Fui a tramitar las placas de la Renault Duster a las oficinas rentísticas del estado."
+   },
+   {
+    "dias_atras": 30,
+    "tipo": "episodio",
+    "contenido": "Me intoxiqué levemente por comer accidentalmente un taco que tenía un trozo de camarón oculto."
+   },
+   {
+    "dias_atras": 22,
+    "tipo": "episodio",
+    "contenido": "Llevé a Frida y a Pancho a su revisión general con la doctora Morales en la zona norte."
+   },
+   {
+    "dias_atras": 14,
+    "tipo": "episodio",
+    "contenido": "Me quedé hasta la madrugada diseñando el nuevo logotipo para la certificación felina."
+   },
+   {
+    "dias_atras": 7,
+    "tipo": "episodio",
+    "contenido": "Fui al mercado Hidalgo a comprar flores de cempasúchil y pan de muerto con Rodrigo."
+   },
+   {
+    "dias_atras": 1,
+    "tipo": "episodio",
+    "contenido": "Me tomé la tarde libre para descansar y leer un rato en el jardín botanico de la ciudad."
+   }
+  ],
+  "clave": "s14"
+ },
+ {
+  "nombre": "Esteban Garza Morales",
+  "descripcion": "Arquitecto de 48 años residente en San Luis Potosí, apasionado por el diseño sustentable y la gastronomía potosina.",
+  "entradas": [
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "nombre_usuario",
+    "contenido": "El usuario se llama Esteban Garza Morales."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "edad_usuario",
+    "contenido": "El usuario tiene 48 años."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cumpleanos_usuario",
+    "contenido": "El cumpleaños del usuario es el 14 de marzo."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "ciudad_usuario",
+    "contenido": "El usuario vive en San Luis Potosí, SLP."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario trabaja como arquitecto independiente en su propio despacho."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "carrera_usuario",
+    "contenido": "El usuario estudió Arquitectura en la Universidad Autónoma de San Luis Potosí."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario está casado con Sofía desde hace 20 años."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "hijos_usuario",
+    "contenido": "El usuario tiene dos hijos, Diego de 18 años y Valeria de 15 años."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario tiene un perro Golden Retriever llamado Bruno."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario son las enchiladas potosinas con cecina."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "musica_favorita",
+    "contenido": "Al usuario le gusta escuchar rock clásico en español y jazz."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "color_favorito",
+    "contenido": "El color favorito del usuario es el verde olivo."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "equipo_favorito",
+    "contenido": "El equipo de fútbol favorito del usuario es el Atlético de San Luis."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "deporte_usuario",
+    "contenido": "El usuario practica ciclismo de montaña los fines de semana."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pasatiempo_usuario",
+    "contenido": "El pasatiempo del usuario es la fotografía análoga urbana."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "idioma_usuario",
+    "contenido": "El usuario habla español como idioma nativo y tiene un nivel intermedio de inglés."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "alergia_usuario",
+    "contenido": "El usuario es alérgico al marisco, especialmente a los camarones."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "auto_usuario",
+    "contenido": "El usuario maneja una camioneta SUV Honda CR-V modelo 2018."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cafe_favorito",
+    "contenido": "El café favorito del usuario es el de altura de Coatepec, negro y sin azúcar."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta del usuario es terminar la construcción de su primera casa pasiva sustentable."
+   },
+   {
+    "dias_atras": 178,
+    "tipo": "episodio",
+    "contenido": "Fui a la zona industrial a revisar los planos estructurales de la nueva nave de autopartes con el Ing. Rangel."
+   },
+   {
+    "dias_atras": 172,
+    "tipo": "episodio",
+    "contenido": "Me reuní con mi cliente, Don Armando, para definir los acabados de cantera para su residencia en Lomas del Parque."
+   },
+   {
+    "dias_atras": 165,
+    "tipo": "episodio",
+    "contenido": "Salí a rodar en bicicleta con mi hijo Diego por la presa de San José; recorrimos cerca de 32 kilómetros."
+   },
+   {
+    "dias_atras": 158,
+    "tipo": "episodio",
+    "contenido": "Fui al Centro Histórico a tomar fotos con mi cámara Pentax K1000 en la Plaza de Aranzazú."
+   },
+   {
+    "dias_atras": 150,
+    "tipo": "episodio",
+    "contenido": "Cenamos con Sofía y unos amigos en el restaurante 'Trattoria di Vanni' para celebrar nuestro aniversario."
+   },
+   {
+    "dias_atras": 142,
+    "tipo": "episodio",
+    "contenido": "Visité una ladrillera artesanal en Soledad de Graciano Sánchez para negociar tabique ecológico para un proyecto."
+   },
+   {
+    "dias_atras": 135,
+    "tipo": "episodio",
+    "contenido": "Me cayó mal una tostada de camarón en un evento social y pasé la noche con síntomas de mi alergia."
+   },
+   {
+    "dias_atras": 128,
+    "tipo": "episodio",
+    "contenido": "Fui al estadio Alfonso Lastras a ver el partido del Atlético de San Luis contra el León; empatamos a un gol."
+   },
+   {
+    "dias_atras": 120,
+    "tipo": "episodio",
+    "contenido": "Llevé a Bruno al veterinario en la colonia Tequisquiapan para su vacuna antirrábica anual."
+   },
+   {
+    "dias_atras": 112,
+    "tipo": "episodio",
+    "contenido": "Compré tres plantas de lavanda y dos macetas de barro en el vivero municipal para el patio de mi casa."
+   },
+   {
+    "dias_atras": 105,
+    "tipo": "episodio",
+    "contenido": "Me perdí en la carretera rumbo a Real de Catorce porque la señal de celular falló cerca de Matehuala."
+   },
+   {
+    "dias_atras": 98,
+    "tipo": "episodio",
+    "contenido": "Firmé el contrato de asociación con la arquitecta Marcela Treviño para abrir una sucursal de nuestro despacho en Querétaro."
+   },
+   {
+    "dias_atras": 91,
+    "tipo": "episodio",
+    "contenido": "Fui a la ferretería 'El Ancla' en la Avenida Eje Vial a comprar tornillería de acero inoxidable y sellador."
+   },
+   {
+    "dias_atras": 84,
+    "tipo": "episodio",
+    "contenido": "Asistí a una conferencia magistral sobre arquitectura bioclimática en el Centro de las Artes de San Luis Potosí."
+   },
+   {
+    "dias_atras": 77,
+    "tipo": "episodio",
+    "contenido": "Tuve una fuerte discusión con el contratista principal de la obra en Tangamanga por un retraso de tres semanas."
+   },
+   {
+    "dias_atras": 70,
+    "tipo": "episodio",
+    "contenido": "Me compré una nueva bicicleta de montaña marca Trek en la tienda especializada de la zona poniente."
+   },
+   {
+    "dias_atras": 63,
+    "tipo": "episodio",
+    "contenido": "Fui a cenar zacahuil con mi hija Valeria al Mercado Hidalgo después de salir de sus clases de violín."
+   },
+   {
+    "dias_atras": 56,
+    "tipo": "episodio",
+    "contenido": "Adoptamos a una gatita gris atigrada que encontramos abandonada afuera de la oficina; la llamamos 'Mina'."
+   },
+   {
+    "dias_atras": 49,
+    "tipo": "episodio",
+    "contenido": "Choqué ligeramente el retrovisor de mi Honda CR-V contra un poste en un estacionamiento subterráneo."
+   },
+   {
+    "dias_atras": 42,
+    "tipo": "episodio",
+    "contenido": "Compré una cafetera de émbolo (prensa francesa) para preparar mi café de grano por las mañanas."
+   },
+   {
+    "dias_atras": 35,
+    "tipo": "episodio",
+    "contenido": "Viajé a la Ciudad de México para visitar la exposición temporal sobre Luis Barragán en el Palacio de Bellas Artes."
+   },
+   {
+    "dias_atras": 28,
+    "tipo": "episodio",
+    "contenido": "Me mudé temporalmente a un departamento amueblado en la colonia del Valle en CDMX por el nuevo proyecto."
+   },
+   {
+    "dias_atras": 21,
+    "tipo": "episodio",
+    "contenido": "Fui a correr por primera vez al Parque México en la Condesa a las 6:30 de la mañana."
+   },
+   {
+    "dias_atras": 14,
+    "tipo": "episodio",
+    "contenido": "Perdí mi cartera negra de piel en el Metrobús de Insurgentes y tuve que cancelar todas mis tarjetas."
+   },
+   {
+    "dias_atras": 7,
+    "tipo": "episodio",
+    "contenido": "Compré un boleto de autobús ETN para regresar a San Luis Potosí a pasar el fin de semana con Sofía."
+   },
+   {
+    "dias_atras": 2,
+    "tipo": "episodio",
+    "contenido": "Cenamos cabrito al pastor en un restaurante tradicional en la zona de Tequis con toda la familia."
+   },
+   {
+    "dias_atras": 45,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario ahora es socio director de un despacho de arquitectura con oficinas en San Luis Potosí y Querétaro."
+   },
+   {
+    "dias_atras": 30,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario tiene dos mascotas: un perro Golden Retriever llamado Bruno y una gata gris llamada Mina."
+   },
+   {
+    "dias_atras": 25,
+    "tipo": "hecho",
+    "clave": "cafe_favorito",
+    "contenido": "El café favorito del usuario es el de prensa francesa con granos de Oaxaca."
+   },
+   {
+    "dias_atras": 15,
+    "tipo": "hecho",
+    "clave": "auto_usuario",
+    "contenido": "El usuario se desplaza principalmente en transporte público y Uber debido a su estancia temporal en la CDMX."
+   },
+   {
+    "dias_atras": 10,
+    "tipo": "hecho",
+    "clave": "deporte_usuario",
+    "contenido": "El usuario dejó temporalmente el ciclismo y ahora practica running matutino."
+   },
+   {
+    "dias_atras": 5,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La nueva meta del usuario es consolidar el despacho en el centro del país y certificar su primera obra bajo estándares LEED."
+   }
+  ],
+  "clave": "s15"
+ },
+ {
+  "nombre": "Valeria Rangel Duarte",
+  "descripcion": "Periodista de 30 años en Chihuahua enfocada en investigación local y cultura.",
+  "entradas": [
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "nombre_usuario",
+    "contenido": "El usuario se llama Valeria Rangel Duarte."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "edad_usuario",
+    "contenido": "El usuario tiene 30 años."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cumpleanos_usuario",
+    "contenido": "El cumpleaños del usuario es el 14 de marzo."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "ciudad_usuario",
+    "contenido": "El usuario vive en Chihuahua, Chihuahua."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario trabaja como reportera en el periódico El Heraldo de Chihuahua."
+   },
+   {
+    "dias_atras": 90,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario renunció al periódico y ahora es periodista independiente y colaboradora de revista local."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "carrera_usuario",
+    "contenido": "El usuario estudió la carrera de Ciencias de la Comunicación."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario está soltero actualmente."
+   },
+   {
+    "dias_atras": 60,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario empezó a salir con un arquitecto llamado Esteban."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "hijos_usuario",
+    "contenido": "El usuario no tiene hijos."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario tiene una perra mestiza llamada Frida de 4 años."
+   },
+   {
+    "dias_atras": 45,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario adoptó un gato gris llamado Pancho además de su perra Frida."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario son los tacos de barbacoa con tortilla de harina."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "musica_favorita",
+    "contenido": "La música favorita del usuario es el folk rock y la música norteña tradicional."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "color_favorito",
+    "contenido": "El color favorito del usuario es el verde olivo."
+   },
+   {
+    "dias_atras": 30,
+    "tipo": "hecho",
+    "clave": "color_favorito",
+    "contenido": "El color favorito del usuario cambió al azul marino tras redecorar su estudio."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "equipo_favorito",
+    "contenido": "El equipo de béisbol favorito del usuario son los Dorados de Chihuahua."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "deporte_usuario",
+    "contenido": "El deporte favorito del usuario es el senderismo."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pasatiempo_usuario",
+    "contenido": "El pasatiempo del usuario es la fotografía análoga en blanco y negro."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "idioma_usuario",
+    "contenido": "El usuario habla español como idioma nativo e inglés avanzado."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "alergia_usuario",
+    "contenido": "El usuario tiene alergia leve al polvo y al polen en primavera."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "auto_usuario",
+    "contenido": "El usuario maneja un Nissan Tsuru modelo 2011 color blanco."
+   },
+   {
+    "dias_atras": 120,
+    "tipo": "hecho",
+    "clave": "auto_usuario",
+    "contenido": "El usuario vendió su Tsuru y compró una camioneta Ford Escape 2016."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "transporte_usuario",
+    "contenido": "El medio de transporte principal del usuario es su propio automóvil."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cafe_favorito",
+    "contenido": "El café favorito del usuario es el americano negro sin azúcar."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta a corto plazo del usuario es terminar un reportaje sobre sequía en la Sierra Tarahumara."
+   },
+   {
+    "dias_atras": 50,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta actual del usuario es aplicar a una beca de periodismo en la Ciudad de México."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "zona_vivienda",
+    "contenido": "El usuario vive en la colonia San Felipe."
+   },
+   {
+    "dias_atras": 178,
+    "tipo": "episodio",
+    "contenido": "Fui a cenar burritos de deshebrada al local Doña Lucha en el centro de Chihuahua con mi colega Samuel."
+   },
+   {
+    "dias_atras": 170,
+    "tipo": "episodio",
+    "contenido": "Me entrevisté con Don Efraín, un artesano menonita en Cuauhtémoc, para mi reportaje sobre la industria lechera."
+   },
+   {
+    "dias_atras": 162,
+    "tipo": "episodio",
+    "contenido": "Fui a caminar por el Parque El Rejón con Frida, mi perra, y recorrimos exactamente 6.5 kilómetros."
+   },
+   {
+    "dias_atras": 155,
+    "tipo": "episodio",
+    "contenido": "Me gasté 850 pesos en rollos de película blanco y negro marca Ilford en la tienda Foto Studio Díaz."
+   },
+   {
+    "dias_atras": 145,
+    "tipo": "episodio",
+    "contenido": "Fui a cubrir una manifestación de agricultores frente al Palacio de Gobierno por el tema de la escasez de agua."
+   },
+   {
+    "dias_atras": 138,
+    "tipo": "episodio",
+    "contenido": "Me reuní con mi editora, Marcela, para entregarle el borrador con 4,200 palabras de la primera parte del reportaje."
+   },
+   {
+    "dias_atras": 130,
+    "tipo": "episodio",
+    "contenido": "Fui a desayunar huevos divorciados al restaurante La Casona frente al Parque Lerdo."
+   },
+   {
+    "dias_atras": 120,
+    "tipo": "episodio",
+    "contenido": "Me compré la camioneta Ford Escape 2016 en un lote de autos usados en la Avenida Tecnológico tras vender mi viejo Tsuru."
+   },
+   {
+    "dias_atras": 110,
+    "tipo": "episodio",
+    "contenido": "Fui a visitar el Museo Casa Chihuahua para ver la exposición temporal de fotografía revolucionaria."
+   },
+   {
+    "dias_atras": 100,
+    "tipo": "episodio",
+    "contenido": "Me pasé todo el sábado revelando rollos en mi improvisado cuarto oscuro en el baño de mi departamento en San Felipe."
+   },
+   {
+    "dias_atras": 90,
+    "tipo": "episodio",
+    "contenido": "Fui a renunciar formalmente a la redacción de El Heraldo tras cinco años de trabajar como reportera de planta."
+   },
+   {
+    "dias_atras": 82,
+    "tipo": "episodio",
+    "contenido": "Me senté en la cafetería Choco Late a redactar mi primer artículo como colaboradora independiente sobre la gentrificación en Chihuahua."
+   },
+   {
+    "dias_atras": 75,
+    "tipo": "episodio",
+    "contenido": "Fui a un concierto íntimo del grupo local Los Hermanos Sierra en un bar llamado El cow-boy."
+   },
+   {
+    "dias_atras": 65,
+    "tipo": "episodio",
+    "contenido": "Me armé de valor y le acepté una cita a Esteban, un arquitecto al que conocí en la inauguración de una galería en Zona Dorada."
+   },
+   {
+    "dias_atras": 60,
+    "tipo": "episodio",
+    "contenido": "Fui a cenar comida italiana con Esteban en el restaurante Trattoria Roma; pedimos pizza de pepperoni y vino tinto."
+   },
+   {
+    "dias_atras": 52,
+    "tipo": "episodio",
+    "contenido": "Me encontré un gato gris flaco maullando afuera de mi edificio y terminé llevándolo al veterinario."
+   },
+   {
+    "dias_atras": 45,
+    "tipo": "episodio",
+    "contenido": "Fui a comprar arenera y comida especial para mininos porque decidí bautizar al gato como Pancho y quedármelo."
+   },
+   {
+    "dias_atras": 38,
+    "tipo": "episodio",
+    "contenido": "Me la pasé llenando formatos en inglés y traduciendo mis mejores reportajes para postularme a la beca de periodismo en CDMX."
+   },
+   {
+    "dias_atras": 30,
+    "tipo": "episodio",
+    "contenido": "Fui a pintar las paredes de mi estudio con pintura azul marino para cambiarle el estilo al espacio donde trabajo."
+   },
+   {
+    "dias_atras": 22,
+    "tipo": "episodio",
+    "contenido": "Me fui de hiking con Esteban y Frida a las faldas del Cerro Grande; caminamos tres horas bajo el sol."
+   },
+   {
+    "dias_atras": 15,
+    "tipo": "episodio",
+    "contenido": "Fui a una carne asada de cumpleaños con mis papás y mis hermanos en la colonia Campestre-Lomas."
+   },
+   {
+    "dias_atras": 8,
+    "tipo": "episodio",
+    "contenido": "Me enteré por correo que pasé a la segunda ronda de entrevistas para la beca periodística que tanto quiero."
+   },
+   {
+    "dias_atras": 2,
+    "tipo": "episodio",
+    "contenido": "Fui a comprar cortinas nuevas a la mueblería del centro para terminar de arreglar la sala de mi departamento."
+   }
+  ],
+  "clave": "s16"
+ },
+ {
+  "nombre": "Mateo Valdés Cruz",
+  "descripcion": "Estudiante de doctorado en física de 27 años originario de Guanajuato capital, apasionado por la programación científica y el café de altura.",
+  "entradas": [
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "nombre_usuario",
+    "contenido": "El usuario se llama Mateo Valdés Cruz."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "edad_usuario",
+    "contenido": "El usuario tiene 27 años."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cumpleanos_usuario",
+    "contenido": "El cumpleaños del usuario es el 14 de marzo de 1997."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "ciudad_usuario",
+    "contenido": "El usuario vive en Guanajuato, Gto., cerca de la zona de los Pastitos."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario es asistente de investigación y becario del CONAHCYT en el CIMAT."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "carrera_usuario",
+    "contenido": "El usuario cursa el doctorado en física teórica."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario está soltero."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "hijos_usuario",
+    "contenido": "El usuario no tiene hijos."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario tiene un gato negro llamado Quark."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario son las enchiladas mineras."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "musica_favorita",
+    "contenido": "Al usuario le gusta escuchar rock clásico y jazz fusión."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "color_favorito",
+    "contenido": "El color favorito del usuario es el azul marino."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "equipo_favorito",
+    "contenido": "El usuario le va al Club León en la Liga MX."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "deporte_usuario",
+    "contenido": "El usuario practica natación tres veces por semana."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pasatiempo_usuario",
+    "contenido": "El pasatiempo del usuario es armar cubos de Rubik y maquetas."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "idioma_usuario",
+    "contenido": "El idioma nativo del usuario es el español y habla inglés avanzado."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "alergia_usuario",
+    "contenido": "El usuario es alérgico al polen de roble."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "transporte_usuario",
+    "contenido": "El usuario se desplaza principalmente a pie y en camiones urbanos."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "lenguaje_favorito",
+    "contenido": "El lenguaje de programación favorito del usuario es Python."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta a corto plazo del usuario es terminar el artículo sobre termodinámica no lineal."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cafeteria_frecuentada",
+    "contenido": "La cafetería favorita del usuario es Café tal."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "episodio",
+    "contenido": "Fui a la cantina El Tenampa con mis amigos del posgrado y cenamos unas tortas de carnitas."
+   },
+   {
+    "dias_atras": 172,
+    "tipo": "episodio",
+    "contenido": "Me quedé hasta las 3:00 am depurando un script en Python para simular campos magnéticos estelares."
+   },
+   {
+    "dias_atras": 165,
+    "tipo": "episodio",
+    "contenido": "Fui a la dulcería de la esquina y compré 200 gramos de cajeta de Celaya."
+   },
+   {
+    "dias_atras": 158,
+    "tipo": "episodio",
+    "contenido": "Me compré unos tenis Nike nuevos en Galerías Las Torres en León porque los viejos ya estaban rotos del talón."
+   },
+   {
+    "dias_atras": 150,
+    "tipo": "episodio",
+    "contenido": "Fui al Hospital General de Guanajuato a hacerme unos análisis de rutina por recomendación médica."
+   },
+   {
+    "dias_atras": 142,
+    "tipo": "episodio",
+    "contenido": "Me encontré a Sofía, mi ex compañera de la licenciatura, tomando un espresso en el centro y platicamos media hora."
+   },
+   {
+    "dias_atras": 135,
+    "tipo": "episodio",
+    "contenido": "Fui al cine a la plaza Alaia a ver la nueva película de ciencia ficción con mi amigo Rodrigo."
+   },
+   {
+    "dias_atras": 128,
+    "tipo": "episodio",
+    "contenido": "Me resfrié fuertemente y tuve que comprar 3 cajas de pastillas para la garganta en la farmacia Guadalajara."
+   },
+   {
+    "dias_atras": 120,
+    "tipo": "episodio",
+    "contenido": "Fui a la feria del libro en el auditorio de la UG y compré dos novelas de José Emilio Pacheco."
+   },
+   {
+    "dias_atras": 112,
+    "tipo": "episodio",
+    "contenido": "Me mudé de departamento; ahora rento un cuarto más amplio en el barrio de San Javier."
+   },
+   {
+    "dias_atras": 105,
+    "tipo": "hecho",
+    "clave": "ciudad_usuario",
+    "contenido": "El usuario vive en Guanajuato, Gto., en el barrio de San Javier."
+   },
+   {
+    "dias_atras": 100,
+    "tipo": "episodio",
+    "contenido": "Fui al mercado Embajadoras a desayunar birria y compré medio kilo de limones."
+   },
+   {
+    "dias_atras": 92,
+    "tipo": "episodio",
+    "contenido": "Me aceptaron un artículo científico provisional en una revista arbitrada de física."
+   },
+   {
+    "dias_atras": 85,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta a corto plazo del usuario es conseguir una estancia de investigación en el extranjero."
+   },
+   {
+    "dias_atras": 80,
+    "tipo": "episodio",
+    "contenido": "Fui a adoptar un gatito gris al refugio local para que Quark tuviera compañía, y le puse Bosón."
+   },
+   {
+    "dias_atras": 75,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario tiene dos gatos llamados Quark y Bosón."
+   },
+   {
+    "dias_atras": 70,
+    "tipo": "episodio",
+    "contenido": "Me compré un coche usado, un Chevy Monza 2005 color plata, para no depender tanto de los camiones."
+   },
+   {
+    "dias_atras": 65,
+    "tipo": "hecho",
+    "clave": "transporte_usuario",
+    "contenido": "El usuario se desplaza principalmente en su Chevy Monza 2005."
+   },
+   {
+    "dias_atras": 60,
+    "tipo": "episodio",
+    "contenido": "Fui a comer pozole a casa de mis papás en el municipio de Irapuato durante el fin de semana."
+   },
+   {
+    "dias_atras": 52,
+    "tipo": "episodio",
+    "contenido": "Me inscribí a un curso intensivo de alemán en el centro de idiomas de la Universidad."
+   },
+   {
+    "dias_atras": 45,
+    "tipo": "hecho",
+    "clave": "idioma_usuario",
+    "contenido": "El idioma nativo del usuario es el español, habla inglés avanzado y estudia alemán."
+   },
+   {
+    "dias_atras": 40,
+    "tipo": "episodio",
+    "contenido": "Fui al callejón del Beso guiando a unos colegas extranjeros que vinieron al simposio de física."
+   },
+   {
+    "dias_atras": 32,
+    "tipo": "episodio",
+    "contenido": "Me enamoré de Valeria, una chica que conocí en el seminario de matemáticas aplicadas."
+   },
+   {
+    "dias_atras": 28,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario tiene una relación sentimental con Valeria."
+   },
+   {
+    "dias_atras": 25,
+    "tipo": "episodio",
+    "contenido": "Fui a la papelería del Portal a comprar cartulinas y marcadores para preparar una exposición escolar."
+   },
+   {
+    "dias_atras": 18,
+    "tipo": "episodio",
+    "contenido": "Me regalaron una cafetera de émbolo y desde entonces cambié mi gusto por el café de grano tostado oscuro."
+   },
+   {
+    "dias_atras": 15,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario son los tacos de pastor y el café de grano oscuro."
+   },
+   {
+    "dias_atras": 10,
+    "tipo": "episodio",
+    "contenido": "Fui a la presa de la Olla a correr por la tarde para despejar la mente antes de los exámenes."
+   },
+   {
+    "dias_atras": 5,
+    "tipo": "episodio",
+    "contenido": "Me enteré de que me aprobaron la beca mixta para hacer una estancia de tres meses en Alemania."
+   },
+   {
+    "dias_atras": 1,
+    "tipo": "episodio",
+    "contenido": "Fui a la terminal de autobuses ETN a comprar mi boleto redondo rumbo a la CDMX para tramitar la visa."
+   }
+  ],
+  "clave": "s17"
+ },
+ {
+  "nombre": "Esperanza Morales Gómez",
+  "descripcion": "Dueña de una tienda de abarrotes tradicional de 55 años en Pachuca, Hidalgo.",
+  "entradas": [
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "nombre_usuario",
+    "contenido": "El usuario se llama Esperanza Morales Gómez."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "edad_usuario",
+    "contenido": "El usuario tiene 55 años."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cumpleanos_usuario",
+    "contenido": "El cumpleaños del usuario es el 18 de agosto."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "ciudad_usuario",
+    "contenido": "El usuario vive en Pachuca, Hidalgo."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario es dueña de una tienda de abarrotes llamada 'Abarrotes Doña Espesperanza'."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario es viuda desde hace ocho años."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "hijos_usuario",
+    "contenido": "El usuario tiene dos hijos llamados Carlos y Mariana."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario tiene un perro mestizo llamado 'Negrito'."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario son los pastes hidalguenses de frijol con chorizo."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "musica_favorita",
+    "contenido": "La música favorita del usuario son las baladas de José José."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "color_favorito",
+    "contenido": "El color favorito del usuario es el verde esmeralda."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "equipo_favorito",
+    "contenido": "El equipo de fútbol favorito del usuario es el Cruz Azul."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "deporte_usuario",
+    "contenido": "El deporte favorito del usuario es la caminata matutina."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pasatiempo_usuario",
+    "contenido": "El pasatiempo del usuario es tejer servilletas de ganchillo."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "idioma_usuario",
+    "contenido": "El idioma nativo del usuario es el español."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "alergia_usuario",
+    "contenido": "El usuario es alérgico a la penicilina."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "transporte_usuario",
+    "contenido": "El medio de transporte principal del usuario son los peseros (combis) locales."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta del usuario es ahorrar para cambiar el refrigerador comercial de la tienda."
+   },
+   {
+    "dias_atras": 90,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario comenzó una relación de noviazgo con Don Aurelio, el carnicero del mercado."
+   },
+   {
+    "dias_atras": 60,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario adoptó una gatita blanca llamada 'Nube' además de su perro Negrito."
+   },
+   {
+    "dias_atras": 45,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario ahora son los pastes de mole verde, después de probar los nuevos del centro."
+   },
+   {
+    "dias_atras": 30,
+    "tipo": "hecho",
+    "clave": "transporte_usuario",
+    "contenido": "El usuario compró una motoneta italika usada para repartir pedidos a domicilio."
+   },
+   {
+    "dias_atras": 15,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta del usuario cambió a pintar toda la fachada de la tienda de color azul."
+   },
+   {
+    "dias_atras": 178,
+    "tipo": "episodio",
+    "contenido": "Fui a la Central de Abastos de Pachuca a las 5:00 a.m. para surtir 3 cajas de aceite y 2 bultos de azúcar."
+   },
+   {
+    "dias_atras": 172,
+    "tipo": "episodio",
+    "contenido": "Me tropecé con un escalón en la bodega y se me cayeron 6 botellas de refresco de toronja."
+   },
+   {
+    "dias_atras": 165,
+    "tipo": "episodio",
+    "contenido": "Recibí la visita de mi hijo Carlos, quien vive en Querétaro, y trajimos carnitas para comer en familia."
+   },
+   {
+    "dias_atras": 158,
+    "tipo": "episodio",
+    "contenido": "Fui al centro de salud de la colonia Periodistas a aplicarme la vacuna contra la influenza."
+   },
+   {
+    "dias_atras": 150,
+    "tipo": "episodio",
+    "contenido": "Me quedé sin luz en la tienda durante 4 horas por culpa de un transformador que tronó en la calle principal."
+   },
+   {
+    "dias_atras": 142,
+    "tipo": "episodio",
+    "contenido": "Fui al mercado Benito Juárez a desayunar una barbacoa con consomé con mi comadre Lupita."
+   },
+   {
+    "dias_atras": 135,
+    "tipo": "episodio",
+    "contenido": "Me gasté 1,200 pesos en reparar la cortina metálica de la entrada porque se trabó del lado izquierdo."
+   },
+   {
+    "dias_atras": 128,
+    "tipo": "episodio",
+    "contenido": "Fui a la sucursal de BBVA en Plaza Galerías Pachuca formada por más de 40 minutos para depositar la venta semanal."
+   },
+   {
+    "dias_atras": 120,
+    "tipo": "episodio",
+    "contenido": "Me regalaron una planta de hierbabuena que coloqué en la ventana que da al patio."
+   },
+   {
+    "dias_atras": 112,
+    "tipo": "episodio",
+    "contenido": "Fui a la papelería 'El Lápiz' a comprar libretas nuevas para llevar la cuenta fiada de mis clientes."
+   },
+   {
+    "dias_atras": 105,
+    "tipo": "episodio",
+    "contenido": "Me dio un fuerte dolor de garganta y tuve que tomar té de jengibre con limón durante tres días seguidos."
+   },
+   {
+    "dias_atras": 98,
+    "tipo": "episodio",
+    "contenido": "Fui a la feria de San Francisco en Pachucas y me subí a la rueda de la fortuna con mi nieta Sofía."
+   },
+   {
+    "dias_atras": 88,
+    "tipo": "episodio",
+    "contenido": "Me equivoqué al dar el cambio a un cliente y perdí 50 pesos en billetes de denominación chica."
+   },
+   {
+    "dias_atras": 80,
+    "tipo": "episodio",
+    "contenido": "Fui a la tlapalería de la esquina a comprar pintura blanca para retocar una pared de la cocina."
+   },
+   {
+    "dias_atras": 72,
+    "tipo": "episodio",
+    "contenido": "Me visitó el inspector de reglamentos del municipio para revisar que tuviera los extintores vigentes."
+   },
+   {
+    "dias_atras": 65,
+    "tipo": "episodio",
+    "contenido": "Fui a la terminal de autobuses a despedir a mi hija Mariana que regresaba a su trabajo en la Ciudad de México."
+   },
+   {
+    "dias_atras": 55,
+    "tipo": "episodio",
+    "contenido": "Me robaron tres paquetes de jamón empacado del refrigerador abierto; tuve que poner cámaras falsas de cartón."
+   },
+   {
+    "dias_atras": 48,
+    "tipo": "episodio",
+    "contenido": "Fui al tianguis de los martes a comprar un suéter azul marino porque empezó a bajar mucho la temperatura."
+   },
+   {
+    "dias_atras": 40,
+    "tipo": "episodio",
+    "contenido": "Me gané una licuadora nueva en la rifa que organizó la Cerve Dama para los tenderos de la zona."
+   },
+   {
+    "dias_atras": 32,
+    "tipo": "episodio",
+    "contenido": "Fui a la Parroquia de la Asunción a rezar una novena por el aniversario luctuoso de mi difunto esposo."
+   },
+   {
+    "dias_atras": 25,
+    "tipo": "episodio",
+    "contenido": "Me puse a hacer tamales oaxaqueños para venderlos en la puerta de la tienda y se acabaron en menos de una hora."
+   },
+   {
+    "dias_atras": 18,
+    "tipo": "episodio",
+    "contenido": "Fui a la clínica dental 'Sonrisas' a que me ajustaran la placa dental superior que me lastimaba al comer."
+   },
+   {
+    "dias_atras": 10,
+    "tipo": "episodio",
+    "contenido": "Me caí levemente de la nueva motoneta al resbalar con grava suelta frente a la tortillería 'El Fénix'."
+   },
+   {
+    "dias_atras": 3,
+    "tipo": "episodio",
+    "contenido": "Fui con Don Aurelio a comprar 2 kilos de bistec para celebrar el cumpleaños de mi perro Negrito."
+   }
+  ],
+  "clave": "s18"
+ },
+ {
+  "nombre": "Alejandro Garza Montemayor",
+  "descripcion": "Piloto aviador comercial de 39 años radicado en Cancún, apasionado por el mar y los aviones.",
+  "entradas": [
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "nombre_usuario",
+    "contenido": "El usuario se llama Alejandro Garza Montemayor."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "edad_usuario",
+    "contenido": "El usuario tiene 39 años de edad."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cumpleanos_usuario",
+    "contenido": "El cumpleaños del usuario es el 14 de marzo."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "ciudad_usuario",
+    "contenido": "El usuario vive en Cancún, Quintana Roo."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario trabaja como piloto aviador comercial para una aerolínea nacional."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "carrera_usuario",
+    "contenido": "El usuario es licenciado en aeronáutica y piloto certificado."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario está casado con Sofía."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "hijos_usuario",
+    "contenido": "El usuario tiene un hijo llamado Mateo de 6 años."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario tiene un perro Golden Retriever llamado Bruno."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario son los tacos al pastor."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "musica_favorita",
+    "contenido": "La música favorita del usuario es el rock en español de los ochenta."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "color_favorito",
+    "contenido": "El color favorito del usuario es el azul marino."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "equipo_favorito",
+    "contenido": "El equipo de fútbol favorito del usuario es el Cruz Azul."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "deporte_usuario",
+    "contenido": "El deporte favorito del usuario es el pádel."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pasatiempo_usuario",
+    "contenido": "El pasatiempo del usuario es bucear en los arrecifes de Cozumel."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "idioma_usuario",
+    "contenido": "El usuario habla español nativo e inglés fluido."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "alergia_usuario",
+    "contenido": "El usuario es alérgico a los mariscos, especialmente al camarón."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "auto_usuario",
+    "contenido": "El usuario maneja una camioneta Mazda CX-5 modelo 2021."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "transporte_usuario",
+    "contenido": "El usuario se transporta principalmente en su automóvil por la zona hotelera."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "aerolinea_actual",
+    "contenido": "El usuario vuela para la aerolínea MayaAir."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta del usuario es comprar una casa frente a la playa en Isla Mujeres."
+   },
+   {
+    "dias_atras": 178,
+    "tipo": "episodio",
+    "contenido": "Fui a volar a la Ciudad de México en el vuelo 402; el clima estuvo muy turbulento al aterrizar en el AICM."
+   },
+   {
+    "dias_atras": 172,
+    "tipo": "episodio",
+    "contenido": "Me compré una nueva máscara de buceo en la tienda ScubaCancun de la Plaza Kukulcán."
+   },
+   {
+    "dias_atras": 165,
+    "tipo": "episodio",
+    "contenido": "Fui a cenar tacos al pastor a la taquería 'El Ñero' en Cancún con mi esposa Sofía."
+   },
+   {
+    "dias_atras": 158,
+    "tipo": "episodio",
+    "contenido": "Me tocó hacer escala de 14 horas en Monterrey y aproveché para visitar a mis compadres en San Pedro."
+   },
+   {
+    "dias_atras": 150,
+    "tipo": "episodio",
+    "contenido": "Fui a bucear al arrecife Palancar en Cozumel y vi una tortuga carey gigante."
+   },
+   {
+    "dias_atras": 142,
+    "tipo": "episodio",
+    "contenido": "Me quedé dormido viendo la final de la Liga MX porque el vuelo de Guadalajara terminó tardísimo."
+   },
+   {
+    "dias_atras": 135,
+    "tipo": "episodio",
+    "contenido": "Fui al cine con mi hijo Mateo a ver la nueva película de Pixar en Plaza Las Américas."
+   },
+   {
+    "dias_atras": 128,
+    "tipo": "episodio",
+    "contenido": "Me dio una leve intoxicación por comer un ceviche dudoso en Playa del Carmen."
+   },
+   {
+    "dias_atras": 120,
+    "tipo": "hecho",
+    "clave": "alergia_usuario",
+    "contenido": "El usuario descubrió recientemente que también es intolerante severo a la lactosa."
+   },
+   {
+    "dias_atras": 115,
+    "tipo": "episodio",
+    "contenido": "Fui a renovar mi licencia federal de piloto en las oficinas de la AFAC en Cancún."
+   },
+   {
+    "dias_atras": 108,
+    "tipo": "episodio",
+    "contenido": "Me compré una bicicleta de montaña Trek para rodar los fines de semana por la ciclopista."
+   },
+   {
+    "dias_atras": 100,
+    "tipo": "hecho",
+    "clave": "pasatiempo_usuario",
+    "contenido": "El pasatiempo actual del usuario es andar en bicicleta de montaña y ya dejó un poco el buceo."
+   },
+   {
+    "dias_atras": 95,
+    "tipo": "episodio",
+    "contenido": "Fui a una carne asada en casa de mi co-piloto Roberto en la zona residencial Cumbres."
+   },
+   {
+    "dias_atras": 88,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario adoptó un gatito rescatado llamado Eolo, además de su perro Bruno."
+   },
+   {
+    "dias_atras": 82,
+    "tipo": "episodio",
+    "contenido": "Me tocó volar hacia Tijuana con fuertes vientos cruzados; fue un despegue muy técnico."
+   },
+   {
+    "dias_atras": 75,
+    "tipo": "episodio",
+    "contenido": "Fui a desayunar chilaquiles verdes con Sofía al café 'Maracuyá' en el centro de Cancún."
+   },
+   {
+    "dias_atras": 68,
+    "tipo": "hecho",
+    "clave": "auto_usuario",
+    "contenido": "El usuario vendió la Mazda y ahora maneja un auto eléctrico BYD Yuan Plus."
+   },
+   {
+    "dias_atras": 60,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "clave_cambio": true,
+    "contenido": "El usuario cambió de trabajo y ahora es capitán instructor de vuelo en la aerolínea Volaris."
+   },
+   {
+    "dias_atras": 55,
+    "tipo": "episodio",
+    "contenido": "Fui a dar mi primera capacitación en simulador de vuelo al centro de entrenamiento en Guadalajara."
+   },
+   {
+    "dias_atras": 48,
+    "tipo": "episodio",
+    "contenido": "Me perdí el cumpleaños de mi sobrino por estar cubriendo un vuelo transatlántico hacia Madrid."
+   },
+   {
+    "dias_atras": 40,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La nueva meta del usuario es obtener su certificación para volar aeronaves tipo Airbus A350."
+   },
+   {
+    "dias_atras": 35,
+    "tipo": "episodio",
+    "contenido": "Fui a comer mariscos al restaurante 'Los de Pescado' aunque tuve que pedir tacos vegetarianos por mi alergia."
+   },
+   {
+    "dias_atras": 28,
+    "tipo": "episodio",
+    "contenido": "Me compré un telescopio Celestron para ver las estrellas desde la terraza de mi casa en Cancún."
+   },
+   {
+    "dias_atras": 20,
+    "tipo": "episodio",
+    "contenido": "Fui a visitar a mis padres a Monterrey por el fin de semana largo y comimos cabrito."
+   },
+   {
+    "dias_atras": 12,
+    "tipo": "episodio",
+    "contenido": "Me mudé oficialmente a una casa más grande con jardín en el fraccionamiento Lagos del Sol."
+   },
+   {
+    "dias_atras": 10,
+    "tipo": "hecho",
+    "clave": "ciudad_usuario",
+    "contenido": "El usuario sigue viviendo en Cancún, pero ahora en la zona residencial Lagos del Sol."
+   },
+   {
+    "dias_atras": 5,
+    "tipo": "episodio",
+    "contenido": "Fui al aeropuerto a recibir a Sofía y a Mateo que regresaban de visitar a sus abuelos en Mérida."
+   },
+   {
+    "dias_atras": 1,
+    "tipo": "episodio",
+    "contenido": "Me preparé un café espresso doble en casa antes de salir al Aeropuerto Internacional de Cancún para mi vuelo matutino."
+   }
+  ],
+  "clave": "s19"
+ },
+ {
+  "nombre": "Esteban Valenzuela Garza",
+  "descripcion": "Entrenador de fútbol infantil apasionado por formar nuevos talentos en Hermosillo.",
+  "entradas": [
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "nombre_usuario",
+    "contenido": "El usuario se llama Esteban Valenzuela Garza."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "edad_usuario",
+    "contenido": "El usuario tiene 44 años de edad."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cumpleanos_usuario",
+    "contenido": "El cumpleaños del usuario es el 14 de marzo."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "ciudad_usuario",
+    "contenido": "El usuario vive en Hermosillo, Sonora."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario trabaja como entrenador de fútbol infantil en una academia local."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "pareja_usuario",
+    "contenido": "El usuario está casado con Sofía desde hace 15 años."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "hijos_usuario",
+    "contenido": "El usuario tiene dos hijos llamados Mateo de 12 años y Valentina de 9 años."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario tiene un perro labrador retriever llamado 'Cachito'."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario son los tacos de carne asada."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "equipo_favorito",
+    "contenido": "El equipo de fútbol favorito del usuario es Rayados de Monterrey."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "auto_usuario",
+    "contenido": "El usuario maneja una camioneta Ford Ranger modelo 2015."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "alergia_usuario",
+    "contenido": "El usuario es alérgico al marisco, especialmente a los camarones."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La meta del usuario es llevar al equipo infantil sub-12 al torneo estatal en Ciudad Obregón."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "cancha_habitual",
+    "contenido": "El lugar habitual de entrenamiento del usuario es la Unidad Deportiva Solidaridad."
+   },
+   {
+    "dias_atras": 180,
+    "tipo": "hecho",
+    "clave": "talla_camisa",
+    "contenido": "La talla de camisa del usuario es extragrande (XL)."
+   },
+   {
+    "dias_atras": 120,
+    "tipo": "hecho",
+    "clave": "mascota_usuario",
+    "contenido": "El usuario adoptó un segundo perro, un cachorro mestizo al que nombraron 'Toby'."
+   },
+   {
+    "dias_atras": 90,
+    "tipo": "hecho",
+    "clave": "auto_usuario",
+    "contenido": "El usuario vendió su camioneta Ford y compró un Nissan Versa 2022 para ahorrar gasolina."
+   },
+   {
+    "dias_atras": 60,
+    "tipo": "hecho",
+    "clave": "comida_favorita",
+    "contenido": "La comida favorita del usuario cambió a los burritos de machaca con chile verde."
+   },
+   {
+    "dias_atras": 45,
+    "tipo": "hecho",
+    "clave": "trabajo_usuario",
+    "contenido": "El usuario fue ascendido a director técnico de todas las categorías infantiles de la academia."
+   },
+   {
+    "dias_atras": 30,
+    "tipo": "hecho",
+    "clave": "meta_usuario",
+    "contenido": "La nueva meta del usuario es abrir su propia escuela de fútbol independiente el próximo año."
+   },
+   {
+    "dias_atras": 178,
+    "tipo": "episodio",
+    "contenido": "Fui a comprar conos naranjas y petos nuevos a la tienda de deportes 'El Gol' en el centro de Hermosillo."
+   },
+   {
+    "dias_atras": 172,
+    "tipo": "episodio",
+    "contenido": "Me tocó organizar una carne asada para recaudar fondos para los uniformes de la categoría 2012."
+   },
+   {
+    "dias_atras": 165,
+    "tipo": "episodio",
+    "contenido": "Perdimos el partido amistoso contra el equipo de la colonia Olivares por marcador de 3 a 2."
+   },
+   {
+    "dias_atras": 158,
+    "tipo": "episodio",
+    "contenido": "Llevé a mi hijo Mateo al hospital general porque se dobló el tobillo jugando básquetbol en el recreo."
+   },
+   {
+    "dias_atras": 150,
+    "tipo": "episodio",
+    "contenido": "Fui con Sofía a cenar tacos de bistec al famoso puesto 'El Pata Salada' celebrando nuestro aniversario."
+   },
+   {
+    "dias_atras": 142,
+    "tipo": "episodio",
+    "contenido": "Compré 15 balones número 4 marca Voit en la Mega Comercial Mexicana usando un cupón del 20%."
+   },
+   {
+    "dias_atras": 135,
+    "tipo": "episodio",
+    "contenido": "Me quedé sin batería en la Ford Ranger saliendo del entrenamiento y tuve que pedir 'puente' a un vecino."
+   },
+   {
+    "dias_atras": 128,
+    "tipo": "episodio",
+    "contenido": "Fui al cerro de la Campana a correr a las 6 de la mañana para mejorar mi condición física."
+   },
+   {
+    "dias_atras": 120,
+    "tipo": "episodio",
+    "contenido": "Encontré al cachorro Toby abandonado afuera de la unidad deportiva y decidí llevármelo a casa."
+   },
+   {
+    "dias_atras": 112,
+    "tipo": "episodio",
+    "contenido": "Organicé una junta con los papás de los niños para discutir los gastos del viaje a Ciudad Obregón."
+   },
+   {
+    "dias_atras": 105,
+    "tipo": "episodio",
+    "contenido": "Ganamos la semifinal del torneo relámpago con un gol de último minuto de Carlitos, el delantero."
+   },
+   {
+    "dias_atras": 98,
+    "tipo": "episodio",
+    "contenido": "Fui al taller mecánico 'El Chino' porque la suspensión de la camioneta tronaba en los baches."
+   },
+   {
+    "dias_atras": 90,
+    "tipo": "episodio",
+    "contenido": "Entregué la Ford Ranger a su nuevo dueño y manejé por primera vez mi Nissan Versa gris."
+   },
+   {
+    "dias_atras": 82,
+    "tipo": "episodio",
+    "contenido": "Llevé a toda la familia a comer 3 charolas de sushi a un local en el Boulevard Colosio."
+   },
+   {
+    "dias_atras": 75,
+    "tipo": "episodio",
+    "contenido": "Me equivoqué de horario y llegé una hora tarde a la junta directiva de la liga infantil."
+   },
+   {
+    "dias_atras": 68,
+    "tipo": "episodio",
+    "contenido": "Compré ingredientes en el mercado municipal para preparar un menudo norteño con mi papá el domingo."
+   },
+   {
+    "dias_atras": 60,
+    "tipo": "episodio",
+    "contenido": "Fui a desayunar burritos de machaca con doña Lupita en el mercadito de la Juárez."
+   },
+   {
+    "dias_atras": 52,
+    "tipo": "episodio",
+    "contenido": "Viajé en autobús a Navojoa para observar a los talentos juveniles en un torneo regional."
+   },
+   {
+    "dias_atras": 45,
+    "tipo": "episodio",
+    "contenido": "Firmé mi nuevo contrato como director técnico principal en la oficina del complejo deportivo."
+   },
+   {
+    "dias_atras": 38,
+    "tipo": "episodio",
+    "contenido": "Me entrevistaron en la estación de radio local 'La Zeta' para hablar sobre el deporte infantil."
+   },
+   {
+    "dias_atras": 30,
+    "tipo": "episodio",
+    "contenido": "Fui a cotizar la renta de un terreno baldiguo en la zona norte para la futura escuela de fútbol."
+   },
+   {
+    "dias_atras": 22,
+    "tipo": "episodio",
+    "contenido": "Perdí mi silbato favorito de metal durante el partido bajo el sol de 40 grados en Hermosillo."
+   },
+   {
+    "dias_atras": 15,
+    "tipo": "episodio",
+    "contenido": "Celebré el cumpleaños de Valentina comprando un pastel de tres leches en la pastelería 'Kiki'."
+   },
+   {
+    "dias_atras": 7,
+    "tipo": "episodio",
+    "contenido": "Llevé a Cachito y a Toby al veterinario para su aplicación anual de vacunas y desparasitación."
+   },
+   {
+    "dias_atras": 2,
+    "tipo": "episodio",
+    "contenido": "Me reuní con un grupo de inversionistas locales para presentarles el proyecto de la nueva academia."
+   }
+  ],
+  "clave": "s20"
+ }
+]

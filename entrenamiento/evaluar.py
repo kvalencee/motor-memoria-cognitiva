@@ -97,6 +97,26 @@ def correr_local(nombre: str, adaptador: str | None, limite: int | None) -> None
     )
 
 
+GUIONES_EVAL = ("s08-c0", "s09-vacia", "s07-c40")
+
+
+def preparar(guiones: tuple[str, ...], pausa_s: float) -> None:
+    """Corre el Agente con Gemini sobre unos guiones y guarda sus prompts como test.
+    La pausa mantiene la cuota gratuita (15 peticiones por minuto)."""
+    from entrenamiento.comun import ContadorLlamadas, GeminiContado, Grabadora, cliente_gemini
+    from entrenamiento.generar_datos import RUTA_GUIONES, etiquetar_guion, todas_las_personas
+    from mmc.embeddings import ProveedorEmbeddings
+
+    proveedor, personas = ProveedorEmbeddings(), todas_las_personas()
+    contador = ContadorLlamadas(200)
+    filas = []
+    for guion in (g for g in leer_jsonl(RUTA_GUIONES) if g["id"] in guiones):
+        grabadora = Grabadora(GeminiContado(cliente_gemini(), contador), pausa_s=pausa_s)
+        filas += etiquetar_guion(guion, proveedor, personas, grabadora)
+        print(f"{guion['id']}: {len(filas)} turnos, {contador.n} llamadas", flush=True)
+    escribir_jsonl(DIR_DATOS / "test_eval.jsonl", filas)
+
+
 def correr_gemini() -> None:
     """Lo que Gemini contestó al etiquetar el test (mismos prompts)."""
     salida = []
@@ -147,7 +167,9 @@ def metricas(modelo: str) -> dict:
     filas = leer_jsonl(DIR_DATOS / "test_eval.jsonl")
     preds = leer_jsonl(DIR_EVAL / f"{modelo}.jsonl")
     json_ok, json_primera, tipo_ok, clave_ok = [], [], [], []
-    usa_dato, obsoleto, inventa, no_se = [], [], [], []
+    # (No se mide "menciona el dato superado": el generador también anota preguntas por el
+    # valor viejo, "¿dónde vivía antes?", y ahí mencionarlo es lo correcto.)
+    usa_dato, inventa, no_se = [], [], []
     tiempos, tps = {"clasificacion": [], "respuesta": []}, []
     for fila, pred in zip(filas, preds, strict=False):
         m = fila["mensaje"]
@@ -170,8 +192,6 @@ def metricas(modelo: str) -> dict:
         inventa.append(bool(datos_inventados(texto, contexto)))
         if m["tipo"] == "pregunta" and m.get("esperada") and contiene(r["prompt"], m["esperada"]):
             usa_dato.append(contiene(texto, m["esperada"]))
-            if m.get("obsoleta"):
-                obsoleto.append(contiene(texto, m["obsoleta"]))
         if m["tipo"] == "pregunta_ausente":
             no_se.append(dice_no_saber(texto))
         for tarea, lista in tiempos.items():
@@ -188,7 +208,6 @@ def metricas(modelo: str) -> dict:
         "Tipo exacto (hecho/episodio/nada)": _pct(tipo_ok),
         "Clave correcta": _pct(clave_ok),
         "Usa el dato correcto": _pct(usa_dato),
-        "Menciona el dato superado": _pct(obsoleto),
         "Inventa datos (automático)": _pct(inventa),
         "Dice que no sabe (dato ausente)": _pct(no_se),
     }
@@ -224,12 +243,18 @@ def resumen() -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("accion", choices=["base", "nuestro", "gemini", "juez", "resumen"])
+    parser.add_argument(
+        "accion", choices=["preparar", "base", "nuestro", "gemini", "juez", "resumen"]
+    )
+    parser.add_argument("--guiones", default=",".join(GUIONES_EVAL))
+    parser.add_argument("--pausa", type=float, default=4.5)
     parser.add_argument("--adaptador", default=str(ADAPTADOR))
     parser.add_argument("--limite", type=int, default=None)
     parser.add_argument("--nombre", default=None, help="nombre del archivo de resultados")
     args = parser.parse_args()
-    if args.accion == "base":
+    if args.accion == "preparar":
+        preparar(tuple(args.guiones.split(",")), args.pausa)
+    elif args.accion == "base":
         correr_local(args.nombre or "base", None, args.limite)
     elif args.accion == "nuestro":
         correr_local(args.nombre or "nuestro", args.adaptador, args.limite)
