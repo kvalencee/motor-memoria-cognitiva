@@ -1,0 +1,770 @@
+{
+  "tokenizador": "Qwen/Qwen2.5-1.5B-Instruct",
+  "k": 5,
+  "longitudes": {
+    "50": {
+      "mmc": {
+        "media_personas": {
+          "promedio": 600.1,
+          "maximo": 829.0,
+          "total": 30004.3,
+          "con_clasificacion_promedio": 1177.3,
+          "con_clasificacion_maximo": 1489.3,
+          "con_clasificacion_total": 58862.7
+        },
+        "por_persona": {
+          "ana": {
+            "promedio": 593.1,
+            "maximo": 811,
+            "total": 29653,
+            "ultimo": 707,
+            "promedio_primer_10pct": 250.4,
+            "promedio_ultimo_10pct": 709.2,
+            "estimado": {
+              "promedio": 511.7,
+              "maximo": 668,
+              "total": 25583,
+              "ultimo": 607,
+              "promedio_primer_10pct": 218.8,
+              "promedio_ultimo_10pct": 610.0
+            },
+            "desglose_promedio": {
+              "sistema": 112.0,
+              "perfil": 181.1,
+              "recuerdos": 28.4,
+              "conversacion": 221.8,
+              "mensaje": 14.5,
+              "otros": 35.4
+            },
+            "clasificacion": {
+              "promedio": 580.3,
+              "maximo": 675,
+              "total": 29017,
+              "ultimo": 673,
+              "promedio_primer_10pct": 442.4,
+              "promedio_ultimo_10pct": 668.2
+            },
+            "con_clasificacion": {
+              "promedio": 1173.4,
+              "maximo": 1486,
+              "total": 58670,
+              "ultimo": 1380,
+              "promedio_primer_10pct": 692.8,
+              "promedio_ultimo_10pct": 1377.4
+            },
+            "hechos_perfil_max": 13,
+            "hechos_vigentes_max": 13
+          },
+          "carlos": {
+            "promedio": 626.5,
+            "maximo": 864,
+            "total": 31325,
+            "ultimo": 696,
+            "promedio_primer_10pct": 305.4,
+            "promedio_ultimo_10pct": 717.6,
+            "estimado": {
+              "promedio": 521.1,
+              "maximo": 685,
+              "total": 26053,
+              "ultimo": 588,
+              "promedio_primer_10pct": 264.8,
+              "promedio_ultimo_10pct": 591.2
+            },
+            "desglose_promedio": {
+              "sistema": 112.0,
+              "perfil": 189.0,
+              "recuerdos": 47.1,
+              "conversacion": 227.5,
+              "mensaje": 15.4,
+              "otros": 35.5
+            },
+            "clasificacion": {
+              "promedio": 587.5,
+              "maximo": 669,
+              "total": 29373,
+              "ultimo": 669,
+              "promedio_primer_10pct": 468.0,
+              "promedio_ultimo_10pct": 661.4
+            },
+            "con_clasificacion": {
+              "promedio": 1214.0,
+              "maximo": 1526,
+              "total": 60698,
+              "ultimo": 1365,
+              "promedio_primer_10pct": 773.4,
+              "promedio_ultimo_10pct": 1379.0
+            },
+            "hechos_perfil_max": 14,
+            "hechos_vigentes_max": 14
+          },
+          "lucia": {
+            "promedio": 580.7,
+            "maximo": 812,
+            "total": 29035,
+            "ultimo": 782,
+            "promedio_primer_10pct": 273.0,
+            "promedio_ultimo_10pct": 721.4,
+            "estimado": {
+              "promedio": 489.7,
+              "maximo": 654,
+              "total": 24483,
+              "ultimo": 621,
+              "promedio_primer_10pct": 238.2,
+              "promedio_ultimo_10pct": 590.4
+            },
+            "desglose_promedio": {
+              "sistema": 112.0,
+              "perfil": 160.5,
+              "recuerdos": 37.5,
+              "conversacion": 220.9,
+              "mensaje": 14.3,
+              "otros": 35.5
+            },
+            "clasificacion": {
+              "promedio": 563.7,
+              "maximo": 645,
+              "total": 28185,
+              "ultimo": 638,
+              "promedio_primer_10pct": 453.0,
+              "promedio_ultimo_10pct": 637.6
+            },
+            "con_clasificacion": {
+              "promedio": 1144.4,
+              "maximo": 1456,
+              "total": 57220,
+              "ultimo": 1420,
+              "promedio_primer_10pct": 726.0,
+              "promedio_ultimo_10pct": 1359.0
+            },
+            "hechos_perfil_max": 12,
+            "hechos_vigentes_max": 12
+          }
+        }
+      },
+      "rag": {
+        "media_personas": {
+          "promedio": 446.0,
+          "maximo": 504.3,
+          "total": 22299.7
+        },
+        "por_persona": {
+          "ana": {
+            "promedio": 438.8,
+            "maximo": 502,
+            "total": 21942,
+            "ultimo": 442,
+            "promedio_primer_10pct": 233.8,
+            "promedio_ultimo_10pct": 448.8,
+            "estimado": {
+              "promedio": 383.0,
+              "maximo": 434,
+              "total": 19150,
+              "ultimo": 385,
+              "promedio_primer_10pct": 203.6,
+              "promedio_ultimo_10pct": 393.4
+            }
+          },
+          "carlos": {
+            "promedio": 454.5,
+            "maximo": 507,
+            "total": 22725,
+            "ultimo": 469,
+            "promedio_primer_10pct": 276.2,
+            "promedio_ultimo_10pct": 460.4,
+            "estimado": {
+              "promedio": 387.2,
+              "maximo": 434,
+              "total": 19359,
+              "ultimo": 393,
+              "promedio_primer_10pct": 238.8,
+              "promedio_ultimo_10pct": 384.2
+            }
+          },
+          "lucia": {
+            "promedio": 444.6,
+            "maximo": 504,
+            "total": 22232,
+            "ultimo": 451,
+            "promedio_primer_10pct": 250.8,
+            "promedio_ultimo_10pct": 466.8,
+            "estimado": {
+              "promedio": 382.9,
+              "maximo": 433,
+              "total": 19147,
+              "ultimo": 378,
+              "promedio_primer_10pct": 218.0,
+              "promedio_ultimo_10pct": 393.6
+            }
+          }
+        }
+      },
+      "sin_memoria": {
+        "media_personas": {
+          "promedio": 1134.3,
+          "maximo": 2103.0,
+          "total": 56714.7
+        },
+        "por_persona": {
+          "ana": {
+            "promedio": 1134.6,
+            "maximo": 2091,
+            "total": 56728,
+            "ultimo": 2091,
+            "promedio_primer_10pct": 216.6,
+            "promedio_ultimo_10pct": 2013.0,
+            "estimado": {
+              "promedio": 982.2,
+              "maximo": 1814,
+              "total": 49111,
+              "ultimo": 1814,
+              "promedio_primer_10pct": 187.0,
+              "promedio_ultimo_10pct": 1745.6
+            }
+          },
+          "carlos": {
+            "promedio": 1154.4,
+            "maximo": 2139,
+            "total": 57722,
+            "ultimo": 2139,
+            "promedio_primer_10pct": 236.4,
+            "promedio_ultimo_10pct": 2061.6,
+            "estimado": {
+              "promedio": 986.6,
+              "maximo": 1824,
+              "total": 49328,
+              "ultimo": 1824,
+              "promedio_primer_10pct": 203.0,
+              "promedio_ultimo_10pct": 1756.8
+            }
+          },
+          "lucia": {
+            "promedio": 1113.9,
+            "maximo": 2079,
+            "total": 55694,
+            "ultimo": 2079,
+            "promedio_primer_10pct": 224.0,
+            "promedio_ultimo_10pct": 2002.0,
+            "estimado": {
+              "promedio": 956.7,
+              "maximo": 1776,
+              "total": 47837,
+              "ultimo": 1776,
+              "promedio_primer_10pct": 193.8,
+              "promedio_ultimo_10pct": 1712.6
+            }
+          }
+        }
+      }
+    },
+    "200": {
+      "mmc": {
+        "media_personas": {
+          "promedio": 787.4,
+          "maximo": 1100.7,
+          "total": 157483.7,
+          "con_clasificacion_promedio": 1480.3,
+          "con_clasificacion_maximo": 1925.0,
+          "con_clasificacion_total": 296058.0
+        },
+        "por_persona": {
+          "ana": {
+            "promedio": 801.9,
+            "maximo": 1117,
+            "total": 160377,
+            "ultimo": 986,
+            "promedio_primer_10pct": 476.7,
+            "promedio_ultimo_10pct": 978.5,
+            "estimado": {
+              "promedio": 686.1,
+              "maximo": 920,
+              "total": 137215,
+              "ultimo": 837,
+              "promedio_primer_10pct": 413.8,
+              "promedio_ultimo_10pct": 833.6
+            },
+            "desglose_promedio": {
+              "sistema": 112.0,
+              "perfil": 332.1,
+              "recuerdos": 66.9,
+              "conversacion": 240.0,
+              "mensaje": 15.3,
+              "otros": 35.6
+            },
+            "clasificacion": {
+              "promedio": 709.0,
+              "maximo": 845,
+              "total": 141800,
+              "ultimo": 827,
+              "promedio_primer_10pct": 507.8,
+              "promedio_ultimo_10pct": 825.6
+            },
+            "con_clasificacion": {
+              "promedio": 1510.9,
+              "maximo": 1959,
+              "total": 302177,
+              "ultimo": 1813,
+              "promedio_primer_10pct": 984.5,
+              "promedio_ultimo_10pct": 1804.1
+            },
+            "hechos_perfil_max": 23,
+            "hechos_vigentes_max": 23
+          },
+          "carlos": {
+            "promedio": 806.2,
+            "maximo": 1111,
+            "total": 161242,
+            "ultimo": 1026,
+            "promedio_primer_10pct": 484.2,
+            "promedio_ultimo_10pct": 919.9,
+            "estimado": {
+              "promedio": 669.0,
+              "maximo": 918,
+              "total": 133809,
+              "ultimo": 828,
+              "promedio_primer_10pct": 413.7,
+              "promedio_ultimo_10pct": 766.2
+            },
+            "desglose_promedio": {
+              "sistema": 112.0,
+              "perfil": 319.7,
+              "recuerdos": 80.6,
+              "conversacion": 242.6,
+              "mensaje": 15.7,
+              "otros": 35.7
+            },
+            "clasificacion": {
+              "promedio": 697.7,
+              "maximo": 823,
+              "total": 139548,
+              "ultimo": 817,
+              "promedio_primer_10pct": 516.0,
+              "promedio_ultimo_10pct": 811.0
+            },
+            "con_clasificacion": {
+              "promedio": 1504.0,
+              "maximo": 1934,
+              "total": 300790,
+              "ultimo": 1843,
+              "promedio_primer_10pct": 1000.3,
+              "promedio_ultimo_10pct": 1730.9
+            },
+            "hechos_perfil_max": 22,
+            "hechos_vigentes_max": 22
+          },
+          "lucia": {
+            "promedio": 754.2,
+            "maximo": 1074,
+            "total": 150832,
+            "ultimo": 871,
+            "promedio_primer_10pct": 453.1,
+            "promedio_ultimo_10pct": 903.0,
+            "estimado": {
+              "promedio": 631.1,
+              "maximo": 880,
+              "total": 126218,
+              "ultimo": 752,
+              "promedio_primer_10pct": 388.3,
+              "promedio_ultimo_10pct": 768.0
+            },
+            "desglose_promedio": {
+              "sistema": 112.0,
+              "perfil": 289.9,
+              "recuerdos": 63.9,
+              "conversacion": 237.7,
+              "mensaje": 15.0,
+              "otros": 35.6
+            },
+            "clasificacion": {
+              "promedio": 671.9,
+              "maximo": 820,
+              "total": 134375,
+              "ultimo": 796,
+              "promedio_primer_10pct": 494.6,
+              "promedio_ultimo_10pct": 800.8
+            },
+            "con_clasificacion": {
+              "promedio": 1426.0,
+              "maximo": 1882,
+              "total": 285207,
+              "ultimo": 1667,
+              "promedio_primer_10pct": 947.7,
+              "promedio_ultimo_10pct": 1703.8
+            },
+            "hechos_perfil_max": 23,
+            "hechos_vigentes_max": 23
+          }
+        }
+      },
+      "rag": {
+        "media_personas": {
+          "promedio": 474.7,
+          "maximo": 561.7,
+          "total": 94934.0
+        },
+        "por_persona": {
+          "ana": {
+            "promedio": 473.7,
+            "maximo": 561,
+            "total": 94745,
+            "ultimo": 475,
+            "promedio_primer_10pct": 407.8,
+            "promedio_ultimo_10pct": 502.9,
+            "estimado": {
+              "promedio": 413.8,
+              "maximo": 490,
+              "total": 82764,
+              "ultimo": 406,
+              "promedio_primer_10pct": 356.3,
+              "promedio_ultimo_10pct": 434.6
+            }
+          },
+          "carlos": {
+            "promedio": 478.4,
+            "maximo": 567,
+            "total": 95671,
+            "ultimo": 475,
+            "promedio_primer_10pct": 420.8,
+            "promedio_ultimo_10pct": 466.9,
+            "estimado": {
+              "promedio": 411.0,
+              "maximo": 509,
+              "total": 82197,
+              "ultimo": 408,
+              "promedio_primer_10pct": 361.3,
+              "promedio_ultimo_10pct": 396.6
+            }
+          },
+          "lucia": {
+            "promedio": 471.9,
+            "maximo": 557,
+            "total": 94386,
+            "ultimo": 488,
+            "promedio_primer_10pct": 405.9,
+            "promedio_ultimo_10pct": 475.9,
+            "estimado": {
+              "promedio": 404.6,
+              "maximo": 481,
+              "total": 80917,
+              "ultimo": 414,
+              "promedio_primer_10pct": 351.6,
+              "promedio_ultimo_10pct": 406.8
+            }
+          }
+        }
+      },
+      "sin_memoria": {
+        "media_personas": {
+          "promedio": 4159.1,
+          "maximo": 8247.0,
+          "total": 831823.3
+        },
+        "por_persona": {
+          "ana": {
+            "promedio": 4160.6,
+            "maximo": 8249,
+            "total": 832122,
+            "ultimo": 8249,
+            "promedio_primer_10pct": 533.5,
+            "promedio_ultimo_10pct": 7851.1,
+            "estimado": {
+              "promedio": 3625.9,
+              "maximo": 7179,
+              "total": 725172,
+              "ultimo": 7179,
+              "promedio_primer_10pct": 462.3,
+              "promedio_ultimo_10pct": 6839.3
+            }
+          },
+          "carlos": {
+            "promedio": 4216.7,
+            "maximo": 8322,
+            "total": 843334,
+            "ultimo": 8322,
+            "promedio_primer_10pct": 542.4,
+            "promedio_ultimo_10pct": 7965.2,
+            "estimado": {
+              "promedio": 3616.4,
+              "maximo": 7141,
+              "total": 723273,
+              "ultimo": 7141,
+              "promedio_primer_10pct": 465.1,
+              "promedio_ultimo_10pct": 6841.0
+            }
+          },
+          "lucia": {
+            "promedio": 4100.1,
+            "maximo": 8170,
+            "total": 820014,
+            "ultimo": 8170,
+            "promedio_primer_10pct": 521.2,
+            "promedio_ultimo_10pct": 7784.4,
+            "estimado": {
+              "promedio": 3503.1,
+              "maximo": 6993,
+              "total": 700622,
+              "ultimo": 6993,
+              "promedio_primer_10pct": 450.9,
+              "promedio_ultimo_10pct": 6662.8
+            }
+          }
+        }
+      }
+    },
+    "500": {
+      "mmc": {
+        "media_personas": {
+          "promedio": 972.1,
+          "maximo": 1272.3,
+          "total": 486067.0,
+          "con_clasificacion_promedio": 1845.6,
+          "con_clasificacion_maximo": 2297.7,
+          "con_clasificacion_total": 922824.7
+        },
+        "por_persona": {
+          "ana": {
+            "promedio": 975.9,
+            "maximo": 1276,
+            "total": 487932,
+            "ultimo": 1038,
+            "promedio_primer_10pct": 593.1,
+            "promedio_ultimo_10pct": 1096.5,
+            "estimado": {
+              "promedio": 828.3,
+              "maximo": 1064,
+              "total": 414140,
+              "ultimo": 892,
+              "promedio_primer_10pct": 511.7,
+              "promedio_ultimo_10pct": 926.4
+            },
+            "desglose_promedio": {
+              "sistema": 112.0,
+              "perfil": 489.7,
+              "recuerdos": 74.8,
+              "conversacion": 247.6,
+              "mensaje": 16.2,
+              "otros": 35.7
+            },
+            "clasificacion": {
+              "promedio": 899.7,
+              "maximo": 1083,
+              "total": 449858,
+              "ultimo": 1064,
+              "promedio_primer_10pct": 580.3,
+              "promedio_ultimo_10pct": 1070.2
+            },
+            "con_clasificacion": {
+              "promedio": 1875.6,
+              "maximo": 2337,
+              "total": 937790,
+              "ultimo": 2102,
+              "promedio_primer_10pct": 1173.4,
+              "promedio_ultimo_10pct": 2166.6
+            },
+            "hechos_perfil_max": 30,
+            "hechos_vigentes_max": 38
+          },
+          "carlos": {
+            "promedio": 981.5,
+            "maximo": 1280,
+            "total": 490751,
+            "ultimo": 1064,
+            "promedio_primer_10pct": 626.5,
+            "promedio_ultimo_10pct": 1097.0,
+            "estimado": {
+              "promedio": 817.9,
+              "maximo": 1038,
+              "total": 408937,
+              "ultimo": 909,
+              "promedio_primer_10pct": 521.1,
+              "promedio_ultimo_10pct": 921.2
+            },
+            "desglose_promedio": {
+              "sistema": 112.0,
+              "perfil": 493.9,
+              "recuerdos": 76.1,
+              "conversacion": 247.6,
+              "mensaje": 16.2,
+              "otros": 35.7
+            },
+            "clasificacion": {
+              "promedio": 885.8,
+              "maximo": 1051,
+              "total": 442908,
+              "ultimo": 1034,
+              "promedio_primer_10pct": 587.5,
+              "promedio_ultimo_10pct": 1039.5
+            },
+            "con_clasificacion": {
+              "promedio": 1867.3,
+              "maximo": 2328,
+              "total": 933659,
+              "ultimo": 2098,
+              "promedio_primer_10pct": 1214.0,
+              "promedio_ultimo_10pct": 2136.5
+            },
+            "hechos_perfil_max": 30,
+            "hechos_vigentes_max": 36
+          },
+          "lucia": {
+            "promedio": 959.0,
+            "maximo": 1261,
+            "total": 479518,
+            "ultimo": 1038,
+            "promedio_primer_10pct": 580.7,
+            "promedio_ultimo_10pct": 1115.8,
+            "estimado": {
+              "promedio": 806.4,
+              "maximo": 1038,
+              "total": 403213,
+              "ultimo": 894,
+              "promedio_primer_10pct": 489.7,
+              "promedio_ultimo_10pct": 941.5
+            },
+            "desglose_promedio": {
+              "sistema": 112.0,
+              "perfil": 475.5,
+              "recuerdos": 73.1,
+              "conversacion": 246.6,
+              "mensaje": 16.1,
+              "otros": 35.7
+            },
+            "clasificacion": {
+              "promedio": 835.0,
+              "maximo": 970,
+              "total": 417507,
+              "ultimo": 947,
+              "promedio_primer_10pct": 563.7,
+              "promedio_ultimo_10pct": 957.4
+            },
+            "con_clasificacion": {
+              "promedio": 1794.0,
+              "maximo": 2228,
+              "total": 897025,
+              "ultimo": 1985,
+              "promedio_primer_10pct": 1144.4,
+              "promedio_ultimo_10pct": 2073.1
+            },
+            "hechos_perfil_max": 30,
+            "hechos_vigentes_max": 32
+          }
+        }
+      },
+      "rag": {
+        "media_personas": {
+          "promedio": 485.1,
+          "maximo": 565.3,
+          "total": 242527.0
+        },
+        "por_persona": {
+          "ana": {
+            "promedio": 485.7,
+            "maximo": 566,
+            "total": 242854,
+            "ultimo": 462,
+            "promedio_primer_10pct": 438.8,
+            "promedio_ultimo_10pct": 490.4,
+            "estimado": {
+              "promedio": 421.3,
+              "maximo": 502,
+              "total": 210657,
+              "ultimo": 400,
+              "promedio_primer_10pct": 383.0,
+              "promedio_ultimo_10pct": 424.4
+            }
+          },
+          "carlos": {
+            "promedio": 484.3,
+            "maximo": 567,
+            "total": 242139,
+            "ultimo": 497,
+            "promedio_primer_10pct": 454.5,
+            "promedio_ultimo_10pct": 483.3,
+            "estimado": {
+              "promedio": 417.1,
+              "maximo": 509,
+              "total": 208549,
+              "ultimo": 438,
+              "promedio_primer_10pct": 387.2,
+              "promedio_ultimo_10pct": 418.9
+            }
+          },
+          "lucia": {
+            "promedio": 485.2,
+            "maximo": 563,
+            "total": 242588,
+            "ultimo": 482,
+            "promedio_primer_10pct": 444.6,
+            "promedio_ultimo_10pct": 493.6,
+            "estimado": {
+              "promedio": 417.5,
+              "maximo": 500,
+              "total": 208757,
+              "ultimo": 417,
+              "promedio_primer_10pct": 382.9,
+              "promedio_ultimo_10pct": 428.3
+            }
+          }
+        }
+      },
+      "sin_memoria": {
+        "media_personas": {
+          "promedio": 10421.8,
+          "maximo": 20861.3,
+          "total": 5210931.0
+        },
+        "por_persona": {
+          "ana": {
+            "promedio": 10416.1,
+            "maximo": 20886,
+            "total": 5208060,
+            "ultimo": 20886,
+            "promedio_primer_10pct": 1134.6,
+            "promedio_ultimo_10pct": 19838.9,
+            "estimado": {
+              "promedio": 9026.4,
+              "maximo": 18028,
+              "total": 4513175,
+              "ultimo": 18028,
+              "promedio_primer_10pct": 982.2,
+              "promedio_ultimo_10pct": 17127.2
+            }
+          },
+          "carlos": {
+            "promedio": 10474.4,
+            "maximo": 20896,
+            "total": 5237213,
+            "ultimo": 20896,
+            "promedio_primer_10pct": 1154.4,
+            "promedio_ultimo_10pct": 19841.2,
+            "estimado": {
+              "promedio": 8984.7,
+              "maximo": 17926,
+              "total": 4492330,
+              "ultimo": 17926,
+              "promedio_primer_10pct": 986.6,
+              "promedio_ultimo_10pct": 17012.9
+            }
+          },
+          "lucia": {
+            "promedio": 10375.0,
+            "maximo": 20802,
+            "total": 5187520,
+            "ultimo": 20802,
+            "promedio_primer_10pct": 1113.9,
+            "promedio_ultimo_10pct": 19757.0,
+            "estimado": {
+              "promedio": 8894.8,
+              "maximo": 17849,
+              "total": 4447403,
+              "ultimo": 17849,
+              "promedio_primer_10pct": 956.7,
+              "promedio_ultimo_10pct": 16944.1
+            }
+          }
+        }
+      }
+    }
+  },
+  "embeddings": "real",
+  "respuesta_fija": "Entendido, lo tengo presente. ¿Quieres que te ayude con algo más de esto?"
+}

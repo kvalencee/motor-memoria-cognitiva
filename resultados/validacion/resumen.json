@@ -1,0 +1,3022 @@
+{
+  "k": 3,
+  "remuestreos": 10000,
+  "semilla": 20261125,
+  "modelo": "intfloat/multilingual-e5-small",
+  "bancos": {
+    "original": {
+      "comparacion": {
+        "formas": 62,
+        "preguntas": 31,
+        "mmc": {
+          "precision": {
+            "valor": 1.0,
+            "inferior": 1.0,
+            "superior": 1.0
+          },
+          "superados": {
+            "valor": 0.0,
+            "inferior": 0.0,
+            "superior": 0.0
+          },
+          "tokens": 36.645161290322584
+        },
+        "rag": {
+          "precision": {
+            "valor": 0.8064516129032258,
+            "inferior": 0.6451612903225806,
+            "superior": 0.9354838709677419
+          },
+          "superados": {
+            "valor": 0.4838709677419355,
+            "inferior": 0.3225806451612903,
+            "superior": 0.6451612903225806
+          },
+          "tokens": 38.75806451612903
+        },
+        "diferencia_precision": {
+          "valor": 0.1935483870967742,
+          "inferior": 0.06451612903225806,
+          "superior": 0.3548387096774194
+        },
+        "diferencia_superados": {
+          "valor": -0.4838709677419355,
+          "inferior": -0.6451612903225806,
+          "superior": -0.3225806451612903
+        },
+        "mcnemar_precision": {
+          "solo_a": 12,
+          "solo_b": 0,
+          "p": 0.00048828125
+        },
+        "mcnemar_superados": {
+          "solo_a": 30,
+          "solo_b": 0,
+          "p": 1.862645149230957e-09
+        }
+      },
+      "desglose": {
+        "mmc": {
+          "cambio": {
+            "formas": 36,
+            "precision": 1.0,
+            "superados": 0.0,
+            "tokens": 34.55555555555556
+          },
+          "directa": {
+            "formas": 31,
+            "precision": 1.0,
+            "superados": 0.0,
+            "tokens": 36.645161290322584
+          },
+          "episodio": {
+            "formas": 4,
+            "precision": 1.0,
+            "superados": 0.0,
+            "tokens": 43.0
+          },
+          "parafraseada": {
+            "formas": 31,
+            "precision": 1.0,
+            "superados": 0.0,
+            "tokens": 36.645161290322584
+          },
+          "sin palabras en común": {
+            "formas": 24,
+            "precision": 1.0,
+            "superados": 0.0,
+            "tokens": 33.416666666666664
+          }
+        },
+        "rag": {
+          "cambio": {
+            "formas": 36,
+            "precision": 0.7222222222222222,
+            "superados": 0.8333333333333334,
+            "tokens": 38.166666666666664
+          },
+          "directa": {
+            "formas": 31,
+            "precision": 0.8064516129032258,
+            "superados": 0.4838709677419355,
+            "tokens": 38.806451612903224
+          },
+          "episodio": {
+            "formas": 4,
+            "precision": 0.5,
+            "superados": 0.0,
+            "tokens": 39.0
+          },
+          "parafraseada": {
+            "formas": 31,
+            "precision": 0.8064516129032258,
+            "superados": 0.4838709677419355,
+            "tokens": 38.70967741935484
+          },
+          "sin palabras en común": {
+            "formas": 24,
+            "precision": 0.6666666666666666,
+            "superados": 0.6666666666666666,
+            "tokens": 38.666666666666664
+          }
+        }
+      },
+      "por_persona": {
+        "ana": {
+          "mmc": {
+            "formas": 22,
+            "precision": 1.0,
+            "superados": 0.0,
+            "tokens": 38.0
+          },
+          "rag": {
+            "formas": 22,
+            "precision": 0.8181818181818182,
+            "superados": 0.5454545454545454,
+            "tokens": 39.40909090909091
+          }
+        },
+        "carlos": {
+          "mmc": {
+            "formas": 20,
+            "precision": 1.0,
+            "superados": 0.0,
+            "tokens": 33.9
+          },
+          "rag": {
+            "formas": 20,
+            "precision": 0.7,
+            "superados": 0.5,
+            "tokens": 38.6
+          }
+        },
+        "lucia": {
+          "mmc": {
+            "formas": 20,
+            "precision": 1.0,
+            "superados": 0.0,
+            "tokens": 37.9
+          },
+          "rag": {
+            "formas": 20,
+            "precision": 0.9,
+            "superados": 0.4,
+            "tokens": 38.2
+          }
+        }
+      },
+      "fallos_mmc": [],
+      "descartados_por_saliencia": [],
+      "detalle_mmc": [
+        {
+          "persona": "ana",
+          "pregunta": "¿Dónde vive?",
+          "esperada": "Monterrey",
+          "obsoleta": "Coyoacán",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario se mudó a Monterrey por una estancia de investigación",
+            "El usuario quiere hacer el doctorado en Canadá",
+            "El usuario tiene 21 años"
+          ]
+        },
+        {
+          "persona": "ana",
+          "pregunta": "¿Dónde vivo?",
+          "esperada": "Monterrey",
+          "obsoleta": "Coyoacán",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario se mudó a Monterrey por una estancia de investigación",
+            "El usuario quiere hacer el doctorado en Canadá",
+            "El usuario tiene 21 años"
+          ]
+        },
+        {
+          "persona": "ana",
+          "pregunta": "¿Cómo se llama?",
+          "esperada": "Ana Torres",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario se llama Ana Torres",
+            "La hermana del usuario se llama Sofía y estudia medicina",
+            "El usuario tiene una perrita llamada Luna"
+          ]
+        },
+        {
+          "persona": "ana",
+          "pregunta": "Hola como me llamo",
+          "esperada": "Ana Torres",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario se llama Ana Torres",
+            "La hermana del usuario se llama Sofía y estudia medicina",
+            "El usuario tiene una perrita llamada Luna"
+          ]
+        },
+        {
+          "persona": "ana",
+          "pregunta": "¿Cómo se llama su mascota?",
+          "esperada": "Luna",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario tiene una perrita llamada Luna",
+            "La pareja del usuario se llama Diego y estudia diseño",
+            "La hermana del usuario se llama Sofía y estudia medicina"
+          ]
+        },
+        {
+          "persona": "ana",
+          "pregunta": "¿Cómo se llama mi mascota?",
+          "esperada": "Luna",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario tiene una perrita llamada Luna",
+            "La pareja del usuario se llama Diego y estudia diseño",
+            "La hermana del usuario se llama Sofía y estudia medicina"
+          ]
+        },
+        {
+          "persona": "ana",
+          "pregunta": "¿Qué deporte hace?",
+          "esperada": "nadar",
+          "obsoleta": "voleibol los sábados",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario empezó a nadar tres veces por semana",
+            "El usuario quiere hacer el doctorado en Canadá",
+            "El usuario tiene 21 años"
+          ]
+        },
+        {
+          "persona": "ana",
+          "pregunta": "¿Qué deporte hago?",
+          "esperada": "nadar",
+          "obsoleta": "voleibol los sábados",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario empezó a nadar tres veces por semana",
+            "El usuario quiere hacer el doctorado en Canadá",
+            "El usuario tiene 21 años"
+          ]
+        },
+        {
+          "persona": "ana",
+          "pregunta": "¿En qué trabaja?",
+          "esperada": "becaria",
+          "obsoleta": "trabaja medio tiempo",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario dejó la cafetería y es becaria en un laboratorio de visión por computadora",
+            "El usuario estudia Ingeniería en Inteligencia Artificial en ESCOM",
+            "El usuario quiere hacer el doctorado en Canadá"
+          ]
+        },
+        {
+          "persona": "ana",
+          "pregunta": "¿En qué trabajo?",
+          "esperada": "becaria",
+          "obsoleta": "trabaja medio tiempo",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario dejó la cafetería y es becaria en un laboratorio de visión por computadora",
+            "El usuario estudia Ingeniería en Inteligencia Artificial en ESCOM",
+            "El usuario quiere hacer el doctorado en Canadá"
+          ]
+        },
+        {
+          "persona": "ana",
+          "pregunta": "¿Qué estudia?",
+          "esperada": "Inteligencia Artificial",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario estudia Ingeniería en Inteligencia Artificial en ESCOM",
+            "La hermana del usuario se llama Sofía y estudia medicina",
+            "La pareja del usuario se llama Diego y estudia diseño"
+          ]
+        },
+        {
+          "persona": "ana",
+          "pregunta": "¿Qué estudio?",
+          "esperada": "Inteligencia Artificial",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario estudia Ingeniería en Inteligencia Artificial en ESCOM",
+            "La hermana del usuario se llama Sofía y estudia medicina",
+            "La pareja del usuario se llama Diego y estudia diseño"
+          ]
+        },
+        {
+          "persona": "ana",
+          "pregunta": "¿En qué semestre va?",
+          "esperada": "sexto",
+          "obsoleta": "quinto",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario cursa el sexto semestre",
+            "El usuario estudia Ingeniería en Inteligencia Artificial en ESCOM",
+            "El cumpleaños del usuario es el 14 de marzo"
+          ]
+        },
+        {
+          "persona": "ana",
+          "pregunta": "¿En qué semestre voy?",
+          "esperada": "sexto",
+          "obsoleta": "quinto",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario cursa el sexto semestre",
+            "El usuario estudia Ingeniería en Inteligencia Artificial en ESCOM",
+            "El cumpleaños del usuario es el 14 de marzo"
+          ]
+        },
+        {
+          "persona": "ana",
+          "pregunta": "¿Cómo se llama su pareja?",
+          "esperada": "Diego",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "La pareja del usuario se llama Diego y estudia diseño",
+            "El usuario tiene una perrita llamada Luna",
+            "La hermana del usuario se llama Sofía y estudia medicina"
+          ]
+        },
+        {
+          "persona": "ana",
+          "pregunta": "¿Cómo se llama mi pareja?",
+          "esperada": "Diego",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "La pareja del usuario se llama Diego y estudia diseño",
+            "El usuario tiene una perrita llamada Luna",
+            "La hermana del usuario se llama Sofía y estudia medicina"
+          ]
+        },
+        {
+          "persona": "ana",
+          "pregunta": "¿Qué lenguaje de programación prefiere?",
+          "esperada": "Rust",
+          "obsoleta": "favorito del usuario es Python",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario ahora prefiere Rust para proyectos de sistemas",
+            "La pareja del usuario se llama Diego y estudia diseño",
+            "Al usuario le gusta el rock alternativo, sobre todo Zoé y Arctic Monkeys"
+          ]
+        },
+        {
+          "persona": "ana",
+          "pregunta": "¿Qué lenguaje de programación prefiero?",
+          "esperada": "Rust",
+          "obsoleta": "favorito del usuario es Python",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario ahora prefiere Rust para proyectos de sistemas",
+            "La pareja del usuario se llama Diego y estudia diseño",
+            "Al usuario le gusta el rock alternativo, sobre todo Zoé y Arctic Monkeys"
+          ]
+        },
+        {
+          "persona": "ana",
+          "pregunta": "¿Qué le pasó con el artículo del congreso?",
+          "esperada": "rechazaron",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "Mandé el artículo corregido a otro congreso",
+            "Me rechazaron un artículo en un congreso, pero con buenos comentarios",
+            "Corregí el artículo con los comentarios de los revisores"
+          ]
+        },
+        {
+          "persona": "ana",
+          "pregunta": "¿Qué pasó con mi artículo del congreso?",
+          "esperada": "rechazaron",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "Mandé el artículo corregido a otro congreso",
+            "Me rechazaron un artículo en un congreso, pero con buenos comentarios",
+            "Corregí el artículo con los comentarios de los revisores"
+          ]
+        },
+        {
+          "persona": "ana",
+          "pregunta": "¿Qué quiere estudiar después?",
+          "esperada": "doctorado",
+          "obsoleta": "maestría",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario quiere hacer el doctorado en Canadá",
+            "El usuario estudia Ingeniería en Inteligencia Artificial en ESCOM",
+            "La hermana del usuario se llama Sofía y estudia medicina"
+          ]
+        },
+        {
+          "persona": "ana",
+          "pregunta": "¿Qué quiero estudiar después?",
+          "esperada": "doctorado",
+          "obsoleta": "maestría",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario quiere hacer el doctorado en Canadá",
+            "El usuario estudia Ingeniería en Inteligencia Artificial en ESCOM",
+            "La hermana del usuario se llama Sofía y estudia medicina"
+          ]
+        },
+        {
+          "persona": "carlos",
+          "pregunta": "¿Dónde vive?",
+          "esperada": "Zapopan",
+          "obsoleta": "Chapalita",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario se mudó a Zapopan, a una casa más grande",
+            "El usuario tiene 34 años",
+            "El usuario se llama Carlos Méndez"
+          ]
+        },
+        {
+          "persona": "carlos",
+          "pregunta": "¿Dónde vivo?",
+          "esperada": "Zapopan",
+          "obsoleta": "Chapalita",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario se mudó a Zapopan, a una casa más grande",
+            "El usuario tiene 34 años",
+            "El usuario se llama Carlos Méndez"
+          ]
+        },
+        {
+          "persona": "carlos",
+          "pregunta": "¿Cuántos hijos tiene?",
+          "esperada": "Valentina",
+          "obsoleta": "un hijo, Mateo",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario tiene dos hijos: Mateo, de 5 años, y Valentina, recién nacida",
+            "El usuario tiene 34 años",
+            "El usuario corre 30 kilómetros por semana"
+          ]
+        },
+        {
+          "persona": "carlos",
+          "pregunta": "¿Cuántos hijos tengo?",
+          "esperada": "Valentina",
+          "obsoleta": "un hijo, Mateo",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario tiene dos hijos: Mateo, de 5 años, y Valentina, recién nacida",
+            "El usuario tiene 34 años",
+            "El usuario corre 30 kilómetros por semana"
+          ]
+        },
+        {
+          "persona": "carlos",
+          "pregunta": "¿Qué deporte hace?",
+          "esperada": "corre",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario corre 30 kilómetros por semana",
+            "El usuario terminó su primer maratón y quiere bajar de 3 horas 30 minutos",
+            "El usuario toca la guitarra acústica"
+          ]
+        },
+        {
+          "persona": "carlos",
+          "pregunta": "¿Qué deporte hago?",
+          "esperada": "corre",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario corre 30 kilómetros por semana",
+            "El usuario terminó su primer maratón y quiere bajar de 3 horas 30 minutos",
+            "El usuario toca la guitarra acústica"
+          ]
+        },
+        {
+          "persona": "carlos",
+          "pregunta": "¿En qué trabaja?",
+          "esperada": "líder técnico",
+          "obsoleta": "backend en una fintech",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario es líder técnico en una empresa de comercio electrónico",
+            "El usuario corre 30 kilómetros por semana",
+            "El usuario ahora programa principalmente en Go"
+          ]
+        },
+        {
+          "persona": "carlos",
+          "pregunta": "¿En qué trabajo?",
+          "esperada": "líder técnico",
+          "obsoleta": "backend en una fintech",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario es líder técnico en una empresa de comercio electrónico",
+            "El usuario corre 30 kilómetros por semana",
+            "El usuario ahora programa principalmente en Go"
+          ]
+        },
+        {
+          "persona": "carlos",
+          "pregunta": "¿Qué auto tiene?",
+          "esperada": "Kia",
+          "obsoleta": "maneja un Mazda",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario cambió el Mazda por una camioneta Kia Seltos",
+            "El usuario tiene 34 años",
+            "El usuario se llama Carlos Méndez"
+          ]
+        },
+        {
+          "persona": "carlos",
+          "pregunta": "¿Qué auto tengo?",
+          "esperada": "Kia",
+          "obsoleta": "maneja un Mazda",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario cambió el Mazda por una camioneta Kia Seltos",
+            "El usuario tiene 34 años",
+            "El usuario se llama Carlos Méndez"
+          ]
+        },
+        {
+          "persona": "carlos",
+          "pregunta": "¿Con quién está casado?",
+          "esperada": "Mariana",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario está casado con Mariana, que es arquitecta",
+            "El usuario tiene dos hijos: Mateo, de 5 años, y Valentina, recién nacida",
+            "El usuario tiene 34 años"
+          ]
+        },
+        {
+          "persona": "carlos",
+          "pregunta": "¿Con quién estoy casado?",
+          "esperada": "Mariana",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario está casado con Mariana, que es arquitecta",
+            "El usuario tiene dos hijos: Mateo, de 5 años, y Valentina, recién nacida",
+            "El usuario tiene 34 años"
+          ]
+        },
+        {
+          "persona": "carlos",
+          "pregunta": "¿Qué toma en las mañanas?",
+          "esperada": "té verde",
+          "obsoleta": "dos tazas de café",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario dejó el café y ahora toma té verde",
+            "El usuario terminó su primer maratón y quiere bajar de 3 horas 30 minutos",
+            "La comida favorita del usuario es la birria"
+          ]
+        },
+        {
+          "persona": "carlos",
+          "pregunta": "¿Qué tomo en las mañanas?",
+          "esperada": "té verde",
+          "obsoleta": "dos tazas de café",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario dejó el café y ahora toma té verde",
+            "El usuario terminó su primer maratón y quiere bajar de 3 horas 30 minutos",
+            "La comida favorita del usuario es la birria"
+          ]
+        },
+        {
+          "persona": "carlos",
+          "pregunta": "¿Cómo le fue en el maratón?",
+          "esperada": "3 horas 48",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario terminó su primer maratón y quiere bajar de 3 horas 30 minutos",
+            "Me salió una ampolla terrible en el pie después del maratón",
+            "Corrí el Maratón de Guadalajara en 3 horas 48 minutos"
+          ]
+        },
+        {
+          "persona": "carlos",
+          "pregunta": "¿Cómo me fue en el maratón?",
+          "esperada": "3 horas 48",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario terminó su primer maratón y quiere bajar de 3 horas 30 minutos",
+            "Me salió una ampolla terrible en el pie después del maratón",
+            "Corrí el Maratón de Guadalajara en 3 horas 48 minutos"
+          ]
+        },
+        {
+          "persona": "carlos",
+          "pregunta": "¿A qué equipo le va?",
+          "esperada": "Chivas",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario le va a las Chivas",
+            "Revisé el presupuesto del equipo para el próximo año",
+            "Llevé a Valentina a su vacuna de los cuatro meses"
+          ]
+        },
+        {
+          "persona": "carlos",
+          "pregunta": "¿A qué equipo le voy?",
+          "esperada": "Chivas",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario le va a las Chivas",
+            "Revisé el presupuesto del equipo para el próximo año",
+            "Llevé a Valentina a su vacuna de los cuatro meses"
+          ]
+        },
+        {
+          "persona": "carlos",
+          "pregunta": "¿Qué lenguaje de programación usa?",
+          "esperada": "Go",
+          "obsoleta": "Java con Spring",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario ahora programa principalmente en Go",
+            "El usuario tiene 34 años",
+            "El usuario se llama Carlos Méndez"
+          ]
+        },
+        {
+          "persona": "carlos",
+          "pregunta": "¿Qué lenguaje de programación uso?",
+          "esperada": "Go",
+          "obsoleta": "Java con Spring",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario ahora programa principalmente en Go",
+            "El usuario tiene 34 años",
+            "El usuario se llama Carlos Méndez"
+          ]
+        },
+        {
+          "persona": "lucia",
+          "pregunta": "¿Dónde vive?",
+          "esperada": "Cholula",
+          "obsoleta": "centro histórico",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario se mudó a Cholula, a un departamento con jardín",
+            "El usuario es residente de segundo año de pediatría y rota en urgencias",
+            "El usuario tiene 28 años"
+          ]
+        },
+        {
+          "persona": "lucia",
+          "pregunta": "¿Dónde vivo?",
+          "esperada": "Cholula",
+          "obsoleta": "centro histórico",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario se mudó a Cholula, a un departamento con jardín",
+            "El usuario es residente de segundo año de pediatría y rota en urgencias",
+            "El usuario tiene 28 años"
+          ]
+        },
+        {
+          "persona": "lucia",
+          "pregunta": "¿Cómo se llaman sus gatos?",
+          "esperada": "Wasabi",
+          "obsoleta": "dos gatos",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario tiene tres gatos: Miso, Tofu y Wasabi",
+            "El usuario se llama Lucía Ramírez",
+            "Me mudé a Cholula; los gatos estaban asustados con la mudanza"
+          ]
+        },
+        {
+          "persona": "lucia",
+          "pregunta": "¿Cómo se llaman mis gatos?",
+          "esperada": "Wasabi",
+          "obsoleta": "dos gatos",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario tiene tres gatos: Miso, Tofu y Wasabi",
+            "El usuario se llama Lucía Ramírez",
+            "Me mudé a Cholula; los gatos estaban asustados con la mudanza"
+          ]
+        },
+        {
+          "persona": "lucia",
+          "pregunta": "¿En qué año de la residencia va?",
+          "esperada": "segundo año",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario es residente de segundo año de pediatría y rota en urgencias",
+            "El libro favorito del usuario es Cien años de soledad",
+            "El usuario se mudó a Cholula, a un departamento con jardín"
+          ]
+        },
+        {
+          "persona": "lucia",
+          "pregunta": "¿En qué año de la residencia voy?",
+          "esperada": "segundo año",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario es residente de segundo año de pediatría y rota en urgencias",
+            "El libro favorito del usuario es Cien años de soledad",
+            "El usuario se mudó a Cholula, a un departamento con jardín"
+          ]
+        },
+        {
+          "persona": "lucia",
+          "pregunta": "¿Con quién sale?",
+          "esperada": "Andrés",
+          "obsoleta": "no tiene pareja",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario sale con Andrés, que es ingeniero civil",
+            "El usuario se mudó a Cholula, a un departamento con jardín",
+            "El usuario se llama Lucía Ramírez"
+          ]
+        },
+        {
+          "persona": "lucia",
+          "pregunta": "¿Con quién salgo?",
+          "esperada": "Andrés",
+          "obsoleta": "no tiene pareja",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario sale con Andrés, que es ingeniero civil",
+            "El usuario se mudó a Cholula, a un departamento con jardín",
+            "El usuario se llama Lucía Ramírez"
+          ]
+        },
+        {
+          "persona": "lucia",
+          "pregunta": "¿Cómo se transporta?",
+          "esperada": "eléctrico",
+          "obsoleta": "se mueve en bicicleta",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario se compró un auto eléctrico pequeño",
+            "El usuario se mudó a Cholula, a un departamento con jardín",
+            "El usuario tiene 28 años"
+          ]
+        },
+        {
+          "persona": "lucia",
+          "pregunta": "¿Cómo me transporto?",
+          "esperada": "eléctrico",
+          "obsoleta": "se mueve en bicicleta",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario se compró un auto eléctrico pequeño",
+            "El usuario se mudó a Cholula, a un departamento con jardín",
+            "El usuario tiene 28 años"
+          ]
+        },
+        {
+          "persona": "lucia",
+          "pregunta": "¿A qué es alérgica?",
+          "esperada": "penicilina",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario es alérgica a la penicilina",
+            "Tuve una reacción alérgica leve a un medicamento y me revisaron en urgencias",
+            "El usuario es residente de segundo año de pediatría y rota en urgencias"
+          ]
+        },
+        {
+          "persona": "lucia",
+          "pregunta": "¿A qué soy alérgica?",
+          "esperada": "penicilina",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario es alérgica a la penicilina",
+            "Tuve una reacción alérgica leve a un medicamento y me revisaron en urgencias",
+            "El usuario es residente de segundo año de pediatría y rota en urgencias"
+          ]
+        },
+        {
+          "persona": "lucia",
+          "pregunta": "¿Con qué técnica pinta?",
+          "esperada": "óleo",
+          "obsoleta": "pintar con acuarelas",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "Al usuario ahora le gusta pintar al óleo; dejó las acuarelas",
+            "Andrés me regaló un caballete para pintar",
+            "Tomé mi primera clase de pintura al óleo"
+          ]
+        },
+        {
+          "persona": "lucia",
+          "pregunta": "¿Con qué técnica pinto?",
+          "esperada": "óleo",
+          "obsoleta": "pintar con acuarelas",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "Al usuario ahora le gusta pintar al óleo; dejó las acuarelas",
+            "Andrés me regaló un caballete para pintar",
+            "Tomé mi primera clase de pintura al óleo"
+          ]
+        },
+        {
+          "persona": "lucia",
+          "pregunta": "¿Qué subespecialidad quiere hacer?",
+          "esperada": "neonatología",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario quiere hacer la subespecialidad en neonatología",
+            "Hablé con la jefa de neonatología sobre la subespecialidad",
+            "El usuario es residente de segundo año de pediatría y rota en urgencias"
+          ]
+        },
+        {
+          "persona": "lucia",
+          "pregunta": "¿Qué subespecialidad quiero hacer?",
+          "esperada": "neonatología",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario quiere hacer la subespecialidad en neonatología",
+            "Hablé con la jefa de neonatología sobre la subespecialidad",
+            "El usuario es residente de segundo año de pediatría y rota en urgencias"
+          ]
+        },
+        {
+          "persona": "lucia",
+          "pregunta": "¿Cuál es su comida favorita?",
+          "esperada": "mole",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "La comida favorita del usuario es el mole poblano",
+            "El libro favorito del usuario es Cien años de soledad",
+            "Al usuario ahora le gusta pintar al óleo; dejó las acuarelas"
+          ]
+        },
+        {
+          "persona": "lucia",
+          "pregunta": "¿Cuál es mi comida favorita?",
+          "esperada": "mole",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "La comida favorita del usuario es el mole poblano",
+            "El libro favorito del usuario es Cien años de soledad",
+            "Al usuario ahora le gusta pintar al óleo; dejó las acuarelas"
+          ]
+        },
+        {
+          "persona": "lucia",
+          "pregunta": "¿Qué nivel de inglés tiene?",
+          "esperada": "avanzado",
+          "obsoleta": "intermedio",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario estudia inglés en nivel avanzado",
+            "El usuario es residente de segundo año de pediatría y rota en urgencias",
+            "El usuario tiene 28 años"
+          ]
+        },
+        {
+          "persona": "lucia",
+          "pregunta": "¿Qué nivel de inglés tengo?",
+          "esperada": "avanzado",
+          "obsoleta": "intermedio",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario estudia inglés en nivel avanzado",
+            "El usuario es residente de segundo año de pediatría y rota en urgencias",
+            "El usuario tiene 28 años"
+          ]
+        }
+      ]
+    },
+    "validacion": {
+      "comparacion": {
+        "formas": 94,
+        "preguntas": 47,
+        "mmc": {
+          "precision": {
+            "valor": 0.8191489361702128,
+            "inferior": 0.723404255319149,
+            "superior": 0.9042553191489362
+          },
+          "superados": {
+            "valor": 0.0,
+            "inferior": 0.0,
+            "superior": 0.0
+          },
+          "tokens": 41.659574468085104
+        },
+        "rag": {
+          "precision": {
+            "valor": 0.7659574468085106,
+            "inferior": 0.6595744680851063,
+            "superior": 0.8617021276595744
+          },
+          "superados": {
+            "valor": 0.3404255319148936,
+            "inferior": 0.2127659574468085,
+            "superior": 0.46808510638297873
+          },
+          "tokens": 40.88297872340426
+        },
+        "diferencia_precision": {
+          "valor": 0.05319148936170213,
+          "inferior": -0.0425531914893617,
+          "superior": 0.14893617021276595
+        },
+        "diferencia_superados": {
+          "valor": -0.3404255319148936,
+          "inferior": -0.46808510638297873,
+          "superior": -0.2127659574468085
+        },
+        "mcnemar_precision": {
+          "solo_a": 11,
+          "solo_b": 6,
+          "p": 0.332305908203125
+        },
+        "mcnemar_superados": {
+          "solo_a": 32,
+          "solo_b": 0,
+          "p": 4.656612873077393e-10
+        }
+      },
+      "desglose": {
+        "mmc": {
+          "cambio": {
+            "formas": 54,
+            "precision": 0.8703703703703703,
+            "superados": 0.0,
+            "tokens": 40.7962962962963
+          },
+          "directa": {
+            "formas": 47,
+            "precision": 0.851063829787234,
+            "superados": 0.0,
+            "tokens": 41.4468085106383
+          },
+          "episodio": {
+            "formas": 20,
+            "precision": 0.55,
+            "superados": 0.0,
+            "tokens": 44.5
+          },
+          "parafraseada": {
+            "formas": 47,
+            "precision": 0.7872340425531915,
+            "superados": 0.0,
+            "tokens": 41.87234042553192
+          },
+          "sin palabras en común": {
+            "formas": 56,
+            "precision": 0.7321428571428571,
+            "superados": 0.0,
+            "tokens": 41.375
+          }
+        },
+        "rag": {
+          "cambio": {
+            "formas": 54,
+            "precision": 0.6666666666666666,
+            "superados": 0.5925925925925926,
+            "tokens": 41.51851851851852
+          },
+          "directa": {
+            "formas": 47,
+            "precision": 0.7872340425531915,
+            "superados": 0.3617021276595745,
+            "tokens": 41.61702127659574
+          },
+          "episodio": {
+            "formas": 20,
+            "precision": 0.8,
+            "superados": 0.0,
+            "tokens": 39.35
+          },
+          "parafraseada": {
+            "formas": 47,
+            "precision": 0.7446808510638298,
+            "superados": 0.3191489361702128,
+            "tokens": 40.148936170212764
+          },
+          "sin palabras en común": {
+            "formas": 56,
+            "precision": 0.625,
+            "superados": 0.3392857142857143,
+            "tokens": 41.42857142857143
+          }
+        }
+      },
+      "por_persona": {
+        "mariela": {
+          "mmc": {
+            "formas": 24,
+            "precision": 0.7916666666666666,
+            "superados": 0.0,
+            "tokens": 39.5
+          },
+          "rag": {
+            "formas": 24,
+            "precision": 0.7916666666666666,
+            "superados": 0.20833333333333334,
+            "tokens": 41.916666666666664
+          }
+        },
+        "tomas": {
+          "mmc": {
+            "formas": 24,
+            "precision": 0.7083333333333334,
+            "superados": 0.0,
+            "tokens": 41.958333333333336
+          },
+          "rag": {
+            "formas": 24,
+            "precision": 0.5833333333333334,
+            "superados": 0.25,
+            "tokens": 38.583333333333336
+          }
+        },
+        "beatriz": {
+          "mmc": {
+            "formas": 24,
+            "precision": 0.875,
+            "superados": 0.0,
+            "tokens": 41.458333333333336
+          },
+          "rag": {
+            "formas": 24,
+            "precision": 0.9166666666666666,
+            "superados": 0.4583333333333333,
+            "tokens": 40.0
+          }
+        },
+        "iker": {
+          "mmc": {
+            "formas": 22,
+            "precision": 0.9090909090909091,
+            "superados": 0.0,
+            "tokens": 43.90909090909091
+          },
+          "rag": {
+            "formas": 22,
+            "precision": 0.7727272727272727,
+            "superados": 0.45454545454545453,
+            "tokens": 43.22727272727273
+          }
+        }
+      },
+      "fallos_mmc": [
+        {
+          "persona": "mariela",
+          "pregunta": "¿Cuál es la pastilla que me recetaron?",
+          "esperada": "metformina",
+          "obsoleta": "",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario tiene una hija adolescente, Camila, de 15 años",
+            "Al usuario le diagnosticaron diabetes tipo 2",
+            "El usuario dejó el azúcar y el refresco por la diabetes"
+          ]
+        },
+        {
+          "persona": "mariela",
+          "pregunta": "¿En qué me entretengo los fines de semana?",
+          "esperada": "cerámica",
+          "obsoleta": "tejer bufandas",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "Ernesto vino desde Oaxaca a visitarme un fin de semana",
+            "El cumpleaños del usuario es el 2 de febrero",
+            "Al usuario le gusta la trova, sobre todo Silvio Rodríguez"
+          ]
+        },
+        {
+          "persona": "mariela",
+          "pregunta": "¿Qué fue de mi perro?",
+          "esperada": "murió",
+          "obsoleta": "",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario adoptó una gata llamada Pimienta",
+            "El usuario dejó el tejido y ahora toma un taller de cerámica",
+            "El usuario dejó el azúcar y el refresco por la diabetes"
+          ]
+        },
+        {
+          "persona": "mariela",
+          "pregunta": "¿Cómo llega a la escuela?",
+          "esperada": "Nissan March",
+          "obsoleta": "en camión",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario dejó la dirección y da clases de sexto grado en una primaria de Xalapa",
+            "La madre del usuario, doña Rosa, vive en Xalapa",
+            "El usuario tiene una hija adolescente, Camila, de 15 años"
+          ]
+        },
+        {
+          "persona": "mariela",
+          "pregunta": "¿Qué uso para ir al trabajo?",
+          "esperada": "Nissan March",
+          "obsoleta": "en camión",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario dejó la dirección y da clases de sexto grado en una primaria de Xalapa",
+            "El usuario dejó el tejido y ahora toma un taller de cerámica",
+            "El usuario se mudó a Xalapa, Veracruz, para cuidar a su madre"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿De qué vive actualmente?",
+          "esperada": "food truck",
+          "obsoleta": "cocinero de línea",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario tiene 27 años",
+            "El usuario dejó las pesas y ahora entrena box tres veces por semana",
+            "El usuario se mudó a Progreso, junto al mar, para estar cerca de sus proveedores"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿Cuál es mi chamba ahorita?",
+          "esperada": "food truck",
+          "obsoleta": "cocinero de línea",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario tiene un gato naranja llamado Achiote",
+            "El usuario dejó las pesas y ahora entrena box tres veces por semana",
+            "El usuario le va a los Leones de Yucatán en el béisbol"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿Qué cosas ya no me como?",
+          "esperada": "pescetariano",
+          "obsoleta": "come de todo",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario renunció al restaurante y tiene su propio food truck de tacos de pescado",
+            "El usuario dejó las pesas y ahora entrena box tres veces por semana",
+            "El usuario tiene un gato naranja llamado Achiote"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿Qué se lastimó entrenando?",
+          "esperada": "muñeca",
+          "obsoleta": "",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario dejó las pesas y ahora entrena box tres veces por semana",
+            "El usuario se volvió pescetariano: dejó la carne roja y el pollo",
+            "El usuario le va a los Leones de Yucatán en el béisbol"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿Qué hueso me rompí en el box?",
+          "esperada": "muñeca",
+          "obsoleta": "",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario dejó las pesas y ahora entrena box tres veces por semana",
+            "Hice mi primera pelea amateur de box y gané por puntos",
+            "El usuario se volvió pescetariano: dejó la carne roja y el pollo"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿Cómo me fue en la inauguración del negocio?",
+          "esperada": "140",
+          "obsoleta": "",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario se mudó a Progreso, junto al mar, para estar cerca de sus proveedores",
+            "El usuario renunció al restaurante y tiene su propio food truck de tacos de pescado",
+            "El usuario se volvió pescetariano: dejó la carne roja y el pollo"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿Por qué terminó con su novia?",
+          "esperada": "Monterrey",
+          "obsoleta": "",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario sale con Julián, un enfermero del puerto",
+            "El usuario dejó las pesas y ahora entrena box tres veces por semana",
+            "El usuario se volvió pescetariano: dejó la carne roja y el pollo"
+          ]
+        },
+        {
+          "persona": "beatriz",
+          "pregunta": "¿A qué ciudad fue de paseo con su hija?",
+          "esperada": "Guanajuato",
+          "obsoleta": "",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario vendió su casa y se mudó a un departamento en Juriquilla",
+            "El usuario tiene dos hijos, Gerardo y Paola, y cuatro nietos",
+            "El usuario quiere viajar a Galicia para conocer el pueblo de su abuelo"
+          ]
+        },
+        {
+          "persona": "beatriz",
+          "pregunta": "¿Adónde me llevó Paola de vacaciones?",
+          "esperada": "Guanajuato",
+          "obsoleta": "",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "Cuidé a Santiago un fin de semana mientras Paola descansaba",
+            "El usuario tiene dos hijos, Gerardo y Paola, y cuatro nietos",
+            "Paco se escapó de la jaula y lo encontré en la cortina"
+          ]
+        },
+        {
+          "persona": "beatriz",
+          "pregunta": "¿Cómo me lastimé en el aquagym?",
+          "esperada": "tobillo",
+          "obsoleta": "",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario hace aquagym dos veces por semana",
+            "Primera clase de aquagym; el agua estaba fría",
+            "Me inscribí a clases de aquagym en un club deportivo"
+          ]
+        },
+        {
+          "persona": "iker",
+          "pregunta": "¿Qué instrumento estudia?",
+          "esperada": "contrabajo",
+          "obsoleta": "con guitarra clásica",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario sale con Renata, que estudia violín",
+            "El usuario quiere hacer una audición para estudiar en Berklee",
+            "El usuario estudia francés en la Alianza Francesa"
+          ]
+        },
+        {
+          "persona": "iker",
+          "pregunta": "¿Qué accidente tuvo repartiendo?",
+          "esperada": "rodilla",
+          "obsoleta": "",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario se cambió de guitarra clásica a contrabajo en el conservatorio",
+            "El usuario se salió de casa de sus papás y comparte departamento con dos amigos en el centro de Morelia",
+            "El usuario dejó la bici y ahora reparte comida en una motoneta Italika"
+          ]
+        }
+      ],
+      "descartados_por_saliencia": [
+        {
+          "persona": "mariela",
+          "episodio": "Acompañé a mi mamá a su sesión de rehabilitación"
+        },
+        {
+          "persona": "tomas",
+          "episodio": "Contraté a un chavo para que me ayude los fines de semana"
+        },
+        {
+          "persona": "beatriz",
+          "episodio": "Fui al asilo de San Sebastián a jugar lotería con los abuelitos"
+        },
+        {
+          "persona": "iker",
+          "episodio": "Empecé a grabar un video de audición para Berklee"
+        },
+        {
+          "persona": "iker",
+          "episodio": "Renata me ayudó a ensayar la pieza para la audición"
+        }
+      ],
+      "detalle_mmc": [
+        {
+          "persona": "mariela",
+          "pregunta": "¿En qué ciudad radica actualmente?",
+          "esperada": "Xalapa",
+          "obsoleta": "barrio de Jalatlaco",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario se mudó a Xalapa, Veracruz, para cuidar a su madre",
+            "El usuario dejó el tejido y ahora toma un taller de cerámica",
+            "La madre del usuario, doña Rosa, vive en Xalapa"
+          ]
+        },
+        {
+          "persona": "mariela",
+          "pregunta": "Oye, ¿ahorita en qué ciudad estoy viviendo?",
+          "esperada": "Xalapa",
+          "obsoleta": "barrio de Jalatlaco",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario se mudó a Xalapa, Veracruz, para cuidar a su madre",
+            "La madre del usuario, doña Rosa, vive en Xalapa",
+            "El usuario adoptó una gata llamada Pimienta"
+          ]
+        },
+        {
+          "persona": "mariela",
+          "pregunta": "¿A qué se dedica?",
+          "esperada": "sexto grado",
+          "obsoleta": "fue nombrada directora",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario dejó el tejido y ahora toma un taller de cerámica",
+            "El usuario dejó la dirección y da clases de sexto grado en una primaria de Xalapa",
+            "El usuario tiene 45 años"
+          ]
+        },
+        {
+          "persona": "mariela",
+          "pregunta": "¿Qué hago yo de trabajo hoy en día?",
+          "esperada": "sexto grado",
+          "obsoleta": "fue nombrada directora",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario dejó el tejido y ahora toma un taller de cerámica",
+            "El usuario dejó la dirección y da clases de sexto grado en una primaria de Xalapa",
+            "El cumpleaños del usuario es el 2 de febrero"
+          ]
+        },
+        {
+          "persona": "mariela",
+          "pregunta": "¿Qué animal tiene en casa?",
+          "esperada": "Pimienta",
+          "obsoleta": "perro viejo",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario adoptó una gata llamada Pimienta",
+            "La madre del usuario, doña Rosa, vive en Xalapa",
+            "El usuario tiene una hija adolescente, Camila, de 15 años"
+          ]
+        },
+        {
+          "persona": "mariela",
+          "pregunta": "¿Cómo se llama el animalito que vive conmigo?",
+          "esperada": "Pimienta",
+          "obsoleta": "perro viejo",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario adoptó una gata llamada Pimienta",
+            "El usuario se llama Mariela Ochoa",
+            "La madre del usuario, doña Rosa, vive en Xalapa"
+          ]
+        },
+        {
+          "persona": "mariela",
+          "pregunta": "¿Qué enfermedad crónica padece?",
+          "esperada": "diabetes",
+          "obsoleta": "sin tratamiento",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "Al usuario le diagnosticaron diabetes tipo 2",
+            "El usuario tiene 45 años",
+            "El usuario dejó el azúcar y el refresco por la diabetes"
+          ]
+        },
+        {
+          "persona": "mariela",
+          "pregunta": "¿Qué me dijo el doctor sobre mi salud?",
+          "esperada": "diabetes",
+          "obsoleta": "sin tratamiento",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "Al usuario le diagnosticaron diabetes tipo 2",
+            "El usuario dejó el azúcar y el refresco por la diabetes",
+            "El usuario se mudó a Xalapa, Veracruz, para cuidar a su madre"
+          ]
+        },
+        {
+          "persona": "mariela",
+          "pregunta": "¿Qué medicamento toma?",
+          "esperada": "metformina",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario toma metformina todos los días",
+            "El usuario adoptó una gata llamada Pimienta",
+            "El usuario se mudó a Xalapa, Veracruz, para cuidar a su madre"
+          ]
+        },
+        {
+          "persona": "mariela",
+          "pregunta": "¿Cuál es la pastilla que me recetaron?",
+          "esperada": "metformina",
+          "obsoleta": "",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario tiene una hija adolescente, Camila, de 15 años",
+            "Al usuario le diagnosticaron diabetes tipo 2",
+            "El usuario dejó el azúcar y el refresco por la diabetes"
+          ]
+        },
+        {
+          "persona": "mariela",
+          "pregunta": "¿Tiene novio?",
+          "esperada": "Ernesto",
+          "obsoleta": "divorciada desde",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario dejó el tejido y ahora toma un taller de cerámica",
+            "El usuario tiene una hija adolescente, Camila, de 15 años",
+            "El usuario sale con Ernesto, un profesor de historia"
+          ]
+        },
+        {
+          "persona": "mariela",
+          "pregunta": "¿Con quién ando saliendo?",
+          "esperada": "Ernesto",
+          "obsoleta": "divorciada desde",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario sale con Ernesto, un profesor de historia",
+            "El usuario se llama Mariela Ochoa",
+            "El usuario tiene una hija adolescente, Camila, de 15 años"
+          ]
+        },
+        {
+          "persona": "mariela",
+          "pregunta": "¿Qué actividad manual practica en su tiempo libre?",
+          "esperada": "cerámica",
+          "obsoleta": "tejer bufandas",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario dejó el tejido y ahora toma un taller de cerámica",
+            "El usuario dejó la dirección y da clases de sexto grado en una primaria de Xalapa",
+            "El usuario tiene 45 años"
+          ]
+        },
+        {
+          "persona": "mariela",
+          "pregunta": "¿En qué me entretengo los fines de semana?",
+          "esperada": "cerámica",
+          "obsoleta": "tejer bufandas",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "Ernesto vino desde Oaxaca a visitarme un fin de semana",
+            "El cumpleaños del usuario es el 2 de febrero",
+            "Al usuario le gusta la trova, sobre todo Silvio Rodríguez"
+          ]
+        },
+        {
+          "persona": "mariela",
+          "pregunta": "¿Qué le pasó a Canelo?",
+          "esperada": "murió",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "Canelo murió de viejo; lo enterramos en el patio de mi hermano",
+            "Lloré mucho al ver la cama vacía de Canelo",
+            "El usuario dejó el azúcar y el refresco por la diabetes"
+          ]
+        },
+        {
+          "persona": "mariela",
+          "pregunta": "¿Qué fue de mi perro?",
+          "esperada": "murió",
+          "obsoleta": "",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario adoptó una gata llamada Pimienta",
+            "El usuario dejó el tejido y ahora toma un taller de cerámica",
+            "El usuario dejó el azúcar y el refresco por la diabetes"
+          ]
+        },
+        {
+          "persona": "mariela",
+          "pregunta": "¿Cómo le fue a su hija en la olimpiada de matemáticas?",
+          "esperada": "segundo lugar",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario tiene una hija adolescente, Camila, de 15 años",
+            "Camila ganó el segundo lugar en la olimpiada estatal de matemáticas",
+            "El usuario se llama Mariela Ochoa"
+          ]
+        },
+        {
+          "persona": "mariela",
+          "pregunta": "¿Qué logró Camila en el concurso de mate?",
+          "esperada": "segundo lugar",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario tiene una hija adolescente, Camila, de 15 años",
+            "Camila ganó el segundo lugar en la olimpiada estatal de matemáticas",
+            "Camila entró a una preparatoria nueva en Xalapa y le costó hacer amigas"
+          ]
+        },
+        {
+          "persona": "mariela",
+          "pregunta": "¿Cómo llega a la escuela?",
+          "esperada": "Nissan March",
+          "obsoleta": "en camión",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario dejó la dirección y da clases de sexto grado en una primaria de Xalapa",
+            "La madre del usuario, doña Rosa, vive en Xalapa",
+            "El usuario tiene una hija adolescente, Camila, de 15 años"
+          ]
+        },
+        {
+          "persona": "mariela",
+          "pregunta": "¿Qué uso para ir al trabajo?",
+          "esperada": "Nissan March",
+          "obsoleta": "en camión",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario dejó la dirección y da clases de sexto grado en una primaria de Xalapa",
+            "El usuario dejó el tejido y ahora toma un taller de cerámica",
+            "El usuario se mudó a Xalapa, Veracruz, para cuidar a su madre"
+          ]
+        },
+        {
+          "persona": "mariela",
+          "pregunta": "¿Por qué se cambió de estado?",
+          "esperada": "cuidar",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario se mudó a Xalapa, Veracruz, para cuidar a su madre",
+            "Pimienta tiró una maceta y rompió una de mis tazas de cerámica",
+            "El usuario dejó el tejido y ahora toma un taller de cerámica"
+          ]
+        },
+        {
+          "persona": "mariela",
+          "pregunta": "¿Qué me hizo irme de Oaxaca?",
+          "esperada": "cuidar",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario se mudó a Xalapa, Veracruz, para cuidar a su madre",
+            "El usuario dejó la dirección y da clases de sexto grado en una primaria de Xalapa",
+            "El usuario se llama Mariela Ochoa"
+          ]
+        },
+        {
+          "persona": "mariela",
+          "pregunta": "¿Qué dejó de consumir?",
+          "esperada": "refresco",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario dejó el azúcar y el refresco por la diabetes",
+            "El usuario dejó el tejido y ahora toma un taller de cerámica",
+            "El cumpleaños del usuario es el 2 de febrero"
+          ]
+        },
+        {
+          "persona": "mariela",
+          "pregunta": "¿Qué bebidas ya no debo tomar?",
+          "esperada": "refresco",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario dejó el azúcar y el refresco por la diabetes",
+            "El usuario se mudó a Xalapa, Veracruz, para cuidar a su madre",
+            "Al usuario le diagnosticaron diabetes tipo 2"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿De qué vive actualmente?",
+          "esperada": "food truck",
+          "obsoleta": "cocinero de línea",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario tiene 27 años",
+            "El usuario dejó las pesas y ahora entrena box tres veces por semana",
+            "El usuario se mudó a Progreso, junto al mar, para estar cerca de sus proveedores"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿Cuál es mi chamba ahorita?",
+          "esperada": "food truck",
+          "obsoleta": "cocinero de línea",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario tiene un gato naranja llamado Achiote",
+            "El usuario dejó las pesas y ahora entrena box tres veces por semana",
+            "El usuario le va a los Leones de Yucatán en el béisbol"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿Dónde reside?",
+          "esperada": "Progreso",
+          "obsoleta": "García Ginerés",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario se mudó a Progreso, junto al mar, para estar cerca de sus proveedores",
+            "El usuario tiene 27 años",
+            "El usuario sale con Julián, un enfermero del puerto"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "Recuérdame, ¿en qué parte de Yucatán me quedo ahora?",
+          "esperada": "Progreso",
+          "obsoleta": "García Ginerés",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario le va a los Leones de Yucatán en el béisbol",
+            "Achiote se perdió dos días y regresó flaco",
+            "El usuario se mudó a Progreso, junto al mar, para estar cerca de sus proveedores"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿Con quién tiene una relación?",
+          "esperada": "Julián",
+          "obsoleta": "Fernanda y es fotógrafa",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario sale con Julián, un enfermero del puerto",
+            "El usuario se llama Tomás Ibarra",
+            "El usuario tiene 27 años"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿Quién es mi pareja en este momento?",
+          "esperada": "Julián",
+          "obsoleta": "Fernanda y es fotógrafa",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario sale con Julián, un enfermero del puerto",
+            "El usuario dejó las pesas y ahora entrena box tres veces por semana",
+            "El usuario tiene 27 años"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿Qué ejercicio practica?",
+          "esperada": "box",
+          "obsoleta": "levantar pesas",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario dejó las pesas y ahora entrena box tres veces por semana",
+            "El usuario le va a los Leones de Yucatán en el béisbol",
+            "El usuario se llama Tomás Ibarra"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿Qué tipo de entrenamiento hago?",
+          "esperada": "box",
+          "obsoleta": "levantar pesas",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario dejó las pesas y ahora entrena box tres veces por semana",
+            "El usuario le va a los Leones de Yucatán en el béisbol",
+            "El usuario quiere tener tres food trucks en dos años"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿Come carne?",
+          "esperada": "pescetariano",
+          "obsoleta": "come de todo",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario se volvió pescetariano: dejó la carne roja y el pollo",
+            "El usuario compró una camioneta Ford usada para remolcar el food truck",
+            "El usuario quiere tener tres food trucks en dos años"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿Qué cosas ya no me como?",
+          "esperada": "pescetariano",
+          "obsoleta": "come de todo",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario renunció al restaurante y tiene su propio food truck de tacos de pescado",
+            "El usuario dejó las pesas y ahora entrena box tres veces por semana",
+            "El usuario tiene un gato naranja llamado Achiote"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿Cómo se llama su gato?",
+          "esperada": "Achiote",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario tiene un gato naranja llamado Achiote",
+            "El usuario se llama Tomás Ibarra",
+            "El usuario dejó las pesas y ahora entrena box tres veces por semana"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿Cuál es el nombre de mi minino?",
+          "esperada": "Achiote",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario se llama Tomás Ibarra",
+            "El usuario tiene un gato naranja llamado Achiote",
+            "El usuario le va a los Leones de Yucatán en el béisbol"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿Qué se lastimó entrenando?",
+          "esperada": "muñeca",
+          "obsoleta": "",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario dejó las pesas y ahora entrena box tres veces por semana",
+            "El usuario se volvió pescetariano: dejó la carne roja y el pollo",
+            "El usuario le va a los Leones de Yucatán en el béisbol"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿Qué hueso me rompí en el box?",
+          "esperada": "muñeca",
+          "obsoleta": "",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario dejó las pesas y ahora entrena box tres veces por semana",
+            "Hice mi primera pelea amateur de box y gané por puntos",
+            "El usuario se volvió pescetariano: dejó la carne roja y el pollo"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿Cuánto vendió el primer día del food truck?",
+          "esperada": "140",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario compró una camioneta Ford usada para remolcar el food truck",
+            "El usuario quiere tener tres food trucks en dos años",
+            "El primer día del food truck vendimos 140 tacos"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿Cómo me fue en la inauguración del negocio?",
+          "esperada": "140",
+          "obsoleta": "",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario se mudó a Progreso, junto al mar, para estar cerca de sus proveedores",
+            "El usuario renunció al restaurante y tiene su propio food truck de tacos de pescado",
+            "El usuario se volvió pescetariano: dejó la carne roja y el pollo"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿Qué vehículo usa para mover su negocio?",
+          "esperada": "Ford",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario compró una camioneta Ford usada para remolcar el food truck",
+            "El usuario se mudó a Progreso, junto al mar, para estar cerca de sus proveedores",
+            "El usuario quiere tener tres food trucks en dos años"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿Con qué jalo el food truck?",
+          "esperada": "Ford",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario compró una camioneta Ford usada para remolcar el food truck",
+            "El usuario renunció al restaurante y tiene su propio food truck de tacos de pescado",
+            "El usuario quiere tener tres food trucks en dos años"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿A qué novena de béisbol apoya?",
+          "esperada": "Leones",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario le va a los Leones de Yucatán en el béisbol",
+            "El usuario dejó las pesas y ahora entrena box tres veces por semana",
+            "El usuario se llama Tomás Ibarra"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿De qué equipo soy aficionado?",
+          "esperada": "Leones",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario le va a los Leones de Yucatán en el béisbol",
+            "El usuario tiene un gato naranja llamado Achiote",
+            "El usuario dejó las pesas y ahora entrena box tres veces por semana"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿Qué planes tiene para su negocio?",
+          "esperada": "tres food trucks",
+          "obsoleta": "abrir su propio negocio",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario quiere tener tres food trucks en dos años",
+            "El usuario renunció al restaurante y tiene su propio food truck de tacos de pescado",
+            "El usuario le va a los Leones de Yucatán en el béisbol"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿Cuál es mi sueño a futuro?",
+          "esperada": "tres food trucks",
+          "obsoleta": "abrir su propio negocio",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario le va a los Leones de Yucatán en el béisbol",
+            "El usuario quiere tener tres food trucks en dos años",
+            "El usuario tiene un gato naranja llamado Achiote"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿Por qué terminó con su novia?",
+          "esperada": "Monterrey",
+          "obsoleta": "",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario sale con Julián, un enfermero del puerto",
+            "El usuario dejó las pesas y ahora entrena box tres veces por semana",
+            "El usuario se volvió pescetariano: dejó la carne roja y el pollo"
+          ]
+        },
+        {
+          "persona": "tomas",
+          "pregunta": "¿Qué pasó entre Fernanda y yo?",
+          "esperada": "Monterrey",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario sale con Julián, un enfermero del puerto",
+            "Fernanda y yo terminamos porque ella se fue a trabajar a Monterrey",
+            "El usuario se mudó a Progreso, junto al mar, para estar cerca de sus proveedores"
+          ]
+        },
+        {
+          "persona": "beatriz",
+          "pregunta": "¿En qué zona de Querétaro vive?",
+          "esperada": "Juriquilla",
+          "obsoleta": "casa grande en el centro",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "La comida favorita del usuario son las enchiladas queretanas",
+            "El usuario vendió su casa y se mudó a un departamento en Juriquilla",
+            "El usuario se llama Beatriz Cuevas"
+          ]
+        },
+        {
+          "persona": "beatriz",
+          "pregunta": "Disculpa, ¿cuál es mi domicilio ahora?",
+          "esperada": "Juriquilla",
+          "obsoleta": "casa grande en el centro",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario vendió su casa y se mudó a un departamento en Juriquilla",
+            "El usuario ya no tiene jardín y ahora cultiva suculentas en macetas",
+            "El usuario dejó la biblioteca y ahora es voluntaria en un asilo"
+          ]
+        },
+        {
+          "persona": "beatriz",
+          "pregunta": "¿Qué pastilla toma para la hipertensión?",
+          "esperada": "losartán",
+          "obsoleta": "toma enalapril para la presión",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El médico le cambió el enalapril por losartán por la tos seca",
+            "Me tomé la presión y salió en 120 sobre 80",
+            "Se me olvidó tomar la pastilla de la presión dos días"
+          ]
+        },
+        {
+          "persona": "beatriz",
+          "pregunta": "¿Qué medicina me toca tomar para la presión?",
+          "esperada": "losartán",
+          "obsoleta": "toma enalapril para la presión",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El médico le cambió el enalapril por losartán por la tos seca",
+            "Me tomé la presión y salió en 120 sobre 80",
+            "El usuario hace aquagym dos veces por semana"
+          ]
+        },
+        {
+          "persona": "beatriz",
+          "pregunta": "¿Tiene alguna mascota?",
+          "esperada": "Paco",
+          "obsoleta": "no tiene mascotas",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario tiene un perico australiano llamado Paco",
+            "El usuario ya no tiene jardín y ahora cultiva suculentas en macetas",
+            "El usuario tiene cuenta de Instagram donde publica fotos de su jardín"
+          ]
+        },
+        {
+          "persona": "beatriz",
+          "pregunta": "¿Cómo se llama mi ave?",
+          "esperada": "Paco",
+          "obsoleta": "no tiene mascotas",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario tiene un perico australiano llamado Paco",
+            "El usuario aprendió a manejar y tiene un Chevrolet Aveo",
+            "El usuario se llama Beatriz Cuevas"
+          ]
+        },
+        {
+          "persona": "beatriz",
+          "pregunta": "¿Qué plantas cultiva?",
+          "esperada": "suculentas",
+          "obsoleta": "cultivar rosas",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario ya no tiene jardín y ahora cultiva suculentas en macetas",
+            "El usuario tiene cuenta de Instagram donde publica fotos de su jardín",
+            "El usuario se llama Beatriz Cuevas"
+          ]
+        },
+        {
+          "persona": "beatriz",
+          "pregunta": "¿Qué cuido en mis macetas?",
+          "esperada": "suculentas",
+          "obsoleta": "cultivar rosas",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario ya no tiene jardín y ahora cultiva suculentas en macetas",
+            "El usuario tiene cuenta de Instagram donde publica fotos de su jardín",
+            "El usuario se llama Beatriz Cuevas"
+          ]
+        },
+        {
+          "persona": "beatriz",
+          "pregunta": "¿Dónde hace trabajo voluntario?",
+          "esperada": "asilo",
+          "obsoleta": "biblioteca pública",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario dejó la biblioteca y ahora es voluntaria en un asilo",
+            "El usuario es contadora jubilada; trabajó 30 años en una aseguradora",
+            "El usuario vendió su casa y se mudó a un departamento en Juriquilla"
+          ]
+        },
+        {
+          "persona": "beatriz",
+          "pregunta": "¿A dónde voy a ayudar como voluntaria?",
+          "esperada": "asilo",
+          "obsoleta": "biblioteca pública",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario dejó la biblioteca y ahora es voluntaria en un asilo",
+            "El usuario es contadora jubilada; trabajó 30 años en una aseguradora",
+            "El usuario tiene cuenta de Instagram donde publica fotos de su jardín"
+          ]
+        },
+        {
+          "persona": "beatriz",
+          "pregunta": "¿Cómo se desplaza por la ciudad?",
+          "esperada": "Aveo",
+          "obsoleta": "se mueve en taxi",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario aprendió a manejar y tiene un Chevrolet Aveo",
+            "El usuario vendió su casa y se mudó a un departamento en Juriquilla",
+            "El usuario quiere viajar a Galicia para conocer el pueblo de su abuelo"
+          ]
+        },
+        {
+          "persona": "beatriz",
+          "pregunta": "¿Ya sé manejar?",
+          "esperada": "Aveo",
+          "obsoleta": "se mueve en taxi",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario aprendió a manejar y tiene un Chevrolet Aveo",
+            "Pasé el examen de manejo a la primera",
+            "Tomé clases de manejo con un instructor"
+          ]
+        },
+        {
+          "persona": "beatriz",
+          "pregunta": "¿Cuántos nietos tiene?",
+          "esperada": "cuatro nietos",
+          "obsoleta": "tres nietos",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario tiene dos hijos, Gerardo y Paola, y cuatro nietos",
+            "El usuario tiene 64 años",
+            "El usuario es viuda; su esposo Raúl murió hace cuatro años"
+          ]
+        },
+        {
+          "persona": "beatriz",
+          "pregunta": "¿Cuántos nietecitos tengo ya?",
+          "esperada": "cuatro nietos",
+          "obsoleta": "tres nietos",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario tiene dos hijos, Gerardo y Paola, y cuatro nietos",
+            "El usuario tiene 64 años",
+            "El usuario ya no tiene jardín y ahora cultiva suculentas en macetas"
+          ]
+        },
+        {
+          "persona": "beatriz",
+          "pregunta": "¿A qué ciudad fue de paseo con su hija?",
+          "esperada": "Guanajuato",
+          "obsoleta": "",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario vendió su casa y se mudó a un departamento en Juriquilla",
+            "El usuario tiene dos hijos, Gerardo y Paola, y cuatro nietos",
+            "El usuario quiere viajar a Galicia para conocer el pueblo de su abuelo"
+          ]
+        },
+        {
+          "persona": "beatriz",
+          "pregunta": "¿Adónde me llevó Paola de vacaciones?",
+          "esperada": "Guanajuato",
+          "obsoleta": "",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "Cuidé a Santiago un fin de semana mientras Paola descansaba",
+            "El usuario tiene dos hijos, Gerardo y Paola, y cuatro nietos",
+            "Paco se escapó de la jaula y lo encontré en la cortina"
+          ]
+        },
+        {
+          "persona": "beatriz",
+          "pregunta": "¿Qué le pasó en la alberca?",
+          "esperada": "tobillo",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario dejó la biblioteca y ahora es voluntaria en un asilo",
+            "Me resbalé en la orilla de la alberca y me torcí el tobillo",
+            "Paco se escapó de la jaula y lo encontré en la cortina"
+          ]
+        },
+        {
+          "persona": "beatriz",
+          "pregunta": "¿Cómo me lastimé en el aquagym?",
+          "esperada": "tobillo",
+          "obsoleta": "",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario hace aquagym dos veces por semana",
+            "Primera clase de aquagym; el agua estaba fría",
+            "Me inscribí a clases de aquagym en un club deportivo"
+          ]
+        },
+        {
+          "persona": "beatriz",
+          "pregunta": "¿Qué ejercicio hace?",
+          "esperada": "aquagym",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario hace aquagym dos veces por semana",
+            "El usuario tiene cuenta de Instagram donde publica fotos de su jardín",
+            "El usuario es contadora jubilada; trabajó 30 años en una aseguradora"
+          ]
+        },
+        {
+          "persona": "beatriz",
+          "pregunta": "¿Qué hago para mantenerme en forma?",
+          "esperada": "aquagym",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario hace aquagym dos veces por semana",
+            "El usuario es contadora jubilada; trabajó 30 años en una aseguradora",
+            "El médico le cambió el enalapril por losartán por la tos seca"
+          ]
+        },
+        {
+          "persona": "beatriz",
+          "pregunta": "¿A dónde quiere viajar?",
+          "esperada": "Galicia",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario quiere viajar a Galicia para conocer el pueblo de su abuelo",
+            "El usuario vendió su casa y se mudó a un departamento en Juriquilla",
+            "El usuario aprendió a manejar y tiene un Chevrolet Aveo"
+          ]
+        },
+        {
+          "persona": "beatriz",
+          "pregunta": "¿Qué viaje sueño con hacer?",
+          "esperada": "Galicia",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario quiere viajar a Galicia para conocer el pueblo de su abuelo",
+            "El usuario aprendió a manejar y tiene un Chevrolet Aveo",
+            "El usuario es contadora jubilada; trabajó 30 años en una aseguradora"
+          ]
+        },
+        {
+          "persona": "beatriz",
+          "pregunta": "¿Por qué le cambiaron la medicina?",
+          "esperada": "tos seca",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El médico le cambió el enalapril por losartán por la tos seca",
+            "El cardiólogo me revisó y cambió mi medicina",
+            "El usuario vendió su casa y se mudó a un departamento en Juriquilla"
+          ]
+        },
+        {
+          "persona": "beatriz",
+          "pregunta": "¿Qué efecto me hacía la pastilla anterior?",
+          "esperada": "tos seca",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El médico le cambió el enalapril por losartán por la tos seca",
+            "Me tomé la presión y salió en 120 sobre 80",
+            "El usuario es viuda; su esposo Raúl murió hace cuatro años"
+          ]
+        },
+        {
+          "persona": "iker",
+          "pregunta": "¿Qué instrumento estudia?",
+          "esperada": "contrabajo",
+          "obsoleta": "con guitarra clásica",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario sale con Renata, que estudia violín",
+            "El usuario quiere hacer una audición para estudiar en Berklee",
+            "El usuario estudia francés en la Alianza Francesa"
+          ]
+        },
+        {
+          "persona": "iker",
+          "pregunta": "¿Cuál es mi instrumento principal en la escuela?",
+          "esperada": "contrabajo",
+          "obsoleta": "con guitarra clásica",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario se cambió de guitarra clásica a contrabajo en el conservatorio",
+            "El usuario sale con Renata, que estudia violín",
+            "El usuario quiere hacer una audición para estudiar en Berklee"
+          ]
+        },
+        {
+          "persona": "iker",
+          "pregunta": "¿Con quién vive?",
+          "esperada": "dos amigos",
+          "obsoleta": "vive con sus papás",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario sale con Renata, que estudia violín",
+            "El usuario se salió de casa de sus papás y comparte departamento con dos amigos en el centro de Morelia",
+            "El usuario se llama Iker Fuentes"
+          ]
+        },
+        {
+          "persona": "iker",
+          "pregunta": "¿Con quiénes comparto casa?",
+          "esperada": "dos amigos",
+          "obsoleta": "vive con sus papás",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario se salió de casa de sus papás y comparte departamento con dos amigos en el centro de Morelia",
+            "El usuario sale con Renata, que estudia violín",
+            "El usuario dejó el ska y toca el contrabajo en un trío de jazz llamado Cuarto Menguante"
+          ]
+        },
+        {
+          "persona": "iker",
+          "pregunta": "¿En qué hace sus entregas?",
+          "esperada": "motoneta",
+          "obsoleta": "en bicicleta",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario se salió de casa de sus papás y comparte departamento con dos amigos en el centro de Morelia",
+            "El usuario dejó la bici y ahora reparte comida en una motoneta Italika",
+            "El usuario se llama Iker Fuentes"
+          ]
+        },
+        {
+          "persona": "iker",
+          "pregunta": "¿En qué vehículo reparto la comida?",
+          "esperada": "motoneta",
+          "obsoleta": "en bicicleta",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario dejó la bici y ahora reparte comida en una motoneta Italika",
+            "El usuario se salió de casa de sus papás y comparte departamento con dos amigos en el centro de Morelia",
+            "El usuario tiene un hurón llamado Bolillo"
+          ]
+        },
+        {
+          "persona": "iker",
+          "pregunta": "¿Cómo se llama su grupo musical?",
+          "esperada": "Cuarto Menguante",
+          "obsoleta": "banda de ska llamada",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario dejó el ska y toca el contrabajo en un trío de jazz llamado Cuarto Menguante",
+            "El usuario se llama Iker Fuentes",
+            "Al usuario le gusta el jazz, sobre todo Charles Mingus"
+          ]
+        },
+        {
+          "persona": "iker",
+          "pregunta": "¿Con qué banda toco ahora?",
+          "esperada": "Cuarto Menguante",
+          "obsoleta": "banda de ska llamada",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario dejó el ska y toca el contrabajo en un trío de jazz llamado Cuarto Menguante",
+            "El usuario se cambió de guitarra clásica a contrabajo en el conservatorio",
+            "El usuario sale con Renata, que estudia violín"
+          ]
+        },
+        {
+          "persona": "iker",
+          "pregunta": "¿Cuántos años tiene?",
+          "esperada": "20 años",
+          "obsoleta": "19 años",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario tiene 20 años",
+            "El usuario tiene un hurón llamado Bolillo",
+            "El usuario se llama Iker Fuentes"
+          ]
+        },
+        {
+          "persona": "iker",
+          "pregunta": "¿Qué edad tengo?",
+          "esperada": "20 años",
+          "obsoleta": "19 años",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario tiene 20 años",
+            "El usuario tiene un hurón llamado Bolillo",
+            "El usuario se llama Iker Fuentes"
+          ]
+        },
+        {
+          "persona": "iker",
+          "pregunta": "¿Qué no puede comer?",
+          "esperada": "nueces",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "Leo cocinó pasta y casi le pone nueces; le recordé que soy alérgico",
+            "El usuario dejó la bici y ahora reparte comida en una motoneta Italika",
+            "El usuario es alérgico a las nueces"
+          ]
+        },
+        {
+          "persona": "iker",
+          "pregunta": "¿Qué alimento me hace daño?",
+          "esperada": "nueces",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "Leo cocinó pasta y casi le pone nueces; le recordé que soy alérgico",
+            "El usuario tiene un hurón llamado Bolillo",
+            "El usuario es alérgico a las nueces"
+          ]
+        },
+        {
+          "persona": "iker",
+          "pregunta": "¿Quién es su novia?",
+          "esperada": "Renata",
+          "obsoleta": "no tiene pareja",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario sale con Renata, que estudia violín",
+            "El usuario se salió de casa de sus papás y comparte departamento con dos amigos en el centro de Morelia",
+            "El usuario tiene un hurón llamado Bolillo"
+          ]
+        },
+        {
+          "persona": "iker",
+          "pregunta": "¿Cómo se llama la chava con la que salgo?",
+          "esperada": "Renata",
+          "obsoleta": "no tiene pareja",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario tiene un hurón llamado Bolillo",
+            "El usuario sale con Renata, que estudia violín",
+            "El usuario dejó el ska y toca el contrabajo en un trío de jazz llamado Cuarto Menguante"
+          ]
+        },
+        {
+          "persona": "iker",
+          "pregunta": "¿Qué resultado sacó en el examen de francés?",
+          "esperada": "78",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario estudia francés en la Alianza Francesa",
+            "Aprobé el examen DELF B1 de francés con 78 puntos",
+            "El usuario quiere hacer una audición para estudiar en Berklee"
+          ]
+        },
+        {
+          "persona": "iker",
+          "pregunta": "¿Qué calificación saqué en la certificación de francés?",
+          "esperada": "78",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario estudia francés en la Alianza Francesa",
+            "El usuario se cambió de guitarra clásica a contrabajo en el conservatorio",
+            "Aprobé el examen DELF B1 de francés con 78 puntos"
+          ]
+        },
+        {
+          "persona": "iker",
+          "pregunta": "¿Qué travesura hizo Bolillo?",
+          "esperada": "funda",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario tiene un hurón llamado Bolillo",
+            "Bolillo se metió en la funda del contrabajo y se quedó dormido",
+            "El usuario se salió de casa de sus papás y comparte departamento con dos amigos en el centro de Morelia"
+          ]
+        },
+        {
+          "persona": "iker",
+          "pregunta": "¿Dónde encontré a mi hurón dormido?",
+          "esperada": "funda",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario tiene un hurón llamado Bolillo",
+            "Bolillo se metió en la funda del contrabajo y se quedó dormido",
+            "Leo cocinó pasta y casi le pone nueces; le recordé que soy alérgico"
+          ]
+        },
+        {
+          "persona": "iker",
+          "pregunta": "¿A qué escuela quiere audicionar?",
+          "esperada": "Berklee",
+          "obsoleta": "grabar un disco",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario quiere hacer una audición para estudiar en Berklee",
+            "Vi un video de estudiantes de Berklee y me propuse audicionar",
+            "El usuario sale con Renata, que estudia violín"
+          ]
+        },
+        {
+          "persona": "iker",
+          "pregunta": "¿Cuál es mi siguiente meta en la música?",
+          "esperada": "Berklee",
+          "obsoleta": "grabar un disco",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario quiere hacer una audición para estudiar en Berklee",
+            "El usuario se cambió de guitarra clásica a contrabajo en el conservatorio",
+            "El usuario dejó el ska y toca el contrabajo en un trío de jazz llamado Cuarto Menguante"
+          ]
+        },
+        {
+          "persona": "iker",
+          "pregunta": "¿Qué accidente tuvo repartiendo?",
+          "esperada": "rodilla",
+          "obsoleta": "",
+          "acierto": false,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario se cambió de guitarra clásica a contrabajo en el conservatorio",
+            "El usuario se salió de casa de sus papás y comparte departamento con dos amigos en el centro de Morelia",
+            "El usuario dejó la bici y ahora reparte comida en una motoneta Italika"
+          ]
+        },
+        {
+          "persona": "iker",
+          "pregunta": "¿Qué me pasó cuando andaba en la bici del trabajo?",
+          "esperada": "rodilla",
+          "obsoleta": "",
+          "acierto": true,
+          "obsoleto": false,
+          "recuperados": [
+            "El usuario dejó la bici y ahora reparte comida en una motoneta Italika",
+            "Un coche me aventó cuando iba en la bici repartiendo y me raspé la rodilla",
+            "Leo cocinó pasta y casi le pone nueces; le recordé que soy alérgico"
+          ]
+        }
+      ]
+    }
+  },
+  "ablaciones": [
+    {
+      "configuracion": "MMC completo",
+      "original": {
+        "formas": 62,
+        "precision": 1.0,
+        "superados": 0.0,
+        "tokens": 36.645161290322584,
+        "mcnemar_vs_completo": {
+          "solo_a": 0,
+          "solo_b": 0,
+          "p": 1.0
+        }
+      },
+      "validacion": {
+        "formas": 94,
+        "precision": 0.8191489361702128,
+        "superados": 0.0,
+        "tokens": 41.659574468085104,
+        "mcnemar_vs_completo": {
+          "solo_a": 0,
+          "solo_b": 0,
+          "p": 1.0
+        }
+      }
+    },
+    {
+      "configuracion": "sin versiones (ve los hechos superados)",
+      "original": {
+        "formas": 62,
+        "precision": 0.967741935483871,
+        "superados": 0.5483870967741935,
+        "tokens": 38.38709677419355,
+        "mcnemar_vs_completo": {
+          "solo_a": 0,
+          "solo_b": 2,
+          "p": 0.5
+        }
+      },
+      "validacion": {
+        "formas": 94,
+        "precision": 0.776595744680851,
+        "superados": 0.425531914893617,
+        "tokens": 41.5,
+        "mcnemar_vs_completo": {
+          "solo_a": 0,
+          "solo_b": 4,
+          "p": 0.125
+        }
+      }
+    },
+    {
+      "configuracion": "sin frescura (peso_recencia=0)",
+      "original": {
+        "formas": 62,
+        "precision": 0.9354838709677419,
+        "superados": 0.0,
+        "tokens": 38.806451612903224,
+        "mcnemar_vs_completo": {
+          "solo_a": 0,
+          "solo_b": 4,
+          "p": 0.125
+        }
+      },
+      "validacion": {
+        "formas": 94,
+        "precision": 0.8617021276595744,
+        "superados": 0.0,
+        "tokens": 41.659574468085104,
+        "mcnemar_vs_completo": {
+          "solo_a": 6,
+          "solo_b": 2,
+          "p": 0.2890625
+        }
+      }
+    },
+    {
+      "configuracion": "sin filtro de saliencia (umbral=0)",
+      "original": {
+        "formas": 62,
+        "precision": 1.0,
+        "superados": 0.0,
+        "tokens": 36.645161290322584,
+        "mcnemar_vs_completo": {
+          "solo_a": 0,
+          "solo_b": 0,
+          "p": 1.0
+        }
+      },
+      "validacion": {
+        "formas": 94,
+        "precision": 0.8191489361702128,
+        "superados": 0.0,
+        "tokens": 41.702127659574465,
+        "mcnemar_vs_completo": {
+          "solo_a": 0,
+          "solo_b": 0,
+          "p": 1.0
+        }
+      }
+    },
+    {
+      "configuracion": "sin atributo en el vector del hecho",
+      "original": {
+        "formas": 62,
+        "precision": 0.9354838709677419,
+        "superados": 0.0,
+        "tokens": 40.693548387096776,
+        "mcnemar_vs_completo": {
+          "solo_a": 0,
+          "solo_b": 4,
+          "p": 0.125
+        }
+      },
+      "validacion": {
+        "formas": 94,
+        "precision": 0.8085106382978723,
+        "superados": 0.0,
+        "tokens": 42.4468085106383,
+        "mcnemar_vs_completo": {
+          "solo_a": 3,
+          "solo_b": 4,
+          "p": 1.0
+        }
+      }
+    },
+    {
+      "configuracion": "sin reescritura a tercera persona",
+      "original": {
+        "formas": 62,
+        "precision": 0.9838709677419355,
+        "superados": 0.0,
+        "tokens": 37.16129032258065,
+        "mcnemar_vs_completo": {
+          "solo_a": 0,
+          "solo_b": 1,
+          "p": 1.0
+        }
+      },
+      "validacion": {
+        "formas": 94,
+        "precision": 0.8297872340425532,
+        "superados": 0.0,
+        "tokens": 41.47872340425532,
+        "mcnemar_vs_completo": {
+          "solo_a": 1,
+          "solo_b": 0,
+          "p": 1.0
+        }
+      }
+    },
+    {
+      "configuracion": "frescura x2 (peso_recencia=0.10)",
+      "original": {
+        "formas": 62,
+        "precision": 0.9516129032258065,
+        "superados": 0.0,
+        "tokens": 36.5,
+        "mcnemar_vs_completo": {
+          "solo_a": 0,
+          "solo_b": 3,
+          "p": 0.25
+        }
+      },
+      "validacion": {
+        "formas": 94,
+        "precision": 0.7021276595744681,
+        "superados": 0.0,
+        "tokens": 42.01063829787234,
+        "mcnemar_vs_completo": {
+          "solo_a": 0,
+          "solo_b": 11,
+          "p": 0.0009765625
+        }
+      }
+    },
+    {
+      "configuracion": "vida media 10 días",
+      "original": {
+        "formas": 62,
+        "precision": 0.967741935483871,
+        "superados": 0.0,
+        "tokens": 36.61290322580645,
+        "mcnemar_vs_completo": {
+          "solo_a": 0,
+          "solo_b": 2,
+          "p": 0.5
+        }
+      },
+      "validacion": {
+        "formas": 94,
+        "precision": 0.7446808510638298,
+        "superados": 0.0,
+        "tokens": 41.93617021276596,
+        "mcnemar_vs_completo": {
+          "solo_a": 0,
+          "solo_b": 7,
+          "p": 0.015625
+        }
+      }
+    },
+    {
+      "configuracion": "solo versiones (todo lo demás apagado)",
+      "original": {
+        "formas": 62,
+        "precision": 0.8225806451612904,
+        "superados": 0.0,
+        "tokens": 40.12903225806452,
+        "mcnemar_vs_completo": {
+          "solo_a": 0,
+          "solo_b": 11,
+          "p": 0.0009765625
+        }
+      },
+      "validacion": {
+        "formas": 94,
+        "precision": 0.7446808510638298,
+        "superados": 0.0,
+        "tokens": 41.38297872340426,
+        "mcnemar_vs_completo": {
+          "solo_a": 6,
+          "solo_b": 13,
+          "p": 0.1670684814453125
+        }
+      }
+    },
+    {
+      "configuracion": "todo apagado (debe igualar al RAG sin reescritura)",
+      "original": {
+        "formas": 62,
+        "precision": 0.7580645161290323,
+        "superados": 0.43548387096774194,
+        "tokens": 38.935483870967744,
+        "mcnemar_vs_completo": {
+          "solo_a": 0,
+          "solo_b": 15,
+          "p": 6.103515625e-05
+        }
+      },
+      "validacion": {
+        "formas": 94,
+        "precision": 0.7127659574468085,
+        "superados": 0.30851063829787234,
+        "tokens": 41.08510638297872,
+        "mcnemar_vs_completo": {
+          "solo_a": 6,
+          "solo_b": 16,
+          "p": 0.052478790283203125
+        }
+      }
+    },
+    {
+      "configuracion": "RAG (referencia)",
+      "original": {
+        "formas": 62,
+        "precision": 0.8064516129032258,
+        "superados": 0.4838709677419355,
+        "tokens": 38.75806451612903,
+        "mcnemar_vs_completo": {
+          "solo_a": 0,
+          "solo_b": 12,
+          "p": 0.00048828125
+        }
+      },
+      "validacion": {
+        "formas": 94,
+        "precision": 0.7659574468085106,
+        "superados": 0.3404255319148936,
+        "tokens": 40.88297872340426,
+        "mcnemar_vs_completo": {
+          "solo_a": 6,
+          "solo_b": 11,
+          "p": 0.332305908203125
+        }
+      }
+    },
+    {
+      "configuracion": "RAG sin reescritura a tercera persona",
+      "original": {
+        "formas": 62,
+        "precision": 0.7580645161290323,
+        "superados": 0.43548387096774194,
+        "tokens": 38.935483870967744,
+        "mcnemar_vs_completo": {
+          "solo_a": 0,
+          "solo_b": 15,
+          "p": 6.103515625e-05
+        }
+      },
+      "validacion": {
+        "formas": 94,
+        "precision": 0.7127659574468085,
+        "superados": 0.30851063829787234,
+        "tokens": 41.08510638297872,
+        "mcnemar_vs_completo": {
+          "solo_a": 6,
+          "solo_b": 16,
+          "p": 0.052478790283203125
+        }
+      }
+    }
+  ],
+  "sensibilidad_k": [
+    {
+      "k": 1,
+      "original": {
+        "mmc": {
+          "formas": 62,
+          "precision": 0.9354838709677419,
+          "superados": 0.0,
+          "tokens": 12.64516129032258
+        },
+        "rag": {
+          "formas": 62,
+          "precision": 0.5161290322580645,
+          "superados": 0.2903225806451613,
+          "tokens": 12.483870967741936
+        }
+      },
+      "validacion": {
+        "mmc": {
+          "formas": 94,
+          "precision": 0.6063829787234043,
+          "superados": 0.0,
+          "tokens": 14.26595744680851
+        },
+        "rag": {
+          "formas": 94,
+          "precision": 0.48936170212765956,
+          "superados": 0.20212765957446807,
+          "tokens": 13.77659574468085
+        }
+      }
+    },
+    {
+      "k": 3,
+      "original": {
+        "mmc": {
+          "formas": 62,
+          "precision": 1.0,
+          "superados": 0.0,
+          "tokens": 36.645161290322584
+        },
+        "rag": {
+          "formas": 62,
+          "precision": 0.8064516129032258,
+          "superados": 0.4838709677419355,
+          "tokens": 38.75806451612903
+        }
+      },
+      "validacion": {
+        "mmc": {
+          "formas": 94,
+          "precision": 0.8191489361702128,
+          "superados": 0.0,
+          "tokens": 41.659574468085104
+        },
+        "rag": {
+          "formas": 94,
+          "precision": 0.7659574468085106,
+          "superados": 0.3404255319148936,
+          "tokens": 40.88297872340426
+        }
+      }
+    },
+    {
+      "k": 5,
+      "original": {
+        "mmc": {
+          "formas": 62,
+          "precision": 1.0,
+          "superados": 0.0,
+          "tokens": 60.17741935483871
+        },
+        "rag": {
+          "formas": 62,
+          "precision": 0.8387096774193549,
+          "superados": 0.5161290322580645,
+          "tokens": 66.03225806451613
+        }
+      },
+      "validacion": {
+        "mmc": {
+          "formas": 94,
+          "precision": 0.8829787234042553,
+          "superados": 0.0,
+          "tokens": 69.01063829787235
+        },
+        "rag": {
+          "formas": 94,
+          "precision": 0.8404255319148937,
+          "superados": 0.39361702127659576,
+          "tokens": 68.29787234042553
+        }
+      }
+    }
+  ]
+}

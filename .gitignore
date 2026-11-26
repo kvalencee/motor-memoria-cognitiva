@@ -9,3 +9,13 @@ __pycache__/
 *.egg-info/
 build/
 dist/
+# Banco de rendimiento: vectores en caché, tiempos crudos y bases de prueba
+resultados/disco_tiempo/cache/
+resultados/disco_tiempo/db/
+resultados/disco_tiempo/crudos*.json
+resultados/disco_tiempo/*_rapido.*
+resultados/tokens_ram/cache/
+# Modelos, adaptadores y datos de entrenamiento: viven fuera del repo (tesia-modelos/)
+adaptadores/
+modelos/
+*.safetensors

@@ -1,0 +1,603 @@
+{
+  "config": {
+    "n": [
+      100,
+      1000,
+      10000,
+      50000
+    ],
+    "repeticiones": 5,
+    "calentamiento": 2,
+    "escrituras": 12,
+    "consultas": [
+      "¿En qué ciudad vive el usuario?",
+      "¿En qué trabaja el usuario?",
+      "¿Qué mascota tiene el usuario?",
+      "¿Qué deporte practica la hermana del usuario?",
+      "¿Dónde vive mi mamá?",
+      "¿Qué cocinó el usuario?",
+      "¿Con quién fue al cine el usuario?",
+      "¿Qué hice el fin de semana?",
+      "¿Cuándo fue al dentista el usuario?",
+      "¿Qué comida le gusta a mi pareja?",
+      "¿Qué teléfono usa el usuario?",
+      "¿Fui al gimnasio esta semana?"
+    ],
+    "semilla": 42,
+    "modelo": "intfloat/multilingual-e5-small",
+    "vectores_desde_cache": true
+  },
+  "entorno": {
+    "fecha": "2026-11-26T10:28:28",
+    "plataforma": "macOS-27.2-arm64-arm-64bit",
+    "procesador": "arm",
+    "nucleos": 10,
+    "python": "3.11.17",
+    "sqlite": "3.53.4",
+    "numpy": "2.4.6"
+  },
+  "embeddings": {
+    "pasaje": {
+      "mediana_ms": 8.169624488800764,
+      "p95_ms": 10.295395797584206,
+      "min_ms": 7.066292047966272,
+      "max_ms": 11.392833024729043,
+      "muestras": 40
+    },
+    "consulta": {
+      "mediana_ms": 9.196062484988943,
+      "p95_ms": 10.368145740358159,
+      "min_ms": 7.549208006821573,
+      "max_ms": 11.139166948851198,
+      "muestras": 36
+    }
+  },
+  "resultados": [
+    {
+      "n": 100,
+      "episodios": 91,
+      "hechos": 9,
+      "bytes_texto": 10987,
+      "bytes_vectores": 153600,
+      "carga_s": {
+        "mmc": 0.0363743330235593,
+        "rag_sqlite": 0.08554883295437321,
+        "rag_ram": 2.9292015824466944e-05
+      },
+      "disco": {
+        "mmc": {
+          "bytes_sin_vacuum": 253952,
+          "bytes": 253952,
+          "bytes_por_recuerdo": 2539.52,
+          "por_objeto": {
+            "episodios": 192512,
+            "frio": 4096,
+            "hechos": 24576,
+            "idx_episodios_fecha": 4096,
+            "idx_hechos_clave": 4096,
+            "meta": 4096,
+            "sqlite_autoindex_episodios_1": 4096,
+            "sqlite_autoindex_frio_1": 4096,
+            "sqlite_autoindex_hechos_1": 4096,
+            "sqlite_autoindex_meta_1": 4096,
+            "sqlite_schema": 4096
+          }
+        },
+        "rag_sqlite": {
+          "bytes_sin_vacuum": 212992,
+          "bytes": 212992,
+          "bytes_por_recuerdo": 2129.92,
+          "por_objeto": {
+            "documentos": 208896,
+            "sqlite_schema": 4096
+          }
+        },
+        "mmc_tras_olvido": {
+          "bytes_sin_vacuum": 323584,
+          "bytes": 307200,
+          "bytes_por_recuerdo": 2438.095238095238,
+          "por_objeto": {
+            "episodios": 73728,
+            "frio": 147456,
+            "hechos": 53248,
+            "idx_episodios_fecha": 4096,
+            "idx_hechos_clave": 4096,
+            "meta": 4096,
+            "sqlite_autoindex_episodios_1": 4096,
+            "sqlite_autoindex_frio_1": 4096,
+            "sqlite_autoindex_hechos_1": 4096,
+            "sqlite_autoindex_meta_1": 4096,
+            "sqlite_schema": 4096
+          }
+        }
+      },
+      "busqueda": {
+        "mmc": {
+          "mediana_ms": 0.7426460215356201,
+          "p95_ms": 1.3387066253926603,
+          "min_ms": 0.3113339771516621,
+          "max_ms": 3.1939580221660435,
+          "muestras": 60
+        },
+        "rag_sqlite": {
+          "mediana_ms": 0.228770513786003,
+          "p95_ms": 0.27340564120095223,
+          "min_ms": 0.2140409778803587,
+          "max_ms": 0.3137500025331974,
+          "muestras": 60
+        },
+        "rag_ram": {
+          "mediana_ms": 0.14760400517843664,
+          "p95_ms": 0.16034996660891918,
+          "min_ms": 0.14204200124368072,
+          "max_ms": 0.1972499885596335,
+          "muestras": 60
+        },
+        "mmc_tras_olvido": {
+          "mediana_ms": 1.1745830124709755,
+          "p95_ms": 1.5707190352259204,
+          "min_ms": 0.3839170094579458,
+          "max_ms": 2.3321660119108856,
+          "muestras": 60
+        }
+      },
+      "memoria_pico_busqueda_bytes": {
+        "mmc": 388904,
+        "rag_sqlite": 31694,
+        "rag_ram": 10180
+      },
+      "escritura": {
+        "mmc_episodio": {
+          "mediana_ms": 0.34022951149381697,
+          "p95_ms": 0.5891810928005725,
+          "min_ms": 0.05262502236291766,
+          "max_ms": 0.5897079827263951,
+          "muestras": 12
+        },
+        "mmc_hecho": {
+          "mediana_ms": 0.3842085425276309,
+          "p95_ms": 0.7024936116067693,
+          "min_ms": 0.29441702645272017,
+          "max_ms": 0.7477080216631293,
+          "muestras": 12
+        },
+        "rag_sqlite": {
+          "mediana_ms": 0.21147899678908288,
+          "p95_ms": 0.41555229108780617,
+          "min_ms": 0.17945899162441492,
+          "max_ms": 0.43995800660923123,
+          "muestras": 12
+        },
+        "rag_ram": {
+          "mediana_ms": 0.000333995558321476,
+          "p95_ms": 0.0008080096449702975,
+          "min_ms": 0.000208965502679348,
+          "max_ms": 0.0010830117389559746,
+          "muestras": 12
+        }
+      },
+      "mmc_episodios_nuevos_guardados": 10,
+      "mmc_episodios_nuevos_medidos": 12,
+      "olvido": {
+        "congelados": 70,
+        "episodios_activos": 33,
+        "hechos_por_vigencia": {
+          "superados": 5,
+          "vigentes": 18
+        }
+      }
+    },
+    {
+      "n": 1000,
+      "episodios": 905,
+      "hechos": 95,
+      "bytes_texto": 106085,
+      "bytes_vectores": 1536000,
+      "carga_s": {
+        "mmc": 0.3336799999815412,
+        "rag_sqlite": 0.24146470800042152,
+        "rag_ram": 0.00014954200014472008
+      },
+      "disco": {
+        "mmc": {
+          "bytes_sin_vacuum": 2166784,
+          "bytes": 2162688,
+          "bytes_por_recuerdo": 2162.688,
+          "por_objeto": {
+            "episodios": 1859584,
+            "frio": 4096,
+            "hechos": 200704,
+            "idx_episodios_fecha": 28672,
+            "idx_hechos_clave": 4096,
+            "meta": 4096,
+            "sqlite_autoindex_episodios_1": 45056,
+            "sqlite_autoindex_frio_1": 4096,
+            "sqlite_autoindex_hechos_1": 4096,
+            "sqlite_autoindex_meta_1": 4096,
+            "sqlite_schema": 4096
+          }
+        },
+        "rag_sqlite": {
+          "bytes_sin_vacuum": 2056192,
+          "bytes": 2056192,
+          "bytes_por_recuerdo": 2056.192,
+          "por_objeto": {
+            "documentos": 2052096,
+            "sqlite_schema": 4096
+          }
+        },
+        "mmc_tras_olvido": {
+          "bytes_sin_vacuum": 2248704,
+          "bytes": 2195456,
+          "bytes_por_recuerdo": 2148.1956947162425,
+          "por_objeto": {
+            "episodios": 225280,
+            "frio": 1654784,
+            "hechos": 229376,
+            "idx_episodios_fecha": 4096,
+            "idx_hechos_clave": 4096,
+            "meta": 4096,
+            "sqlite_autoindex_episodios_1": 12288,
+            "sqlite_autoindex_frio_1": 40960,
+            "sqlite_autoindex_hechos_1": 12288,
+            "sqlite_autoindex_meta_1": 4096,
+            "sqlite_schema": 4096
+          }
+        }
+      },
+      "busqueda": {
+        "mmc": {
+          "mediana_ms": 1.489583490183577,
+          "p95_ms": 2.511104170116595,
+          "min_ms": 0.6906659691594541,
+          "max_ms": 2.961458987556398,
+          "muestras": 60
+        },
+        "rag_sqlite": {
+          "mediana_ms": 3.010917018400505,
+          "p95_ms": 4.165169061161575,
+          "min_ms": 2.597458951640874,
+          "max_ms": 7.31979199917987,
+          "muestras": 60
+        },
+        "rag_ram": {
+          "mediana_ms": 1.5118544979486614,
+          "p95_ms": 1.9895288540283178,
+          "min_ms": 1.4233330148272216,
+          "max_ms": 4.00645803892985,
+          "muestras": 60
+        },
+        "mmc_tras_olvido": {
+          "mediana_ms": 1.046041987137869,
+          "p95_ms": 1.9194881315343069,
+          "min_ms": 0.5392080056481063,
+          "max_ms": 5.002834019251168,
+          "muestras": 60
+        }
+      },
+      "memoria_pico_busqueda_bytes": {
+        "mmc": 581687,
+        "rag_sqlite": 280793,
+        "rag_ram": 105408
+      },
+      "escritura": {
+        "mmc_episodio": {
+          "mediana_ms": 0.22714599617756903,
+          "p95_ms": 0.41318925214000046,
+          "min_ms": 0.057958008255809546,
+          "max_ms": 0.4278330015949905,
+          "muestras": 12
+        },
+        "mmc_hecho": {
+          "mediana_ms": 0.43716648360714316,
+          "p95_ms": 0.6964167085243389,
+          "min_ms": 0.39183400804176927,
+          "max_ms": 0.7014580187387764,
+          "muestras": 12
+        },
+        "rag_sqlite": {
+          "mediana_ms": 0.225104478886351,
+          "p95_ms": 0.4124409810174256,
+          "min_ms": 0.19070901907980442,
+          "max_ms": 0.46166597167029977,
+          "muestras": 12
+        },
+        "rag_ram": {
+          "mediana_ms": 0.0003335007932037115,
+          "p95_ms": 0.0008625065675005315,
+          "min_ms": 0.0002500019036233425,
+          "max_ms": 0.00100000761449337,
+          "muestras": 12
+        }
+      },
+      "mmc_episodios_nuevos_guardados": 6,
+      "mmc_episodios_nuevos_medidos": 12,
+      "olvido": {
+        "congelados": 806,
+        "episodios_activos": 107,
+        "hechos_por_vigencia": {
+          "superados": 62,
+          "vigentes": 47
+        }
+      }
+    },
+    {
+      "n": 10000,
+      "episodios": 9042,
+      "hechos": 958,
+      "bytes_texto": 1059589,
+      "bytes_vectores": 15360000,
+      "carga_s": {
+        "mmc": 3.463250375003554,
+        "rag_sqlite": 2.3283184999600053,
+        "rag_ram": 0.0009550410322844982
+      },
+      "disco": {
+        "mmc": {
+          "bytes_sin_vacuum": 21364736,
+          "bytes": 21291008,
+          "bytes_por_recuerdo": 2129.1008,
+          "por_objeto": {
+            "episodios": 18563072,
+            "frio": 4096,
+            "hechos": 1966080,
+            "idx_episodios_fecha": 249856,
+            "idx_hechos_clave": 28672,
+            "meta": 4096,
+            "sqlite_autoindex_episodios_1": 413696,
+            "sqlite_autoindex_frio_1": 4096,
+            "sqlite_autoindex_hechos_1": 49152,
+            "sqlite_autoindex_meta_1": 4096,
+            "sqlite_schema": 4096
+          }
+        },
+        "rag_sqlite": {
+          "bytes_sin_vacuum": 20533248,
+          "bytes": 20533248,
+          "bytes_por_recuerdo": 2053.3248,
+          "por_objeto": {
+            "documentos": 20529152,
+            "sqlite_schema": 4096
+          }
+        },
+        "mmc_tras_olvido": {
+          "bytes_sin_vacuum": 21516288,
+          "bytes": 21098496,
+          "bytes_por_recuerdo": 2106.8999400838825,
+          "por_objeto": {
+            "episodios": 1859584,
+            "frio": 16707584,
+            "hechos": 1994752,
+            "idx_episodios_fecha": 28672,
+            "idx_hechos_clave": 28672,
+            "meta": 4096,
+            "sqlite_autoindex_episodios_1": 45056,
+            "sqlite_autoindex_frio_1": 372736,
+            "sqlite_autoindex_hechos_1": 49152,
+            "sqlite_autoindex_meta_1": 4096,
+            "sqlite_schema": 4096
+          }
+        }
+      },
+      "busqueda": {
+        "mmc": {
+          "mediana_ms": 3.941603994462639,
+          "p95_ms": 5.052452065865508,
+          "min_ms": 3.2554580247960985,
+          "max_ms": 6.725374958477914,
+          "muestras": 60
+        },
+        "rag_sqlite": {
+          "mediana_ms": 26.777207996929064,
+          "p95_ms": 28.457471152069047,
+          "min_ms": 26.358458038885146,
+          "max_ms": 33.986458962317556,
+          "muestras": 60
+        },
+        "rag_ram": {
+          "mediana_ms": 14.728666486917064,
+          "p95_ms": 15.306480924482457,
+          "min_ms": 14.550749969203025,
+          "max_ms": 15.893082949332893,
+          "muestras": 60
+        },
+        "mmc_tras_olvido": {
+          "mediana_ms": 3.3668749674689025,
+          "p95_ms": 3.907887835521251,
+          "min_ms": 2.5030000251717865,
+          "max_ms": 3.9925419841893017,
+          "muestras": 60
+        }
+      },
+      "memoria_pico_busqueda_bytes": {
+        "mmc": 1517871,
+        "rag_sqlite": 2794942,
+        "rag_ram": 1045744
+      },
+      "escritura": {
+        "mmc_episodio": {
+          "mediana_ms": 0.22027100203558803,
+          "p95_ms": 0.25702513521537185,
+          "min_ms": 0.19099999917671084,
+          "max_ms": 0.2672919654287398,
+          "muestras": 12
+        },
+        "mmc_hecho": {
+          "mediana_ms": 0.5761670181527734,
+          "p95_ms": 0.6999168574111536,
+          "min_ms": 0.516165979206562,
+          "max_ms": 0.7058749906718731,
+          "muestras": 12
+        },
+        "rag_sqlite": {
+          "mediana_ms": 0.22352099767886102,
+          "p95_ms": 0.2620141167426482,
+          "min_ms": 0.19066600361838937,
+          "max_ms": 0.27491600485518575,
+          "muestras": 12
+        },
+        "rag_ram": {
+          "mediana_ms": 0.00041650491766631603,
+          "p95_ms": 0.000601893407292664,
+          "min_ms": 0.0002500019036233425,
+          "max_ms": 0.0006249756552278996,
+          "muestras": 12
+        }
+      },
+      "mmc_episodios_nuevos_guardados": 0,
+      "mmc_episodios_nuevos_medidos": 12,
+      "olvido": {
+        "congelados": 8137,
+        "episodios_activos": 905,
+        "hechos_por_vigencia": {
+          "superados": 912,
+          "vigentes": 60
+        }
+      }
+    },
+    {
+      "n": 50000,
+      "episodios": 45016,
+      "hechos": 4984,
+      "bytes_texto": 5297418,
+      "bytes_vectores": 76800000,
+      "carga_s": {
+        "mmc": 31.55710629199166,
+        "rag_sqlite": 22.866455459035933,
+        "rag_ram": 0.0044488750281743705
+      },
+      "disco": {
+        "mmc": {
+          "bytes_sin_vacuum": 106700800,
+          "bytes": 106278912,
+          "bytes_por_recuerdo": 2125.57824,
+          "por_objeto": {
+            "episodios": 92418048,
+            "frio": 4096,
+            "hechos": 10235904,
+            "idx_episodios_fecha": 1241088,
+            "idx_hechos_clave": 122880,
+            "meta": 4096,
+            "sqlite_autoindex_episodios_1": 2015232,
+            "sqlite_autoindex_frio_1": 4096,
+            "sqlite_autoindex_hechos_1": 225280,
+            "sqlite_autoindex_meta_1": 4096,
+            "sqlite_schema": 4096
+          }
+        },
+        "rag_sqlite": {
+          "bytes_sin_vacuum": 102658048,
+          "bytes": 102658048,
+          "bytes_por_recuerdo": 2053.16096,
+          "por_objeto": {
+            "documentos": 102653952,
+            "sqlite_schema": 4096
+          }
+        },
+        "mmc_tras_olvido": {
+          "bytes_sin_vacuum": 107339776,
+          "bytes": 105209856,
+          "bytes_por_recuerdo": 2103.608109729276,
+          "por_objeto": {
+            "episodios": 9322496,
+            "frio": 83107840,
+            "hechos": 10264576,
+            "idx_episodios_fecha": 131072,
+            "idx_hechos_clave": 122880,
+            "meta": 4096,
+            "sqlite_autoindex_episodios_1": 208896,
+            "sqlite_autoindex_frio_1": 1814528,
+            "sqlite_autoindex_hechos_1": 225280,
+            "sqlite_autoindex_meta_1": 4096,
+            "sqlite_schema": 4096
+          }
+        }
+      },
+      "busqueda": {
+        "mmc": {
+          "mediana_ms": 18.66585449897684,
+          "p95_ms": 20.002735426533036,
+          "min_ms": 17.171667015645653,
+          "max_ms": 20.452334021683782,
+          "muestras": 60
+        },
+        "rag_sqlite": {
+          "mediana_ms": 137.17437550076284,
+          "p95_ms": 140.90481634193566,
+          "min_ms": 135.24858298478648,
+          "max_ms": 147.54083298612386,
+          "muestras": 60
+        },
+        "rag_ram": {
+          "mediana_ms": 75.61733346665278,
+          "p95_ms": 77.96236393332947,
+          "min_ms": 73.4379580244422,
+          "max_ms": 82.05974998418242,
+          "muestras": 60
+        },
+        "mmc_tras_olvido": {
+          "mediana_ms": 16.61281246924773,
+          "p95_ms": 18.00009791913908,
+          "min_ms": 15.22500003920868,
+          "max_ms": 18.969125056173652,
+          "muestras": 60
+        }
+      },
+      "memoria_pico_busqueda_bytes": {
+        "mmc": 5957270,
+        "rag_sqlite": 13986630,
+        "rag_ram": 5244800
+      },
+      "escritura": {
+        "mmc_episodio": {
+          "mediana_ms": 1.066478987922892,
+          "p95_ms": 1.093298094929196,
+          "min_ms": 1.0381669853813946,
+          "max_ms": 1.1067499872297049,
+          "muestras": 12
+        },
+        "mmc_hecho": {
+          "mediana_ms": 1.207916997373104,
+          "p95_ms": 1.3865170069038868,
+          "min_ms": 0.9922500466927886,
+          "max_ms": 1.417042047251016,
+          "muestras": 12
+        },
+        "rag_sqlite": {
+          "mediana_ms": 0.22368747158907354,
+          "p95_ms": 0.25331032811664045,
+          "min_ms": 0.19441696349531412,
+          "max_ms": 0.2592910313978791,
+          "muestras": 12
+        },
+        "rag_ram": {
+          "mediana_ms": 0.0003960158210247755,
+          "p95_ms": 0.0005562411388382315,
+          "min_ms": 0.0002080341801047325,
+          "max_ms": 0.0006249756552278996,
+          "muestras": 12
+        }
+      },
+      "mmc_episodios_nuevos_guardados": 0,
+      "mmc_episodios_nuevos_medidos": 12,
+      "olvido": {
+        "congelados": 40479,
+        "episodios_activos": 4537,
+        "hechos_por_vigencia": {
+          "superados": 4938,
+          "vigentes": 60
+        }
+      }
+    }
+  ],
+  "escalamiento": {
+    "busqueda.mmc": 0.4977014775238712,
+    "busqueda.rag_sqlite": 1.021416413628379,
+    "busqueda.rag_ram": 1.0020377889836107,
+    "busqueda.mmc_tras_olvido": 0.4203113355751031,
+    "escritura.mmc_episodio": 0.1436196559050113,
+    "escritura.mmc_hecho": 0.17078670687487504,
+    "escritura.rag_sqlite": 0.008013789226662618,
+    "escritura.rag_ram": 0.03594004872165978
+  }
+}

@@ -38,6 +38,7 @@ mmc/
   palabras.py           # piezas, peso y aporte de cada palabra (explicación, no decisión)
   motor.py              # MotorMemoria: escribir/recordar/olvidar/verificar/consolidar
   llm.py                # ClienteLLM (contrato) y ClienteGemini
+  llm_local.py          # ClienteLocal: Qwen2.5-1.5B con mlx-lm (extra [local]); ver docs/avance/modelo_propio.md
   agente.py             # Agente: clasifica, escribe, recuerda y responde
   almacenes/             # episodica.py, semantica.py, frio.py
   controlador/            # saliencia.py (solo novedad por ahora), clasificador.py
@@ -89,6 +90,22 @@ pytest -m slow          # incluye el modelo real de sentence-transformers
 ```bash
 python -m banco_pruebas.ejecutar_comparacion
 ```
+
+Para medir con personas que no se usaron para ajustar el motor (banco de validación, escrito a ciegas) y ver intervalos de confianza y ablaciones:
+
+```bash
+python -m banco_pruebas.ejecutar_comparacion --banco validacion
+python -m banco_pruebas.validacion        # guarda resultados/validacion/; ver docs/avance/validacion.md
+```
+
+## Medir tokens y RAM
+
+```bash
+python -m banco_pruebas.consumo            # tokens por turno (50/200/500) y RAM (100 a 50 000 recuerdos)
+python -m banco_pruebas.consumo --rapido   # versión corta, para probar
+```
+
+Compara MMC, RAG plano y sin memoria. Resultados en `resultados/tokens_ram/`; método y cifras en `docs/avance/tokens_ram.md`.
 
 ## Correr la demo
 

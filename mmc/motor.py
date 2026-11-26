@@ -4,8 +4,6 @@ import sqlite3
 from datetime import datetime
 from typing import Any
 
-import numpy as np
-
 from mmc.almacenes.episodica import AlmacenEpisodico
 from mmc.almacenes.frio import AlmacenFrio
 from mmc.almacenes.semantica import AlmacenSemantico
@@ -17,7 +15,7 @@ from mmc.consolidacion.patrones import (
 )
 from mmc.consulta import a_tercera_persona
 from mmc.controlador.claves import etiqueta_de_clave, normalizar_clave
-from mmc.controlador.saliencia import UTILIDAD_MINIMA, calcular_saliencia
+from mmc.controlador.saliencia import UTILIDAD_MINIMA, ResultadoSaliencia, calcular_prioridad
 from mmc.embeddings import SIN_CALIBRAR, ProveedorEmbeddings
 from mmc.modelos import (
     CandidatoRecuperado,
@@ -30,7 +28,7 @@ from mmc.modelos import (
     TrazaRecuperacion,
 )
 from mmc.olvido.retencion import DIAS_SIN_USO_DEFECTO, identificar_candidatos_olvido
-from mmc.utilidades import estimar_tokens, similitud_coseno
+from mmc.utilidades import estimar_tokens
 
 # Bono por frescura al ordenar recuerdos: un episodio de hoy suma PESO_RECENCIA a su
 # similitud, uno de hace VIDA_MEDIA_DIAS la mitad, y así. Los hechos vigentes cuentan como
@@ -56,9 +54,19 @@ class MotorMemoria:
         dias_sin_uso: int = DIAS_SIN_USO_DEFECTO,
         peso_recencia: float = PESO_RECENCIA_DEFECTO,
         vida_media_dias: float = VIDA_MEDIA_DIAS_DEFECTO,
+        *,
+        reescribir_consulta: bool = True,
+        vectorizar_atributo: bool = True,
+        solo_vigentes: bool = True,
     ):
+        """`reescribir_consulta`, `vectorizar_atributo` y `solo_vigentes` existen para
+        medir cuánto aporta cada pieza (ablaciones) y por defecto están encendidas. Sin
+        `solo_vigentes`, la búsqueda también ve las versiones superadas de cada hecho."""
         self.embeddings = proveedor_embeddings
         self.llm = llm
+        self.reescribir_consulta = reescribir_consulta
+        self.vectorizar_atributo = vectorizar_atributo
+        self.solo_vigentes = solo_vigentes
         self._con = sqlite3.connect(ruta_db, check_same_thread=False)
         self._con.row_factory = sqlite3.Row
         self.episodica = AlmacenEpisodico(self._con)
@@ -87,7 +95,7 @@ class MotorMemoria:
         confianza: float = 1.0,
         utilidad: float | None = None,
     ) -> ResultadoEscritura:
-        return self.escribir_con_traza(
+        return self._escribir(
             contenido,
             tipo=tipo,
             clave=clave,
@@ -95,6 +103,7 @@ class MotorMemoria:
             fuente=fuente,
             confianza=confianza,
             utilidad=utilidad,
+            con_comparaciones=False,
         ).resultado
 
     def escribir_con_traza(
@@ -113,8 +122,33 @@ class MotorMemoria:
 
         Un episodio se guarda si es novedoso (no repite otro) y, cuando el clasificador
         estimó su `utilidad`, si es útil; lo prioritario se guarda aunque parezca poco útil."""
+        return self._escribir(
+            contenido,
+            tipo=tipo,
+            clave=clave,
+            fecha=fecha,
+            fuente=fuente,
+            confianza=confianza,
+            utilidad=utilidad,
+            con_comparaciones=True,
+        )
+
+    def _escribir(
+        self,
+        contenido: str,
+        *,
+        tipo: str,
+        clave: str | None,
+        fecha: datetime | None,
+        fuente: str,
+        confianza: float,
+        utilidad: float | None,
+        con_comparaciones: bool,
+    ) -> TrazaEscritura:
+        """`escribir` no necesita la lista de comparaciones (una por episodio), solo la
+        similitud máxima; la traza sí la arma."""
         fecha = fecha or datetime.now()
-        embedding = self.embeddings.codificar(self.texto_a_vectorizar(contenido, tipo, clave))
+        embedding = self.embeddings.codificar(self._texto_para_vector(contenido, tipo, clave))
 
         if tipo == "hecho":
             if clave is None:
@@ -147,14 +181,19 @@ class MotorMemoria:
         if tipo != "episodio":
             raise ValueError(f"tipo desconocido: {tipo!r} (use 'episodio' o 'hecho')")
 
-        guardados = [e for e in self.episodica.todos() if e.embedding is not None]
-        existentes = [np.asarray(e.embedding, dtype=np.float32) for e in guardados]
-        comparaciones = sorted(
-            ((e, similitud_coseno(embedding, v)) for e, v in zip(guardados, existentes)),
-            key=lambda par: par[1],
-            reverse=True,
+        # Novedad = 1 − similitud con el episodio más parecido (como `calcular_novedad`),
+        # calculada sobre la matriz de vectores en memoria.
+        comparaciones = (
+            self.episodica.buscar_por_similitud(embedding, k=self.episodica.contar())
+            if con_comparaciones
+            else []
         )
-        saliencia = calcular_saliencia(embedding, existentes, texto=contenido, utilidad=utilidad)
+        maxima = self.episodica.maxima_similitud(embedding)
+        saliencia = ResultadoSaliencia(
+            novedad=1.0 if maxima is None else 1.0 - maxima,
+            utilidad=utilidad,
+            prioridad=calcular_prioridad(contenido),
+        )
         if saliencia.novedad < self.umbral_saliencia:
             motivo = "saliencia por debajo del umbral"
         elif saliencia.prioridad > 0:
@@ -225,7 +264,7 @@ class MotorMemoria:
         Los candidatos se ordenan por puntaje: similitud + bono por frescura."""
         ahora = ahora or datetime.now()
         # Se busca con la pregunta en tercera persona, como están escritos los hechos.
-        consulta_buscada = a_tercera_persona(consulta)
+        consulta_buscada = a_tercera_persona(consulta) if self.reescribir_consulta else consulta
         embedding_consulta = self.embeddings.codificar_consulta(consulta_buscada)
 
         # Se consideran más que k por almacén, porque la frescura puede reordenarlos.
@@ -237,10 +276,10 @@ class MotorMemoria:
         superados: list[Hecho] = []
         if incluir_semantica:
             candidatos += self.semantica.buscar_por_similitud(
-                embedding_consulta, k=reserva, solo_vigentes=True
+                embedding_consulta, k=reserva, solo_vigentes=self.solo_vigentes
             )
-            hechos_comparados = len(self.semantica.vigentes())
-            superados = self.semantica.superados()
+            hechos_comparados = self.semantica.contar_vigentes()
+            superados = self.semantica.superados(con_embedding=False) if self.solo_vigentes else []
 
         puntuados = sorted(
             (
@@ -282,7 +321,7 @@ class MotorMemoria:
             consulta=consulta,
             consulta_buscada=consulta_buscada,
             candidatos=evaluados,
-            episodios_comparados=len(self.episodica.todos()),
+            episodios_comparados=self.episodica.contar(),
             hechos_comparados=hechos_comparados,
             hechos_superados_omitidos=superados,
             tokens_usados=tokens_usados,
@@ -361,6 +400,11 @@ class MotorMemoria:
             return contenido  # ya empieza con su atributo ("Ciudad donde vive: …")
         return f"{etiqueta}: {contenido}"
 
+    def _texto_para_vector(self, contenido: str, tipo: str, clave: str | None) -> str:
+        if not self.vectorizar_atributo:
+            return contenido
+        return self.texto_a_vectorizar(contenido, tipo, clave)
+
     def _revectorizar_si_cambio_el_modelo(self) -> None:
         """Los vectores de dos modelos distintos no se pueden comparar (aunque midan lo
         mismo, como e5 y MiniLM con 384). Si la base se llenó con otro modelo, o con uno
@@ -368,7 +412,9 @@ class MotorMemoria:
         modelo = getattr(self.embeddings, "nombre_modelo", None)
         if modelo is None:
             return
-        modelo = f"{modelo}#v{VERSION_VECTORES}"
+        modelo = f"{modelo}#v{VERSION_VECTORES}" + (
+            "" if self.vectorizar_atributo else "-sin-atributo"
+        )
         self._con.execute("CREATE TABLE IF NOT EXISTS meta (clave TEXT PRIMARY KEY, valor TEXT)")
         fila = self._con.execute(
             "SELECT valor FROM meta WHERE clave = 'modelo_embeddings'"
@@ -377,7 +423,7 @@ class MotorMemoria:
             episodios = self.episodica.todos()
             hechos = self.semantica.todos()
             textos = [e.contenido for e in episodios] + [
-                self.texto_a_vectorizar(h.contenido, "hecho", h.clave) for h in hechos
+                self._texto_para_vector(h.contenido, "hecho", h.clave) for h in hechos
             ]
             if textos:
                 vectores = self.embeddings.codificar_lote(textos)

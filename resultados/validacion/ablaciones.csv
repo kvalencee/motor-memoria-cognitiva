@@ -1,0 +1,13 @@
+configuracion,original_precision,original_superados,validacion_precision,validacion_superados
+MMC completo,1.0000,0.0000,0.8191,0.0000
+sin versiones (ve los hechos superados),0.9677,0.5484,0.7766,0.4255
+sin frescura (peso_recencia=0),0.9355,0.0000,0.8617,0.0000
+sin filtro de saliencia (umbral=0),1.0000,0.0000,0.8191,0.0000
+sin atributo en el vector del hecho,0.9355,0.0000,0.8085,0.0000
+sin reescritura a tercera persona,0.9839,0.0000,0.8298,0.0000
+frescura x2 (peso_recencia=0.10),0.9516,0.0000,0.7021,0.0000
+vida media 10 días,0.9677,0.0000,0.7447,0.0000
+solo versiones (todo lo demás apagado),0.8226,0.0000,0.7447,0.0000
+todo apagado (debe igualar al RAG sin reescritura),0.7581,0.4355,0.7128,0.3085
+RAG (referencia),0.8065,0.4839,0.7660,0.3404
+RAG sin reescritura a tercera persona,0.7581,0.4355,0.7128,0.3085

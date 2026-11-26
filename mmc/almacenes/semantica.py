@@ -5,8 +5,8 @@ from datetime import datetime
 
 import numpy as np
 
+from mmc.almacenes.vectores import IndiceVectores
 from mmc.modelos import Hecho
-from mmc.utilidades import similitud_coseno
 
 _CREAR_TABLA = """
 CREATE TABLE IF NOT EXISTS hechos (
@@ -24,6 +24,11 @@ CREATE TABLE IF NOT EXISTS hechos (
 );
 CREATE INDEX IF NOT EXISTS idx_hechos_clave ON hechos(clave);
 """
+
+_COLUMNAS_SIN_EMBEDDING = (
+    "id, clave, contenido, fecha, fuente, confianza, NULL AS embedding, vigente, "
+    "superado_por, valido_desde, valido_hasta"
+)
 
 
 def _codificar_embedding(embedding: list[float] | None) -> bytes | None:
@@ -61,6 +66,8 @@ class AlmacenSemantico:
         self._con = conexion
         self._con.executescript(_CREAR_TABLA)
         self._con.commit()
+        # Vectores en memoria para buscar; la búsqueda recorría la tabla en orden de rowid.
+        self._indice = IndiceVectores(conexion, "hechos", orden="rowid", columna_activa="vigente")
 
     def escribir(self, hecho: Hecho) -> Hecho:
         anterior = self.obtener_vigente(hecho.clave)
@@ -72,7 +79,7 @@ class AlmacenSemantico:
             )
 
         valido_desde = hecho.valido_desde or hecho.fecha
-        self._con.execute(
+        cursor = self._con.execute(
             """INSERT INTO hechos
                (id, clave, contenido, fecha, fuente, confianza, embedding,
                 vigente, superado_por, valido_desde, valido_hasta)
@@ -89,6 +96,9 @@ class AlmacenSemantico:
             ),
         )
         self._con.commit()
+        if anterior is not None:
+            self._indice.marcar(anterior.id, activo=False)
+        self._indice.agregar(hecho.id, (cursor.lastrowid,), hecho.embedding)
         return hecho
 
     def todos(self) -> list[Hecho]:
@@ -112,9 +122,15 @@ class AlmacenSemantico:
         ).fetchall()
         return [_fila_a_hecho(f) for f in filas]
 
-    def superados(self) -> list[Hecho]:
+    def contar_vigentes(self) -> int:
+        return self._con.execute("SELECT COUNT(*) FROM hechos WHERE vigente = 1").fetchone()[0]
+
+    def superados(self, con_embedding: bool = True) -> list[Hecho]:
+        """Las versiones superadas. Con `con_embedding=False` no se lee el vector (queda
+        en None), que es lo que basta para mostrarlas."""
+        columnas = "*" if con_embedding else _COLUMNAS_SIN_EMBEDDING
         filas = self._con.execute(
-            "SELECT * FROM hechos WHERE vigente = 0 ORDER BY clave, valido_desde"
+            f"SELECT {columnas} FROM hechos WHERE vigente = 0 ORDER BY clave, valido_desde"
         ).fetchall()
         return [_fila_a_hecho(f) for f in filas]
 
@@ -132,20 +148,23 @@ class AlmacenSemantico:
         self._con.execute(
             "UPDATE hechos SET embedding = ? WHERE id = ?", (_codificar_embedding(embedding), id)
         )
+        self._indice.invalidar()
 
     def vaciar(self) -> None:
         self._con.execute("DELETE FROM hechos")
         self._con.commit()
+        self._indice.invalidar()
 
     def buscar_por_similitud(
         self, embedding_consulta: np.ndarray, k: int = 5, solo_vigentes: bool = True
     ) -> list[tuple[Hecho, float]]:
-        consulta = "SELECT * FROM hechos" + (" WHERE vigente = 1" if solo_vigentes else "")
-        filas = self._con.execute(consulta).fetchall()
-        candidatos = [_fila_a_hecho(f) for f in filas if f["embedding"] is not None]
-        puntuados = [
-            (h, similitud_coseno(embedding_consulta, np.asarray(h.embedding, dtype=np.float32)))
-            for h in candidatos
-        ]
-        puntuados.sort(key=lambda par: par[1], reverse=True)
-        return puntuados[:k]
+        """Los k hechos más parecidos, de mayor a menor similitud coseno. Solo se leen
+        de la base los k elegidos."""
+        mejores = self._indice.mejores(embedding_consulta, k, solo_activos=solo_vigentes)
+        if not mejores:
+            return []
+        ids = [id for id, _ in mejores]
+        marcas = ", ".join("?" * len(ids))
+        filas = self._con.execute(f"SELECT * FROM hechos WHERE id IN ({marcas})", ids)
+        por_id = {f["id"]: _fila_a_hecho(f) for f in filas}
+        return [(por_id[id], s) for id, s in mejores]
