@@ -32,3 +32,35 @@ def test_eventos_incluyen_hechos_y_ruido():
     escenario = generar_escenario(semilla=5, dias=10, num_claves=2, eventos_ruido_por_dia=1)
     tipos = {e.tipo for e in escenario.eventos}
     assert tipos == {"hecho", "episodio"}
+
+
+def test_generar_recuerdos_es_reproducible_y_sin_episodios_repetidos():
+    from banco_pruebas.generador import generar_recuerdos
+
+    a = generar_recuerdos(2000, semilla=3)
+    b = generar_recuerdos(2000, semilla=3)
+    episodios = [r.texto for r in a if r.tipo == "episodio"]
+
+    assert a == b
+    assert len(episodios) == len(set(episodios))
+    assert {r.tipo for r in a} == {"hecho", "episodio"}
+    assert all(r.clave for r in a if r.tipo == "hecho")
+
+
+def test_generar_recuerdos_chico_es_prefijo_del_grande():
+    from banco_pruebas.generador import generar_recuerdos
+
+    chico = [r.texto for r in generar_recuerdos(100)]
+    grande = [r.texto for r in generar_recuerdos(1000)]
+
+    assert grande[:100] == chico
+
+
+def test_generar_recuerdos_hechos_cambian_de_valor():
+    from banco_pruebas.generador import generar_recuerdos
+
+    ultimo: dict[str, str] = {}
+    for r in generar_recuerdos(3000):
+        if r.tipo == "hecho":
+            assert ultimo.get(r.clave) != r.texto
+            ultimo[r.clave] = r.texto
