@@ -1,7 +1,7 @@
 [project]
 name = "mmc"
 version = "0.1.0"
-description = "Motor de Memoria Cognitiva — memoria tipo humano para agentes LLM"
+description = "Cognitive Memory Engine: human-like memory for LLM agents"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"

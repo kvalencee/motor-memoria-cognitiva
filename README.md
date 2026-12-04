@@ -1,72 +1,54 @@
-# MMC — Motor de Memoria Cognitiva
+# MMC: Motor de Memoria Cognitiva (Cognitive Memory Engine)
 
-Una biblioteca de Python que le da a un agente de IA una memoria parecida a la humana, en vez del RAG plano que usan casi todos los agentes hoy. El agente decide qué guardar, qué olvidar, cuándo consolidar y qué dato está vigente cuando hay contradicciones.
+A Python library that gives an AI agent a human-inspired memory instead of the plain RAG most agents use. The engine decides what to store, what to forget, when to consolidate and which version of a fact is still current.
 
-Proyecto de Temas Selectos de IA · ESCOM IPN.
+Built by a team of three students at ESCOM-IPN (Mexico) for the course *Temas Selectos de Inteligencia Artificial*.
 
-Reporte del semestre: [reporte/reporte.pdf](reporte/reporte.pdf) (fuente LaTeX en `reporte/reporte.tex`).
+> **Language note:** the engine, the demo and the benchmarks work in **Spanish**. Code identifiers, comments and the detailed documents under `docs/` are also in Spanish. This README is the English entry point.
 
-## Estado del proyecto
+## Why
 
-**Fase 0 (Arranque) + Fase 1 (MVP sin LLM), completas. Fase 2 en curso:** agente conversacional (Gemini) con clasificador de hechos y episodios, saliencia completa (novedad + utilidad + prioridad) y consolidación básica. Faltan el tool calling de las 5 herramientas y la resolución de contradicciones por NLI. Ver `docs/decisiones.md`.
+Plain RAG stores every text as a vector and returns the most similar ones. If a user said in March that they lived in Mexico City and in June that they moved to Monterrey, both texts match "where do I live?", and RAG cannot tell which one is current.
 
-Lo que ya funciona:
-- Memoria episódica (SQLite + embeddings multilingües `multilingual-e5-small`, búsqueda por similitud con bono por frescura; la pregunta se busca en tercera persona, como están escritos los hechos).
-- Memoria semántica como diccionario `clave -> valor` con versiones (lo viejo se marca superado, nunca se borra).
-- Saliencia completa: novedad (evita repetidos), utilidad (la estima el clasificador LLM) y prioridad (alergias, cumpleaños, «no olvides»…).
-- Olvido: episodios sin uso en N días se mueven a almacén frío (auditable, fuera de búsqueda); los prioritarios no se olvidan.
-- Consolidación: episodios que se repiten se resumen en un hecho.
-- Catálogo de claves comunes, para que el mismo atributo siempre se versione con la misma clave.
-- Baseline de RAG vectorial con el mismo modelo de embeddings, para comparación justa.
-- Banco de pruebas: un escenario sintético de 30 días y tres personas con 6 meses de memoria y 30 preguntas de respuesta conocida, que miden aciertos y si se cuela un dato ya superado.
-- Agente conversacional: clasifica cada mensaje en hechos y episodios, los escribe y responde usando lo que recuerda.
-- Demo en Streamlit con dos páginas: el chat con Gemini (memoria en vivo junto al grafo) y el "cerebro sin LLM", donde el sistema hace preguntas, guarda las respuestas y muestra todo el recorrido: el flujo con el camino seguido, cómo se vectoriza el texto (piezas, Transformer, promedio, vector final, mapa del espacio, coseno), el peso de cada palabra y cómo queda guardado en SQLite.
+MMC keeps a version history for each fact and only searches the current version.
 
-## Instalación
+## Features
+
+- **Semantic memory (facts):** `key -> value` with versions. Old values are marked as superseded, never deleted.
+- **Episodic memory (events):** dated events, searched by similarity with a small recency bonus.
+- **Salience filter:** novelty (skips duplicates), usefulness (estimated by the LLM classifier) and priority (allergies, birthdays, "don't forget"...).
+- **Forgetting:** episodes unused for N days move to a cold store that is auditable but excluded from search. Priority memories are never forgotten.
+- **Consolidation:** episodes that keep repeating are summarized into a fact.
+- **Verification:** every memory can be traced to its source, date and version.
+- **Shared key catalog:** the same attribute is always versioned under the same key.
+- **LLM-agnostic:** any client with a `generar` (generate) method works. Gemini and a local model (Qwen 2.5 1.5B via MLX, Apple Silicon) are included.
+- **Streamlit demo** and a **benchmark suite** against a plain RAG baseline.
+
+## How it works
+
+```
+write:   message -> classifier (fact / episode / nothing) -> salience filter -> SQLite
+recall:  question -> embedding -> cosine similarity + recency, current facts only -> top k
+upkeep:  forgetting (episodes -> cold store)  ·  consolidation (repeated episodes -> fact)
+```
+
+Embeddings come from `intfloat/multilingual-e5-small` (384 dimensions). Storage is a single SQLite file.
+
+## Installation
+
+Requires Python 3.11 or newer.
 
 ```bash
+git clone https://github.com/kvalencee/motor-memoria-cognitiva.git
+cd motor-memoria-cognitiva
 python3.11 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-## Estructura del repo
+Optional extras: `.[local]` (local model, Apple Silicon only) and `.[graficas]` (benchmark charts).
 
-```
-mmc/
-  modelos.py          # Recuerdo, Episodio, Hecho, ResultadoEscritura
-  embeddings.py        # ProveedorEmbeddings (sentence-transformers) y el detalle de cada paso
-  utilidades.py         # similitud_coseno, estimar_tokens
-  palabras.py           # piezas, peso y aporte de cada palabra (explicación, no decisión)
-  motor.py              # MotorMemoria: escribir/recordar/olvidar/verificar/consolidar
-  llm.py                # ClienteLLM (contrato) y ClienteGemini
-  llm_local.py          # ClienteLocal: Qwen2.5-1.5B con mlx-lm (extra [local]); ver docs/avance/modelo_propio.md
-  agente.py             # Agente: clasifica, escribe, recuerda y responde
-  almacenes/             # episodica.py, semantica.py, frio.py
-  controlador/            # saliencia.py (solo novedad por ahora), clasificador.py
-  olvido/                  # retencion.py
-baselines/
-  rag_vectorial.py          # baseline de comparación
-banco_pruebas/
-  generador.py                # escenario de 30 días, semilla fija
-  evaluador.py                  # corre MMC y RAG sobre el escenario
-  metricas.py                    # precisión, tokens promedio, tabla comparativa
-  ejecutar_comparacion.py         # entry point: imprime la tabla MMC vs RAG
-  personas.py                     # tres personas con ~6 meses de memoria y preguntas de respuesta conocida
-demo/
-  app.py                           # entrada de la demo en Streamlit (navegación)
-  app_pages/chat.py                # chat con Gemini, grafo y traza de recuperación
-  app_pages/cerebro.py             # cerebro sin LLM: preguntas guiadas y las palabras por dentro
-  cerebro.py                       # lógica de la conversación guiada (preguntas, análisis)
-  recursos.py                      # modelo de embeddings y motor compartidos
-tests/
-docs/
-  decisiones.md                      # decisiones técnicas por fase
-```
-
-Carpetas que todavía no existen (`consolidacion/`, `contradicciones/`, `recuperacion/`, `almacenes/procedimental.py`) se crean cuando empiece la fase que las necesita, para no tener código sin usar en el repo.
-
-## Uso rápido
+## Quick start
 
 ```python
 from mmc.embeddings import ProveedorEmbeddings
@@ -74,70 +56,153 @@ from mmc.motor import MotorMemoria
 
 motor = MotorMemoria(ProveedorEmbeddings())
 
+# Store a fact ("The user lives in Monterrey.")
 motor.escribir("El usuario vive en Monterrey.", tipo="hecho", clave="ciudad_usuario")
+
+# Recall ("Which city does the user live in?")
 recuerdos = motor.recordar("¿En qué ciudad vive el usuario?")
-motor.olvidar()                 # mueve a frío lo que no se ha usado en N días
-motor.verificar(recuerdos[0].id)  # origen, fecha, versión
+
+motor.olvidar()                   # move long-unused episodes to the cold store
+motor.verificar(recuerdos[0].id)  # source, date, version
 ```
 
-## Pruebas
+With an LLM, the agent classifies each message, stores what matters and answers from memory:
 
-```bash
-pytest                 # suite rápida, con embeddings falsos deterministas
-pytest -m slow          # incluye el modelo real de sentence-transformers
+```python
+from mmc.agente import Agente
+from mmc.llm import ClienteGemini  # reads GEMINI_API_KEY
+
+agente = Agente(motor, ClienteGemini())
+agente.conversar("Me mudé a Guadalajara")  # "I moved to Guadalajara"
 ```
 
-## Correr la comparación MMC vs RAG
+### API glossary
+
+| Name | Meaning |
+|---|---|
+| `MotorMemoria` | memory engine |
+| `escribir` / `recordar` | write / recall |
+| `olvidar` / `consolidar` / `verificar` | forget / consolidate / verify |
+| `Agente.conversar` | agent: chat turn |
+| `ClienteLLM.generar` | LLM client contract: generate |
+| `hecho` / `episodio` / `clave` | fact / episode / key |
+
+## Demo
 
 ```bash
-python -m banco_pruebas.ejecutar_comparacion
-```
-
-Para medir con personas que no se usaron para ajustar el motor (banco de validación, escrito a ciegas) y ver intervalos de confianza y ablaciones:
-
-```bash
-python -m banco_pruebas.ejecutar_comparacion --banco validacion
-python -m banco_pruebas.validacion        # guarda resultados/validacion/; ver docs/avance/validacion.md
-```
-
-## Medir tokens y RAM
-
-```bash
-python -m banco_pruebas.consumo            # tokens por turno (50/200/500) y RAM (100 a 50 000 recuerdos)
-python -m banco_pruebas.consumo --rapido   # versión corta, para probar
-```
-
-Compara MMC, RAG plano y sin memoria. Resultados en `resultados/tokens_ram/`; método y cifras en `docs/avance/tokens_ram.md`.
-
-## Correr la demo
-
-```bash
-export GEMINI_API_KEY="tu-api-key"   # se saca gratis en https://aistudio.google.com/apikey
+export GEMINI_API_KEY="your-api-key"   # free key: https://aistudio.google.com/apikey
 streamlit run demo/app.py
 ```
 
-La página "Chat con un agente" usa Gemini y necesita la API key (también se puede pegar en la página). La página "Cerebro sin LLM" no usa ningún LLM y funciona sin ella.
+- **Chat con un agente** (chat with an agent): uses Gemini, or the local model if `mlx-lm` is installed. Shows the memory graph and how each answer was reached.
+- **Cerebro sin LLM** (brain without an LLM): guided questions build the memory with no language model. Shows the data flow diagram, the vectorization step by step and what is stored in SQLite.
 
-La memoria de la demo se guarda en `mmc.db` (en la raíz del repo, ignorado por git), así que sobrevive entre sesiones. Para usar otro archivo: `export MMC_DB=/ruta/otra.db`. Para empezar de cero, usa "Borrar memoria", arriba a la derecha del chat.
+Three example users with about six months of memories can be loaded from either page.
 
-Para probar con una memoria grande hay tres personas de ejemplo (Ana, Carlos y Lucía, de 58 a 75 memorias cada una, con hechos que cambian y episodios de seis meses). Se cargan desde "Cargar ejemplo" en "Cerebro sin LLM", o desde "Cargar memoria de ejemplo", arriba a la derecha del chat (reemplaza la memoria actual).
+| Environment variable | Purpose |
+|---|---|
+| `GEMINI_API_KEY` | Gemini API key (can also be pasted into the page) |
+| `GEMINI_MODEL` | override the Gemini model |
+| `MMC_DB` | database file for the demo (default `mmc.db`, ignored by git) |
+| `MMC_EMBEDDINGS` | override the embedding model |
+| `MMC_DEMO_PASO_S` | seconds per step in the flow diagram animation |
 
-En "Cerebro sin LLM", el grafo de la memoria está siempre a un lado del chat, y el diagrama de flujo de datos se recorre paso a paso y cada cuadro se puede clicar para ver qué hizo en ese paso. La velocidad se elige en la página, o se fija con `export MMC_DEMO_PASO_S=3` (segundos por paso). El diagrama usa Mermaid desde un CDN; sin internet aparece una lista de pasos en su lugar.
+## Results
 
-## Convenciones
+MMC against a plain RAG baseline using the same embedding model and the same memories. A hit means the answer is among the top 3 retrieved memories.
 
-- Ramas: `tipo/descripcion-corta` (`feat/`, `fix/`, `docs/`, `test/`, `refactor/`).
-- Formato: `ruff check .` y `black --check .` antes de cada PR.
-- PRs con al menos un revisor.
-- La documentación (`docs/decisiones.md`) se actualiza mientras se construye, no al final.
+| Benchmark | System | Hits | Answers with outdated data |
+|---|---|---|---|
+| Development set (62 question variants, used for tuning) | MMC | 100% | 0% |
+| | Plain RAG | 80.6% | 48.4% |
+| **Held-out set (94 variants, written blind)** | MMC | **81.9%** | **0%** |
+| | Plain RAG | 76.6% | 34.0% |
+
+**How to read this:**
+
+- The 100% on the development set is inflated by tuning on it. Use the held-out numbers.
+- On the held-out set the difference in hits is **not significant** (McNemar p = 0.33). The difference in outdated data **is** (p < 0.001), and ablations attribute it to fact versioning.
+- On questions answered only by episodes, plain RAG beats MMC (80% vs. 55%).
+
+### Cost at 50,000 memories (MacBook Air M4)
+
+| | MMC | Plain RAG (SQLite) |
+|---|---|---|
+| Search, median (excluding embedding) | 18.7 ms | 137.2 ms |
+| Write an episode, median | 1.1 ms | 0.4 ms |
+| Disk | 103.8 MB | 100.3 MB |
+| RAM while searching, above the embedding model | 185–297 MB | 9–73 MB |
+
+MMC searches faster because it keeps the vectors in an in-memory matrix, at the cost of more RAM.
+
+### Tokens sent to the LLM per turn, 500-turn conversation
+
+| MMC (answer + classification) | Plain RAG | No memory (full history) |
+|---|---|---|
+| 1,846 | 485 | 10,422 |
+
+### Local model (untrained base model, 30 test messages)
+
+| | Qwen 2.5 1.5B (local) | Gemini |
+|---|---|---|
+| Correctly classifies fact / episode / nothing | 13.3% | 80.0% |
+| Answers with the correct data | 75.0% | 87.5% |
+| Median time per answer | 1.56 s | 2.51 s |
+
+## Limitations
+
+- In both benchmarks, fact keys were written by hand. End-to-end performance with keys assigned by an LLM has not been measured.
+- Sample sizes are small (confidence intervals of about ±9 points).
+- Costs were measured on a single machine with synthetic data.
+- The LoRA fine-tuning pipeline for the local model is written but has not been run.
+- Query rewriting and salience rules are specific to Spanish.
+
+## Tests and benchmarks
+
+```bash
+pytest                       # test suite
+pytest -m slow               # includes the real embedding model
+
+python -m banco_pruebas.ejecutar_comparacion                     # development set
+python -m banco_pruebas.ejecutar_comparacion --banco validacion  # held-out set
+python -m banco_pruebas.validacion        # confidence intervals, McNemar, ablations
+python -m banco_pruebas.rendimiento       # disk and latency (several minutes)
+python -m banco_pruebas.consumo           # tokens per turn and RAM
+python -m banco_pruebas.consumo --rapido  # short version
+```
+
+## Repository layout
+
+```
+mmc/                  library: engine, agent, LLM clients, embeddings
+  almacenes/            episodic, semantic and cold stores, vector index
+  controlador/          message classifier, key catalog, salience
+  olvido/               forgetting
+  consolidacion/        repeated episodes -> facts
+baselines/            plain RAG baseline
+banco_pruebas/        benchmarks (quality, validation, performance, tokens, RAM)
+demo/                 Streamlit app
+entrenamiento/        data generation, LoRA training and evaluation for the local model
+datos_entrenamiento/  generated data and evaluation cases
+resultados/           benchmark outputs
+tests/
+docs/                 technical decisions (decisiones.md) and measurement reports (avance/)
+reporte/              semester report, PDF and LaTeX source (Spanish)
+```
 
 ## Roadmap
 
-- **Fase 2** — clasificador con LLM (hecho), saliencia completa (hecho), tool calling de las 5 herramientas.
-- **Fase 3** — consolidación nocturna (versión básica hecha: patrones de episodios a hechos), destilación de procedimientos, olvido con curva de retención.
-- **Fase 4** — contradicciones con NLI, experimento completo con ablaciones.
-- **Fase 5** — informe experimental, documentación final, demo pulida.
+- Send the LLM only the facts relevant to each message, to cut token usage.
+- Improve recall of past episodes.
+- Fine-tune the local model with LoRA for classification.
+- Evaluate end to end with classifier-assigned keys, on a new blind set.
+- Add tool calling, contradiction detection with NLI, and English documentation.
 
-## Licencia
+## Contributing
 
-[MIT](LICENSE). Proyecto de Saul Escamilla Lazcano, Kevin Valencia Hernández y Javier Vargas Medina.
+- Branches: `type/short-description` (`feat/`, `fix/`, `docs/`, `test/`, `refactor/`).
+- Run `ruff check .`, `black --check .` and `pytest` before opening a pull request.
+
+## License
+
+[MIT](LICENSE). By Saul Escamilla Lazcano, Kevin Valencia Hernández and Javier Vargas Medina.
