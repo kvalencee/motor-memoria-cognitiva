@@ -1,0 +1,687 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{fontspec}
+\usepackage{libertinus}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyvrb}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric,positioning,fit,calc,babel}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{needspace}
+
+\definecolor{marino}{HTML}{13212E}
+\definecolor{ambar}{HTML}{94540F}
+\definecolor{crema}{HTML}{F6F4EF}
+\definecolor{gris}{HTML}{5D6874}
+\definecolor{azul}{HTML}{2F5F8A}
+
+\hypersetup{colorlinks=true,linkcolor=marino,urlcolor=ambar,citecolor=ambar}
+\titleformat{\section}{\Large\bfseries\color{marino}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{marino}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{marino}}{\thesubsubsection}{0.6em}{}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{3em}
+
+\addto\captionsspanish{\renewcommand{\refname}{Referencias y ligas consultadas}}
+\newcommand{\figuraref}[1]{figura~\ref{#1}}
+\newcommand{\tablaref}[1]{tabla~\ref{#1}}
+\newcommand{\seccionref}[1]{sección~\ref{#1}}
+
+\newtcolorbox{salida}{colback=crema,colframe=gris!40,boxrule=0.5pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+
+\newcommand{\captura}[3]{%
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{img/#1}
+    \caption{#2 Fuente: elaboración propia.}
+    \label{#3}
+  \end{figure}}
+
+\begin{document}
+
+%% ------------------------------------------------------------------ CARÁTULA
+\begin{titlepage}
+  \centering
+  \begin{minipage}[c]{0.17\linewidth}
+    \centering\includegraphics[width=\linewidth]{img/logo_ipn.png}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.6\linewidth}
+    \centering
+    {\large\bfseries Instituto Politécnico Nacional\par}
+    \vspace{4pt}
+    {\large Escuela Superior de Cómputo\par}
+    \vspace{4pt}
+    {Temas Selectos de Inteligencia Artificial\par}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.19\linewidth}
+    \centering\includegraphics[width=\linewidth]{img/logo_escom.png}
+  \end{minipage}
+  \vspace{2.4cm}
+  {\color{ambar}\rule{0.6\linewidth}{1pt}\par}
+  \vspace{0.8cm}
+  {\Huge\bfseries\color{marino} Motor de Memoria Cognitiva\par}
+  \vspace{0.4cm}
+  {\Large Una memoria para agentes de inteligencia artificial\\ que sabe qué dato sigue vigente\par}
+  \vspace{0.8cm}
+  {\color{ambar}\rule{0.6\linewidth}{1pt}\par}
+  \vspace{0.6cm}
+  {\large Reporte de actividades del semestre\par}
+  \vspace{0.2cm}
+  {Charlas sobre Informática 2026 · Presentación 17\par}
+  \vfill
+  {\large\bfseries Integrantes\par}
+  \vspace{4pt}
+  {\large Escamilla Lazcano Saul\\ Valencia Hernández Kevin Guadalupe\\ Vargas Medina Javier Eduardo\par}
+  \vspace{1cm}
+  {Grupo: 7BV1\par}
+  \vspace{4pt}
+  {Profesor: Dr. Horacio Alberto García Salas\par}
+  \vspace{1cm}
+  {Ciudad de México, diciembre de 2026\par}
+\end{titlepage}
+
+\begingroup\small\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\newpage
+
+%% ------------------------------------------------------------------ RESUMEN
+\section*{Resumen}
+\addcontentsline{toc}{section}{Resumen}
+
+Este reporte describe el Motor de Memoria Cognitiva (MMC), una biblioteca de Python que le da a un agente conversacional una memoria inspirada en la memoria humana: separa hechos de episodios, guarda versiones de cada dato, filtra lo que no vale la pena recordar, archiva lo que no se usa y resume lo que se repite. El motor se comparó contra la generación aumentada con recuperación (RAG) plana, que es la forma más común de dar memoria a un agente, usando el mismo modelo de embeddings y los mismos datos. Con un banco de 94 preguntas escrito a ciegas, MMC no entregó ningún dato superado, mientras que el RAG lo hizo en el 34.0\,\% de las respuestas (prueba de McNemar, $p<0.001$); en aciertos generales la diferencia (81.9\,\% contra 76.6\,\%) no fue significativa. El costo de esa confiabilidad es mayor consumo de tokens por mensaje (1\,846 contra 485). El reporte explica los fundamentos y el diseño del motor con un ejemplo completo, resume lo que se hizo a lo largo del semestre, detalla la metodología de evaluación, muestra el sistema en funcionamiento y lista las fuentes consultadas.
+
+%% ------------------------------------------------------------------ INTRODUCCIÓN
+\section{Introducción}
+
+Un agente de inteligencia artificial que conversa con una persona durante semanas necesita recordar lo que se le dijo. Los modelos de lenguaje no tienen memoria entre conversaciones: todo lo que «saben» del usuario tiene que llegarles en el texto de entrada, que además tiene un tamaño limitado y un costo por cada token. Por eso se necesita un componente externo que decida qué guardar y qué entregar al modelo en cada mensaje.
+
+La solución más extendida es la generación aumentada con recuperación (RAG)~\cite{lewis2020}: cada texto se convierte en un vector que representa su significado y, al llegar una pregunta, se recuperan los textos cuyo vector se parece más al de la pregunta para dárselos al modelo como contexto. Para documentos que no cambian, como manuales o artículos, el RAG funciona bien. La memoria de una persona, en cambio, cambia con el tiempo. Si el usuario dijo en marzo que vivía en la Ciudad de México, en junio que se mudó a Monterrey y en octubre a Guadalajara, la pregunta «¿dónde vivo?» se parece a los tres textos por igual, y el RAG no tiene forma de saber cuál es el actual. Además, el RAG plano guarda todo lo que recibe, nunca olvida y no resume lo que se repite.
+
+La memoria humana resuelve estos problemas con mecanismos estudiados desde hace más de un siglo (\seccionref{sec:humana}). El objetivo del proyecto fue construir una biblioteca que aplique esos mecanismos a la memoria de un agente y medir, de forma objetiva, si mejora al RAG plano y cuánto cuesta. Los objetivos particulares fueron:
+
+\begin{enumerate}
+  \item Separar los datos estables del usuario (hechos) de los eventos (episodios), y guardar versiones de los hechos para saber cuál está vigente.
+  \item Filtrar lo que no vale la pena guardar, archivar lo que no se usa y resumir lo que se repite.
+  \item Funcionar como biblioteca independiente del modelo de lenguaje, conectable a cualquiera.
+  \item Comparar contra un RAG plano en igualdad de condiciones: calidad de lo que se recupera, espacio, tiempo, tokens y memoria RAM.
+\end{enumerate}
+
+%% ------------------------------------------------------------------ FUNDAMENTOS
+\needspace{10\baselineskip}
+\section{Fundamentos y trabajo relacionado}
+
+\subsection{Embeddings y similitud}
+
+Un \emph{embedding} es un vector de números reales que representa el significado de un texto: textos con significado parecido quedan cerca en ese espacio. MMC usa el modelo \texttt{intfloat/multilingual-e5-small}~\cite{e5,e5hf}, un Transformer~\cite{vaswani2017} de 12 capas entrenado en varios idiomas. Para convertir un texto en vector se siguen cuatro pasos, que la demo muestra con datos reales (\figuraref{fig:vector1} y \figuraref{fig:vector2}):
+
+\begin{enumerate}
+  \item El texto se parte en piezas de un vocabulario de 250\,002 entradas; una palabra larga o poco común se divide en varias piezas («Monterrey» se parte en «\_Monte» y «rre» y «y»).
+  \item Cada pieza pasa por el Transformer, que la mezcla con las demás y produce un vector de 384 números por pieza.
+  \item Se promedian los vectores de todas las piezas.
+  \item El promedio se normaliza para que mida 1:
+  \begin{equation}
+    \vec{v} = \frac{\frac{1}{n}\sum_{i=1}^{n} \vec{p}_i}{\left\lVert \frac{1}{n}\sum_{i=1}^{n} \vec{p}_i \right\rVert}.
+  \end{equation}
+\end{enumerate}
+
+Como todos los vectores miden 1, el parecido entre dos textos se mide con la similitud coseno, que en ese caso es el producto punto:
+\begin{equation}
+  \operatorname{sim}(\vec{a},\vec{b}) = \frac{\vec{a}\cdot\vec{b}}{\lVert\vec{a}\rVert\,\lVert\vec{b}\rVert} = \vec{a}\cdot\vec{b}.
+\end{equation}
+El modelo e5 se entrenó para emparejar preguntas con los textos que las responden, por lo que espera el prefijo «\texttt{query:}» en las preguntas y «\texttt{passage:}» en los textos guardados~\cite{e5}. Por ejemplo, la pregunta «¿Cuántos gatos tiene?» tiene similitud 0.839 con «El usuario tiene tres gatos» y 0.754 con «El usuario vive en Monterrey». Con este modelo las similitudes entre textos del mismo dominio se concentran en un rango estrecho (de 0.7 a 0.9), así que los umbrales del motor se calibraron para él (\seccionref{sec:decisiones}).
+
+\subsection{Generación aumentada con recuperación}
+
+En un RAG plano, cada texto se guarda con su vector y, al preguntar, se devuelven los $k$ textos con mayor similitud~\cite{lewis2020}. No distingue tipos de información ni el momento en que se dijo cada cosa, y todos los textos compiten en la misma búsqueda. Esa es la línea base contra la que se compara MMC: se implementó con el mismo modelo de embeddings, el mismo $k$ y el mismo presupuesto de tokens, para que cualquier diferencia venga de la organización de la memoria y no del buscador.
+
+\subsection{La memoria humana}
+\label{sec:humana}
+
+Tres ideas de la psicología de la memoria guían el diseño:
+
+\begin{itemize}
+  \item \textbf{Memoria episódica y semántica.} Tulving distinguió la memoria de eventos ubicados en el tiempo («ayer fui al cine») de la memoria de conocimiento general («vivo en Monterrey»)~\cite{tulving1972}. En MMC son dos almacenes distintos, con reglas distintas.
+  \item \textbf{Olvido.} Ebbinghaus midió que lo que no se repasa se pierde rápido y que cada repaso lo refuerza~\cite{ebbinghaus1885}. En MMC, los episodios que no se consultan en un tiempo salen de la búsqueda y cada consulta renueva su fecha de último acceso.
+  \item \textbf{Atención y consolidación.} No todo lo que se percibe se guarda, y lo que se vive varias veces termina convertido en conocimiento general. En MMC, la saliencia decide qué entra y la consolidación resume en un hecho los episodios que se repiten.
+\end{itemize}
+
+\subsection{Trabajo relacionado}
+
+Otros trabajos han propuesto memorias para agentes basados en modelos de lenguaje. Generative Agents~\cite{park2023} guarda las observaciones de cada agente en un flujo de memoria y recupera combinando recencia, importancia y relevancia; además, genera reflexiones que resumen observaciones. MemoryBank~\cite{zhong2023} aplica la curva del olvido de Ebbinghaus a la memoria de un asistente: cada recuerdo pierde fuerza con el tiempo y la recupera cuando se usa. MemGPT~\cite{packer2023} trata el contexto del modelo como memoria principal y un almacén externo como memoria secundaria, y deja que el propio modelo mueva información entre ambos mediante llamadas a funciones. Para evaluar memorias de largo plazo, LongMemEval~\cite{wu2024} propone un banco de preguntas que incluye, entre otras capacidades, la actualización de conocimiento.
+
+MMC comparte con estos trabajos la recencia, la importancia y el olvido. Lo que agrega es un versionado explícito de los hechos: cada atributo del usuario tiene una clave, los valores anteriores quedan marcados como superados con su fecha y la búsqueda solo considera la versión vigente. Esa decisión la toma el motor de forma determinista y verificable, en lugar de dejarla al modelo de lenguaje. La \tablaref{tab:relacionado} resume la comparación según lo descrito en cada artículo.
+
+\begin{table}[H]
+  \centering\small
+  \begin{tabularx}{\linewidth}{@{}lXXXX@{}}
+    \toprule
+    & Generative Agents & MemoryBank & MemGPT & MMC \\
+    \midrule
+    Recencia en la recuperación & Sí & Sí, con olvido & Gestionada por el modelo & Sí, bono de frescura \\
+    Importancia o saliencia & Puntaje del modelo & --- & Decide el modelo & Novedad, utilidad y prioridad \\
+    Resumen de lo repetido & Reflexiones & Resúmenes & Decide el modelo & Consolidación en hechos \\
+    Versiones de un mismo dato & --- & --- & Se reescribe & Clave con historial \\
+    Quién decide qué se guarda & Todo se guarda & Todo se guarda & El modelo & El motor \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Comparación con memorias de agentes publicadas, según lo descrito en~\cite{park2023,zhong2023,packer2023}.}
+  \label{tab:relacionado}
+\end{table}
+
+%% ------------------------------------------------------------------ SOFTWARE
+\section{Descripción del software}
+
+MMC es una biblioteca de Python~3.11 que se coloca entre el agente y su almacenamiento. Funciona sola, como un componente que guarda y recupera recuerdos, o conectada a un modelo de lenguaje a través de un contrato con un solo método (\texttt{generar}). El repositorio incluye un cliente para Gemini~\cite{gemini} y otro para un modelo que corre en la computadora local~\cite{qwen25,mlx}.
+
+\subsection{Arquitectura}
+
+La \figuraref{fig:arquitectura} muestra los dos caminos que recorre la información. Al \textbf{guardar}, un clasificador decide si el mensaje trae un hecho, un episodio o nada; la saliencia descarta lo repetido o poco útil, y lo que pasa el filtro se guarda en SQLite~\cite{sqlite} con su versión y su fecha. Al \textbf{recordar}, la pregunta se convierte en vector, se compara con los episodios y con la versión vigente de cada hecho, y los $k$ mejores se entregan al modelo junto con los datos vigentes del usuario. Dos procesos de mantenimiento completan el ciclo: el \textbf{olvido}, que mueve al almacén frío lo que no se usa, y la \textbf{consolidación}, que resume en un hecho los episodios que se repiten.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small, >=Stealth,
+  proc/.style={draw=marino, rounded corners=3pt, fill=crema, align=center, text width=2.45cm, minimum height=1.15cm},
+  ent/.style={draw=marino, fill=marino, text=white, align=center, text width=1.75cm, minimum height=1cm},
+  alm/.style={cylinder, shape border rotate=90, aspect=0.22, draw=marino, fill=azul!10, align=center, text width=2.1cm, minimum height=1.35cm},
+  fl/.style={->, thick, color=gris},
+  et/.style={font=\footnotesize, color=gris, align=center}]
+  \node[ent] (msg) at (0,0) {Mensaje};
+  \node[proc] (cla) at (3.1,0) {Clasificar\\{\footnotesize hecho, episodio o nada}};
+  \node[proc] (sal) at (6.3,0) {Filtrar\\{\footnotesize saliencia}};
+  \node[alm] (d1) at (10,0.1) {D1 · Hechos\\{\footnotesize con versiones}};
+  \node[alm] (d2) at (10,-2.3) {D2 · Episodios\\{\footnotesize con fecha}};
+  \node[alm] (d3) at (13.4,-2.3) {D3 · Frío\\{\footnotesize fuera de búsqueda}};
+  \node[draw=gris, dashed, rounded corners, fit=(d1)(d2)(d3), inner sep=7pt] (mem) {};
+  \node[et, anchor=south east] at (mem.north east) {SQLite};
+  \node[ent] (preg) at (0,-4.9) {Pregunta};
+  \node[proc] (vec) at (3.1,-4.9) {Vectorizar\\{\footnotesize e5, 384 números}};
+  \node[proc] (bus) at (6.3,-4.9) {Buscar\\{\footnotesize coseno + frescura}};
+  \node[proc] (ctx) at (6.3,-6.9) {Contexto\\{\footnotesize $k$ recuerdos y datos vigentes}};
+  \node[ent] (llm) at (10,-6.9) {Modelo de lenguaje};
+  \draw[fl] (msg) -- (cla);
+  \draw[fl] (cla) -- (sal);
+  \draw[fl] (sal) -- node[et, above] {hecho} (d1);
+  \draw[fl] (sal.south) |- node[et, pos=0.75, above] {episodio} (d2.west);
+  \draw[fl] (d2) -- node[et, above] {olvido} (d3);
+  \draw[fl] (d2.north) -- node[et, right] {consolidación} (d1.south);
+  \draw[fl, azul] (preg) -- (vec);
+  \draw[fl, azul] (vec) -- (bus);
+  \draw[fl, azul] (mem.south) |- node[et, pos=0.72, above] {hechos vigentes y episodios} (bus.east);
+  \draw[fl, azul] (bus) -- (ctx);
+  \draw[fl, azul] (ctx) -- (llm);
+\end{tikzpicture}
+\caption{Arquitectura de MMC: camino de escritura (arriba, en gris) y de recuperación (abajo, en azul). Los hechos superados y el almacén frío no participan en la búsqueda. Fuente: elaboración propia.}
+\label{fig:arquitectura}
+\end{figure}
+
+\subsection{Tipos de memoria}
+
+\begin{itemize}
+  \item \textbf{Hechos (memoria semántica).} Datos estables del usuario en forma clave–valor, por ejemplo \texttt{ciudad\_usuario}. Cuando un dato cambia no se borra: la versión anterior se marca como superada, con la fecha hasta la que fue válida, y solo la versión vigente participa en la búsqueda. Un catálogo de claves comunes con sus sinónimos hace que un mismo atributo siempre caiga en la misma clave, condición para que el versionado funcione.
+  \item \textbf{Episodios (memoria episódica).} Eventos con fecha («fui a un concierto con Diego»). No se versionan y se buscan por similitud, con un bono pequeño para lo reciente.
+  \item \textbf{Almacén frío.} Los episodios que no se consultan en un número configurable de días (14 por defecto) salen de la búsqueda, pero se conservan para auditoría. Lo marcado como prioritario (alergias, cumpleaños, «no olvides») nunca se olvida.
+\end{itemize}
+
+\subsection{Saliencia, recuperación y mantenimiento}
+
+\textbf{Saliencia.} Un episodio se guarda si cumple tres criterios. La \emph{novedad} se mide como uno menos la similitud máxima con los episodios ya guardados, y debe ser al menos 0.045. La \emph{utilidad} es un número de 0 a 1 que estima el clasificador, y se usa solo cuando hay un modelo de lenguaje. La \emph{prioridad} detecta marcadores como «alérgico» o «no olvides», y un episodio prioritario se guarda aunque parezca poco útil.
+
+\textbf{Recuperación.} El puntaje de cada candidato es su similitud más un bono de frescura,
+\begin{equation}
+  \text{puntaje} = \operatorname{sim}(\vec{q},\vec{r}) + 0.05 \cdot 0.5^{\,d/30},
+\end{equation}
+donde $d$ son los días desde el recuerdo; los hechos vigentes cuentan como de hoy. Antes de buscar, la pregunta se reescribe en tercera persona («¿dónde vivo?» pasa a «¿dónde vive?»), porque los hechos están escritos así, y los hechos se vectorizan con el nombre de su atributo al inicio («ciudad: El usuario se mudó a Puebla»).
+
+\textbf{Mantenimiento.} La consolidación agrupa tres o más episodios que se parecen entre sí con similitud de al menos 0.91 entre todos los miembros del grupo, y no contra un promedio, para no juntar cosas distintas; el grupo se resume en un hecho y los episodios se conservan. Cualquier recuerdo se puede \textbf{verificar}: de dónde salió, cuándo y qué versión es.
+
+\subsection{Modelo de datos}
+
+Cada almacén es una tabla de SQLite en el mismo archivo. Los vectores se guardan como un arreglo binario de 384 números \texttt{float32} (1\,536 bytes). La tabla \texttt{meta} registra el modelo de embeddings con el que se calcularon los vectores; si se cambia el modelo, el motor recalcula todos los vectores al abrir la base, porque vectores de modelos distintos no son comparables.
+
+\begin{table}[H]
+  \centering\small
+  \begin{tabularx}{\linewidth}{@{}lX@{}}
+    \toprule
+    Tabla & Columnas principales \\
+    \midrule
+    \texttt{hechos} & \texttt{id}, \texttt{clave}, \texttt{contenido}, \texttt{fecha}, \texttt{fuente}, \texttt{embedding}, \texttt{vigente}, \texttt{superado\_por}, \texttt{valido\_desde}, \texttt{valido\_hasta} \\
+    \texttt{episodios} & \texttt{id}, \texttt{contenido}, \texttt{fecha}, \texttt{fuente}, \texttt{embedding}, \texttt{ultimo\_acceso}, \texttt{veces\_accedido} \\
+    \texttt{frio} & \texttt{id}, \texttt{tabla\_origen}, \texttt{contenido}, \texttt{fecha}, \texttt{datos\_json}, \texttt{embedding}, \texttt{motivo}, \texttt{fecha\_congelado} \\
+    \texttt{meta} & \texttt{clave}, \texttt{valor} (modelo de embeddings y versión del esquema) \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Tablas de SQLite que usa el motor.}
+\end{table}
+
+\subsection{Tecnologías}
+
+\begin{table}[H]
+  \centering\small
+  \begin{tabularx}{\linewidth}{@{}lX@{}}
+    \toprule
+    Componente & Elección \\
+    \midrule
+    Lenguaje & Python 3.11 \\
+    Almacenamiento & SQLite, una tabla por almacén; vectores como BLOB de \texttt{float32} \\
+    Embeddings & \texttt{multilingual-e5-small} con Sentence-Transformers~\cite{sbert} (384 dimensiones) \\
+    Modelo de lenguaje & Gemini (\texttt{gemini-flash-lite-latest}) o Qwen 2.5 1.5B Instruct en 4 bits con MLX \\
+    Interfaz & Streamlit~\cite{streamlit}, con vis-network~\cite{visnetwork} para el grafo y Mermaid~\cite{mermaid} para el diagrama de flujo de datos \\
+    Pruebas & pytest (231 pruebas automáticas), ruff y black \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Tecnologías del proyecto.}
+\end{table}
+
+\subsection{Agente conversacional}
+
+El agente usa el modelo de lenguaje para dos tareas. Primero clasifica el mensaje: recibe los hechos vigentes, para reutilizar sus claves, y devuelve un JSON con los hechos y episodios detectados; con eso, el motor decide qué guardar. Después redacta la respuesta con los datos vigentes del usuario (hasta 30), los recuerdos recuperados y los últimos turnos de la conversación, con la instrucción de no agregar detalles que no estén en la memoria. Las dos tareas van en llamadas separadas para que la decisión de qué se guarda la tome el motor y no el modelo, y para que un dato nuevo ya cuente al responder el mismo mensaje.
+
+\subsection{Ejemplo completo}
+\label{sec:ejemplo}
+
+Para mostrar el recorrido con datos reales se cargó la memoria de ejemplo de Ana (16 hechos vigentes y 52 episodios a lo largo de seis meses) y se envió el mensaje «Me acabo de mudar a Puebla por un nuevo trabajo». Antes del mensaje, la clave \texttt{ciudad\_usuario} tenía dos versiones:
+
+\begin{table}[H]
+  \centering\small
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Versión & Fecha & Contenido & Estado \\
+    \midrule
+    1 & 6 de junio & El usuario vive en la Ciudad de México, en Coyoacán & superada \\
+    2 & 4 de octubre & El usuario se mudó a Monterrey por una estancia de investigación & vigente \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Paso 1: clasificar.} Gemini recibió los hechos vigentes y el mensaje, y devolvió:
+
+\begin{salida}
+\begin{Verbatim}[fontsize=\small]
+{"memorias": [{"tipo": "hecho", "clave": "ciudad_usuario",
+               "contenido": "El usuario se mudó a Puebla"}]}
+\end{Verbatim}
+\end{salida}
+
+El clasificador reutilizó la clave existente, que es lo que dispara el versionado, y no generó un episodio porque el mensaje solo trae un cambio de dato.
+
+\textbf{Paso 2: guardar.} El motor vectorizó «ciudad: El usuario se mudó a Puebla», guardó el hecho como versión 3 y marcó como superada la versión de Monterrey, con su fecha de fin de validez. Las tres versiones siguen en la base y se pueden consultar con \texttt{verificar}.
+
+\textbf{Paso 3: recordar.} Ante «¿Dónde vivo?», el motor buscó «¿Dónde vive?», comparó con 52 episodios y 16 hechos vigentes, y omitió 7 hechos superados, entre ellos las dos ciudades anteriores. Los primeros candidatos fueron:
+
+\begin{table}[H]
+  \centering\small
+  \begin{tabular}{@{}rrlc@{}}
+    \toprule
+    Similitud & Puntaje & Recuerdo & ¿Se entrega? \\
+    \midrule
+    0.848 & 0.898 & El usuario se mudó a Puebla & sí \\
+    0.840 & 0.890 & El usuario quiere hacer el doctorado en Canadá & sí \\
+    0.838 & 0.888 & El usuario tiene 21 años & sí \\
+    0.836 & 0.886 & El usuario se llama Ana Torres & no \\
+    0.835 & 0.885 & El usuario dejó la cafetería y es becaria en un laboratorio & no \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+La ciudad vigente quedó en primer lugar y las anteriores no aparecieron, porque nunca entraron a la comparación. La tabla también muestra una característica del modelo de embeddings: las similitudes de los cinco primeros caben en 0.013, de modo que el orden entre ellos es frágil. Por eso el agente no depende solo de la búsqueda: además de los $k$ recuerdos le entrega al modelo los datos vigentes del usuario. Con ese contexto, Gemini respondió «Vives en Puebla» (\figuraref{fig:version}).
+
+%% ------------------------------------------------------------------ BITÁCORA
+\section{Bitácora del semestre}
+
+El código se llevó en un repositorio de GitHub~\cite{repo} y las decisiones técnicas se registraron en \texttt{docs/decisiones.md}. Las fechas siguientes salen del historial del repositorio.
+
+\subsection*{13 de octubre: motor mínimo y primera demo}
+Se definió la arquitectura y se programó la primera versión sin modelo de lenguaje: memoria episódica, memoria semántica con versiones, almacén frío, saliencia por novedad, olvido, el RAG plano de comparación y un escenario sintético de 30 días. Se eligió SQLite por no necesitar servidor y ser fácil de auditar, y Streamlit~\cite{streamlit} para la demo. El mismo día se agregó una vista de grafo de la memoria.
+
+\subsection*{14 de octubre: agente con Gemini}
+Se conectó Gemini mediante el contrato \texttt{ClienteLLM}, de modo que cambiar de proveedor solo requiere escribir otro cliente. El clasificador devuelve JSON con hechos y episodios. La demo mostró la conversación junto al grafo y la traza de cómo se llegó a cada respuesta. Se agregaron reintentos para errores transitorios de la API y se decidió guardar lo que el usuario dijo aunque la respuesta del modelo falle.
+
+\subsection*{Octubre a 8 de noviembre: mejoras de recuperación y página sin LLM}
+\label{sec:decisiones}
+El escenario sintético de 30 días daba 100\,\% a los dos sistemas, así que no servía para distinguirlos. Para medir con más rigor se escribió un banco de tres personas con unos seis meses de memoria y 31 preguntas de respuesta conocida, cada una hecha de dos formas (62 en total). Con el modelo inicial (\texttt{all-MiniLM-L6-v2}, entrenado en inglés) MMC acertaba 53.3\,\%. Cada cambio se midió con ese banco (\tablaref{tab:historia}). Al cambiar de modelo hubo que recalibrar los umbrales, porque con e5 casi todo se parece al menos 0.7: con el umbral de novedad anterior (0.15) se habrían descartado 42 de 44 episodios.
+
+También se completó la saliencia (novedad, utilidad y prioridad), se agregó la consolidación y el catálogo de claves, y se construyó la página «Cerebro sin LLM», que muestra sin ningún modelo de lenguaje cómo se vectoriza un texto, cómo se guarda y cómo se encuentra. Se decidió no usar un umbral de «no hay nada sobre el tema», porque la similitud de la respuesta correcta (desde 0.79) y la de preguntas sin relación (hasta 0.86) se enciman.
+
+\begin{table}[H]
+  \centering\small
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Cambio & MMC: aciertos & MMC: con dato viejo \\
+    \midrule
+    Modelo \texttt{all-MiniLM-L6-v2} (inicio) & 53.3\,\% & 0\,\% \\
+    Cambio a \texttt{multilingual-e5-small} & 86.7\,\% & 0\,\% \\
+    + bono de frescura & 93.3\,\% & 0\,\% \\
+    + preguntas en primera persona y paso a tercera persona & 93.5\,\% & 0\,\% \\
+    + hechos vectorizados con su atributo & 100\,\% & 0\,\% \\
+    \bottomrule
+  \end{tabular}
+  \caption{Evolución de MMC en el banco inicial; el RAG plano terminó en 80.6\,\% de aciertos y 48.4\,\% de respuestas con un dato viejo. Fuente: \texttt{docs/decisiones.md}.}
+  \label{tab:historia}
+\end{table}
+
+\subsection*{8 al 25 de noviembre: contexto del agente y diseño de la demo}
+Con preguntas compuestas («¿cómo me llamo y dónde vivo?») la ciudad quedaba fuera de los recuerdos recuperados y el modelo decía no saberla. Se decidió pasarle siempre al modelo los hechos vigentes del usuario (hasta 30) y pedirle que no complete con detalles que no estén en la memoria, porque en pruebas inventaba detalles a partir de recuerdos cercanos. La demo se rediseñó con la misma paleta que la presentación.
+
+\subsection*{25 y 26 de noviembre: medición objetiva y modelo local}
+El profesor pidió comparar de forma objetiva contra el RAG (espacio, tiempo y tokens), revisar que el 100\,\% fuera real y probar un modelo local. Se trabajó en cuatro frentes, descritos en la \seccionref{sec:metodologia}: validación a ciegas, disco y tiempo, tokens y RAM, y un modelo local. Se conectó Qwen 2.5 de 1\,500 millones de parámetros~\cite{qwen25,qwenhf}, cuantizado a 4 bits, que corre con MLX~\cite{mlx,mlxlm} sin internet, y se preparó el código para ajustarlo con LoRA~\cite{lora}, sin ejecutarlo todavía.
+
+La primera medición mostró que la búsqueda de MMC era unas diez veces más lenta que la del RAG porque convertía cada vector a una lista de Python en cada consulta. Se reemplazó por una matriz \texttt{float32} en memoria y el almacén frío pasó a guardar los vectores en binario, con migración automática de las bases existentes. Una prueba compara la búsqueda nueva contra la anterior y ambos bancos dan exactamente los mismos resultados.
+
+\subsection*{Diciembre: presentación}
+El proyecto se presentó en el evento «Charlas sobre Informática 2026» con una presentación ejecutiva de 15 minutos.
+
+%% ------------------------------------------------------------------ METODOLOGÍA
+\section{Metodología de evaluación}
+\label{sec:metodologia}
+
+Todas las comparaciones cumplen tres condiciones: MMC y el RAG reciben exactamente las mismas memorias, usan el mismo modelo de embeddings y se ejecutan en la misma máquina (MacBook Air M4, 16 GB). Así, cualquier diferencia se debe a lo que MMC hace sobre la búsqueda y no al buscador.
+
+\subsection{Bancos de preguntas}
+
+\textbf{Banco inicial.} Tres personas ficticias (Ana, Carlos y Lucía), con 58 a 75 recuerdos cada una a lo largo de unos seis meses, y 31 preguntas de respuesta conocida. Cada pregunta se hace de dos formas, en tercera persona («¿dónde vive?») y como la haría el propio usuario («¿dónde vivo?»), para un total de 62. Dieciocho preguntas tienen además un dato viejo que no debería aparecer. Este banco se usó para ajustar el motor.
+
+\textbf{Banco de validación.} Cuatro personas nuevas, 238 recuerdos y 47 preguntas, cada una en forma directa y parafraseada (94 en total), con preguntas sobre datos que cambiaron, sobre episodios y con vocabulario distinto al guardado. Se escribió y se guardó en el repositorio antes de correr el motor sobre él, y después no se modificó ni el banco ni el motor.
+
+\textbf{Criterios.} Se cuenta un \emph{acierto} si un fragmento de la respuesta esperada aparece en alguno de los $k=3$ recuerdos devueltos, y una respuesta \emph{con dato viejo} si aparece el fragmento del dato superado. En ambos bancos los hechos se cargan con su clave, sin pasar por el clasificador.
+
+\subsection{Estadística}
+
+Los intervalos de confianza del 95\,\% se calcularon por \emph{bootstrap} percentil~\cite{efron1979} con 10\,000 remuestreos y semilla fija, remuestreando preguntas completas (con sus dos formas). La diferencia entre MMC y el RAG se probó con la prueba exacta de McNemar~\cite{mcnemar1947}, que compara los dos sistemas pregunta por pregunta y solo cuenta las preguntas en que difieren. Para medir el aporte de cada pieza se hicieron ablaciones: se apaga una pieza a la vez (versiones, frescura, saliencia, atributo en el vector, reescritura de la pregunta) y se repite la evaluación.
+
+\subsection{Disco, tiempo y RAM}
+
+Se generaron de 100 a 50\,000 recuerdos sintéticos y se cargaron los mismos textos y vectores en los dos sistemas; el RAG se guardó también en SQLite para comparar el espacio. El disco se midió después de compactar la base (\texttt{VACUUM}). Los tiempos se midieron sin el modelo de embeddings, que es igual para los dos, con dos consultas de calentamiento y 12 preguntas en 5 rondas, alternando los sistemas, y se reportan mediana y percentil 95 (el tiempo que no se supera el 95\,\% de las veces). La RAM se midió como huella física del proceso, cada configuración en un proceso nuevo. La medición final se hizo con la máquina sin otra carga.
+
+\subsection{Tokens}
+
+Se simularon conversaciones de 50, 200 y 500 turnos con las personas del banco y se capturó el texto exacto que el agente le envía al modelo en cada turno, contado con el tokenizador de Qwen 2.5. Se compararon tres enfoques: MMC, el RAG con los mismos $k$ fragmentos y sin memoria, enviando toda la conversación. La respuesta del modelo se fijó en 17 tokens para que el conteo no dependa de lo que conteste.
+
+\subsection{Modelo local}
+
+Se grabaron 30 turnos de conversaciones sintéticas con el agente usando Gemini, para obtener los textos exactos de entrada, y se dieron esos mismos textos al modelo local. La clasificación y las respuestas se revisaron con reglas automáticas, sin usar otro modelo como juez.
+
+%% ------------------------------------------------------------------ RESULTADOS
+\section{Resultados}
+
+\subsection{Calidad de la recuperación}
+
+La salida siguiente es la del comando \texttt{python -m banco\_pruebas.ejecutar\_comparacion}, con \texttt{--banco validacion} para el banco nuevo.
+
+\begin{salida}
+\begin{Verbatim}[fontsize=\footnotesize]
+Personas de ejemplo (6 meses de memoria; cada pregunta en 3.ª y 1.ª persona; top 3)
+Sistema       | Preguntas | Exactitud | Con dato viejo | Tokens promedio
+MMC           | 62        | 100.0%    | 0.0%           | 36.6
+RAG vectorial | 62        | 80.6%     | 48.4%          | 38.8
+
+Banco de validación (personas nuevas, a ciegas; directa y parafraseada; top 3)
+Sistema       | Preguntas | Exactitud | Con dato viejo | Tokens promedio
+MMC           | 94        | 81.9%     | 0.0%           | 41.7
+RAG vectorial | 94        | 76.6%     | 34.0%          | 40.9
+\end{Verbatim}
+\end{salida}
+
+\begin{table}[H]
+  \centering\small
+  \begin{tabular}{@{}llcccc@{}}
+    \toprule
+    Banco & Sistema & Aciertos [IC 95\,\%] & Dato viejo [IC 95\,\%] & McNemar aciertos & McNemar dato viejo \\
+    \midrule
+    Inicial & MMC & 100.0 [100, 100] & 0.0 [0, 0] & & \\
+            & RAG & 80.6 [64.5, 93.5] & 48.4 [32.3, 64.5] & $p=0.0005$ & $p<10^{-8}$ \\
+    \addlinespace
+    Validación & MMC & 81.9 [72.3, 90.4] & 0.0 [0, 0] & & \\
+               & RAG & 76.6 [66.0, 86.2] & 34.0 [21.3, 46.8] & $p=0.33$ & $p<10^{-9}$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Aciertos y respuestas con dato viejo (\%) con intervalos de confianza y prueba de McNemar entre MMC y el RAG. Fuente: \texttt{docs/avance/validacion.md}.}
+  \label{tab:ic}
+\end{table}
+
+En el banco nuevo la ventaja en aciertos bajó de 19 a 5 puntos y dejó de ser significativa. La ventaja que se mantiene es el versionado. La \tablaref{tab:tipos} desglosa el banco nuevo por tipo de pregunta: MMC gana con claridad en los datos que cambiaron y pierde en las preguntas cuya respuesta solo está en episodios.
+
+\begin{table}[H]
+  \centering\small
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Tipo de pregunta (banco de validación) & Formas & MMC & RAG \\
+    \midrule
+    Dato que cambió & 54 & 87.0\,\% (0\,\% viejo) & 66.7\,\% (59.3\,\% viejo) \\
+    Directa & 47 & 85.1\,\% & 78.7\,\% \\
+    Parafraseada & 47 & 78.7\,\% & 74.5\,\% \\
+    Sin palabras en común con la respuesta & 56 & 73.2\,\% & 62.5\,\% \\
+    Respuesta solo en episodios & 20 & 55.0\,\% & 80.0\,\% \\
+    \bottomrule
+  \end{tabular}
+  \caption{Aciertos por tipo de pregunta; una forma puede pertenecer a varios tipos. Fuente: \texttt{docs/avance/validacion.md}.}
+  \label{tab:tipos}
+\end{table}
+
+\subsection{Ablaciones}
+
+\begin{table}[H]
+  \centering\small
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    & \multicolumn{2}{c}{Banco inicial} & \multicolumn{2}{c}{Banco de validación} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    Configuración & Aciertos & Dato viejo & Aciertos & Dato viejo \\
+    \midrule
+    MMC completo & 100.0 & 0.0 & 81.9 & 0.0 \\
+    Sin versiones & 96.8 & 54.8 & 77.7 & 42.6 \\
+    Sin frescura & 93.5 & 0.0 & 86.2 & 0.0 \\
+    Sin filtro de saliencia & 100.0 & 0.0 & 81.9 & 0.0 \\
+    Sin atributo en el vector del hecho & 93.5 & 0.0 & 80.9 & 0.0 \\
+    Sin reescritura a tercera persona & 98.4 & 0.0 & 83.0 & 0.0 \\
+    Frescura al doble (0.10) & 95.2 & 0.0 & 70.2 & 0.0 \\
+    Vida media de 10 días & 96.8 & 0.0 & 74.5 & 0.0 \\
+    Solo versiones (lo demás apagado) & 82.3 & 0.0 & 74.5 & 0.0 \\
+    Todo apagado & 75.8 & 43.5 & 71.3 & 30.9 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Ablaciones con $k=3$, en porcentaje. «Todo apagado» coincide con el RAG sin reescritura de la pregunta, lo que confirma que las opciones apagan lo que dicen. Fuente: \texttt{docs/avance/validacion.md}.}
+  \label{tab:ablaciones}
+\end{table}
+
+Las versiones son la pieza que se sostiene en los dos bancos: sin ellas, el dato viejo sube de 0\,\% a 43--55\,\%. La frescura sumó 6.5 puntos en el banco inicial y resta 4.3 en el nuevo; con más peso o con vida media más corta el banco nuevo cae de forma significativa ($p=0.001$ y $p=0.016$), porque un hecho vigente siempre recibe el bono completo y desplaza a los episodios viejos. El atributo en el vector y la reescritura de la pregunta llevaron el banco inicial de 93.5\,\% a 100\,\%, pero en el nuevo no aportan nada medible. El filtro de saliencia no influye en ninguna pregunta de los dos bancos.
+
+\subsection{Costo}
+
+\begin{table}[H]
+  \centering\small
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Medición (50\,000 recuerdos) & MMC antes & MMC después & RAG en SQLite \\
+    \midrule
+    Buscar (mediana) & 1\,406 ms & 18.7 ms & 137.2 ms \\
+    Guardar un episodio (mediana) & 884 ms & 1.1 ms & 0.4 ms \\
+    Disco & 103.8 MB & 103.8 MB & 100.3 MB \\
+    Disco después de olvidar & 377.9 MB & 102.7 MB & --- \\
+    RAM al buscar, sobre el modelo de embeddings & $\approx$\,900 MB & 185--297 MB & 9--73 MB \\
+    \bottomrule
+  \end{tabular}
+  \caption{Disco, tiempo y RAM; los tiempos no incluyen el modelo de embeddings (unos 8 ms por texto, igual para los dos), que ocupa 1.7 GB de RAM en ambos. Fuente: \texttt{docs/avance/}.}
+\end{table}
+
+En disco los dos sistemas ocupan prácticamente lo mismo, unos 2.1 KB por recuerdo. La búsqueda de MMC queda por debajo de la del RAG porque mantiene la matriz de vectores en memoria; un RAG con la misma mejora buscaría igual de rápido, y a cambio MMC usa más RAM.
+
+\begin{table}[H]
+  \centering\small
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Turnos de conversación & MMC (respuesta + clasificación) & RAG plano & Sin memoria \\
+    \midrule
+    50 & 1\,177 & 446 & 1\,134 \\
+    200 & 1\,480 & 475 & 4\,159 \\
+    500 & 1\,846 & 485 & 10\,422 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Tokens promedio que recibe el modelo por mensaje. Fuente: \texttt{docs/avance/tokens\_ram.md}.}
+\end{table}
+
+MMC envía 3.8 veces más tokens que el RAG porque incluye el perfil de datos vigentes (hasta 30 hechos, unos 490 tokens) y hace una llamada aparte para clasificar el mensaje (874 tokens en promedio con 500 turnos). A diferencia de enviar toda la conversación, ese costo tiene tope: la respuesta de MMC no pasa de unos 1\,300 tokens. Sin memoria, el costo supera al de MMC a partir de unos 30 turnos y crece unos 42 tokens por turno.
+
+\subsection{Modelo local}
+
+\begin{table}[H]
+  \centering\small
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    Medición (30 mensajes, mismos textos de entrada) & Qwen 2.5 1.5B (local) & Gemini \\
+    \midrule
+    JSON válido & 100\,\% & 100\,\% \\
+    Clasifica bien hecho, episodio o nada & 13.3\,\% & 80.0\,\% \\
+    Clave correcta & 50.0\,\% & 66.7\,\% \\
+    Responde con el dato correcto & 75.0\,\% & 87.5\,\% \\
+    Dice que no sabe cuando falta el dato & 33.3\,\% & 100\,\% \\
+    Tiempo por respuesta (mediana) & 1.56 s & 2.51 s \\
+    RAM máxima del proceso & 1.48 GB & en la nube \\
+    \bottomrule
+  \end{tabular}
+  \caption{Modelo local sin entrenar contra Gemini; las muestras son pequeñas y los tiempos de Gemini incluyen las esperas del plan gratuito. Fuente: \texttt{docs/avance/modelo\_propio.md}.}
+\end{table}
+
+El modelo local siempre devuelve JSON bien formado, pero sin entrenar casi no distingue qué guardar: registra saludos y preguntas como episodios y duplica hechos. La memoria no cambia al usarlo; solo cambia la calidad de lo que el clasificador le entrega.
+
+%% ------------------------------------------------------------------ LIMITACIONES
+\section{Limitaciones}
+
+\begin{itemize}
+  \item \textbf{Claves de oráculo.} En los dos bancos los hechos se cargan con la clave que escribió el autor de las preguntas, sin pasar por el clasificador. El 0\,\% de datos viejos supone claves consistentes; en uso real las asigna el modelo de lenguaje, y ese caso no se ha medido de punta a punta.
+  \item \textbf{Ajuste al banco inicial.} La lista de verbos de la reescritura, el peso de la frescura y los nombres de las claves se ajustaron con el banco inicial. Por eso su 100\,\% no es evidencia de generalización.
+  \item \textbf{Muestras pequeñas.} Con 94 formas, los intervalos de confianza son de unos $\pm 9$ puntos; diferencias menores no se pueden afirmar.
+  \item \textbf{Autoría del banco de validación.} Quien lo escribió conocía el motor, lo que puede sesgarlo en cualquier dirección.
+  \item \textbf{Una sola máquina y datos sintéticos.} El costo se midió en una MacBook Air M4 con recuerdos generados; otras máquinas y textos reales pueden dar otros números absolutos.
+  \item \textbf{Modelo local sin entrenar.} La comparación con Gemini usa 30 casos y el modelo base; el ajuste con LoRA no se ha ejecutado.
+\end{itemize}
+
+%% ------------------------------------------------------------------ CAPTURAS
+\section{Sistema en funcionamiento}
+
+La demo tiene dos páginas: «Chat con un agente», que conversa con Gemini o con el modelo local sobre una memoria persistente, y «Cerebro sin LLM», que forma la memoria con preguntas guiadas y muestra cada paso. Las capturas usan la memoria de ejemplo de Ana.
+
+\captura{02_chat_respuesta.jpg}{Pregunta compuesta en el chat. El agente responde con el nombre y la ciudad vigentes; a la derecha, el grafo de la memoria con los recuerdos consultados en ámbar y, abajo, el panel «Cómo llegó a la respuesta».}{fig:respuesta}
+
+\captura{03_chat_version_nueva.jpg}{Versionado en la conversación (el ejemplo de la \seccionref{sec:ejemplo}). El usuario dice que se mudó a Puebla y, al preguntar de nuevo, el agente responde con la ciudad nueva; el panel indica que se ignoraron 7 hechos superados.}{fig:version}
+
+\captura{10_almacenes.jpg}{Estado de los almacenes después de la mudanza: la clave \texttt{ciudad\_usuario} tiene tres versiones y solo la vigente («se mudó a Puebla») aparece en la memoria semántica.}{fig:almacenes}
+
+\captura{04_memoria_en_vivo.jpg}{Operaciones de la biblioteca desde la demo: escribir, recordar, verificar la procedencia de un recuerdo, olvidar y consolidar.}{fig:operaciones}
+
+\captura{08_cerebro_buscar.jpg}{Página «Cerebro sin LLM». Las respuestas a las preguntas guiadas se guardan como hechos; al preguntar «¿Dónde vivo?» se recorren los pasos del diagrama de flujo de datos y se devuelven los recuerdos más parecidos con su similitud.}{fig:cerebro}
+
+\captura{09_cerebro_detalle.jpg}{Diagrama de flujo de datos del motor, con los procesos, los almacenes D1 (hechos), D2 (episodios) y D3 (frío), y la tabla de similitud y puntaje de cada recuerdo devuelto.}{fig:dfd}
+
+\captura{11_vectorizacion.jpg}{Vectorización paso a paso: el texto se parte en piezas del vocabulario del modelo, cada una con su identificador.}{fig:vector1}
+
+\captura{12_vectorizacion_2.jpg}{Continuación de la vectorización: salida del Transformer por pieza, promedio normalizado que se guarda (384 números) y posición aproximada del recuerdo en el espacio de significado.}{fig:vector2}
+
+%% ------------------------------------------------------------------ CONCLUSIONES
+\section{Conclusiones}
+
+Una memoria que guarda versiones y solo busca entre los datos vigentes resolvió el problema planteado: con preguntas nuevas, MMC no le pasó al modelo ningún dato superado, contra el 34\,\% del RAG plano. Las ablaciones confirman que esa ventaja viene del versionado y no de otros ajustes. En aciertos generales los dos sistemas quedaron prácticamente iguales, y la validación a ciegas mostró que el 100\,\% del banco inicial estaba inflado por los ajustes hechos con esas mismas preguntas. Esa comprobación fue una de las lecciones del semestre: un resultado medido con los datos usados para ajustar no sirve como evidencia.
+
+El costo de la confiabilidad es mayor consumo de tokens por mensaje y algo más de RAM. Medir también sirvió para mejorar: la primera medición de tiempo reveló un problema de implementación que, una vez corregido, dejó la búsqueda en 18.7 ms con 50\,000 recuerdos.
+
+Los siguientes pasos salen de las mediciones:
+\begin{enumerate}
+  \item Enviar al modelo solo los datos vigentes relacionados con la pregunta y darle al clasificador solo la lista de claves, para bajar los tokens a menos de la mitad.
+  \item Aplicar la frescura solo entre episodios o reservar lugares para ellos en los resultados, para que los hechos vigentes no tapen las preguntas sobre episodios.
+  \item Entrenar el modelo local con LoRA para la clasificación, usando ejemplos etiquetados por un modelo más grande.
+  \item Medir de punta a punta con las claves que asigna el clasificador.
+  \item Validar todo con un tercer banco escrito a ciegas.
+\end{enumerate}
+
+%% ------------------------------------------------------------------ REPRODUCIBILIDAD
+\appendix
+\section{Cómo reproducir los resultados}
+
+Desde la raíz del repositorio, con Python 3.11:
+
+\begin{salida}
+\begin{Verbatim}[fontsize=\footnotesize]
+pip install -e ".[dev]"                                   # instalación
+pytest                                                    # 231 pruebas automáticas
+python -m banco_pruebas.ejecutar_comparacion              # banco inicial
+python -m banco_pruebas.ejecutar_comparacion --banco validacion
+python -m banco_pruebas.validacion                        # intervalos, McNemar y ablaciones
+python -m banco_pruebas.rendimiento                       # disco y tiempo (~7 min)
+python -m banco_pruebas.consumo --tokens --ram            # tokens y RAM
+streamlit run demo/app.py                                 # demo (GEMINI_API_KEY para el chat)
+\end{Verbatim}
+\end{salida}
+
+Los reportes detallados de cada medición están en \texttt{docs/avance/} y las decisiones técnicas en \texttt{docs/decisiones.md}.
+
+%% ------------------------------------------------------------------ REFERENCIAS
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{Referencias y ligas consultadas}
+\small
+
+\bibitem{repo} Repositorio del proyecto. \url{https://github.com/JavierVargasIPN2018/tesia}
+
+\bibitem{lewis2020} P. Lewis et al., «Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks», \emph{NeurIPS}, 2020. \url{https://arxiv.org/abs/2005.11401}
+
+\bibitem{tulving1972} E. Tulving, «Episodic and semantic memory», en E. Tulving y W. Donaldson (eds.), \emph{Organization of Memory}, Academic Press, 1972, pp. 381--403.
+
+\bibitem{ebbinghaus1885} H. Ebbinghaus, \emph{Memory: A Contribution to Experimental Psychology}, 1885 (trad. 1913). \url{http://psychclassics.yorku.ca/Ebbinghaus/index.htm}
+
+\bibitem{park2023} J. S. Park et al., «Generative Agents: Interactive Simulacra of Human Behavior», \emph{UIST}, 2023. \url{https://arxiv.org/abs/2304.03442}
+
+\bibitem{zhong2023} W. Zhong et al., «MemoryBank: Enhancing Large Language Models with Long-Term Memory», 2023. \url{https://arxiv.org/abs/2305.10250}
+
+\bibitem{packer2023} C. Packer et al., «MemGPT: Towards LLMs as Operating Systems», 2023. \url{https://arxiv.org/abs/2310.08560}
+
+\bibitem{wu2024} D. Wu et al., «LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory», 2024. \url{https://arxiv.org/abs/2410.10813}
+
+\bibitem{vaswani2017} A. Vaswani et al., «Attention Is All You Need», \emph{NeurIPS}, 2017. \url{https://arxiv.org/abs/1706.03762}
+
+\bibitem{e5} L. Wang et al., «Multilingual E5 Text Embeddings: A Technical Report», 2024. \url{https://arxiv.org/abs/2402.05672}
+
+\bibitem{e5hf} Modelo \texttt{intfloat/multilingual-e5-small}. \url{https://huggingface.co/intfloat/multilingual-e5-small}
+
+\bibitem{sbert} N. Reimers e I. Gurevych, «Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks», \emph{EMNLP}, 2019. \url{https://arxiv.org/abs/1908.10084}; biblioteca: \url{https://www.sbert.net}
+
+\bibitem{qwen25} Qwen Team, «Qwen2.5 Technical Report», 2024. \url{https://arxiv.org/abs/2412.15115}
+
+\bibitem{qwenhf} Modelo \texttt{mlx-community/Qwen2.5-1.5B-Instruct-4bit}. \url{https://huggingface.co/mlx-community/Qwen2.5-1.5B-Instruct-4bit}
+
+\bibitem{mlx} MLX, biblioteca de aprendizaje automático para Apple Silicon. \url{https://github.com/ml-explore/mlx}
+
+\bibitem{mlxlm} MLX LM. \url{https://github.com/ml-explore/mlx-lm}
+
+\bibitem{lora} E. J. Hu et al., «LoRA: Low-Rank Adaptation of Large Language Models», 2021. \url{https://arxiv.org/abs/2106.09685}
+
+\bibitem{gemini} Google, documentación de la API de Gemini. \url{https://ai.google.dev}
+
+\bibitem{efron1979} B. Efron, «Bootstrap Methods: Another Look at the Jackknife», \emph{The Annals of Statistics}, 7(1), 1979, pp. 1--26.
+
+\bibitem{mcnemar1947} Q. McNemar, «Note on the sampling error of the difference between correlated proportions or percentages», \emph{Psychometrika}, 12(2), 1947, pp. 153--157.
+
+\bibitem{sqlite} SQLite. \url{https://www.sqlite.org}
+
+\bibitem{streamlit} Streamlit, documentación. \url{https://docs.streamlit.io}
+
+\bibitem{visnetwork} vis-network. \url{https://visjs.github.io/vis-network/}
+
+\bibitem{mermaid} Mermaid. \url{https://mermaid.js.org}
+
+\end{thebibliography}
+
+\end{document}

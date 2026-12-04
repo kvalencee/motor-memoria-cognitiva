@@ -4,6 +4,8 @@ Una biblioteca de Python que le da a un agente de IA una memoria parecida a la h
 
 Proyecto de Temas Selectos de IA · ESCOM IPN.
 
+Reporte del semestre: [reporte/reporte.pdf](reporte/reporte.pdf) (fuente LaTeX en `reporte/reporte.tex`).
+
 ## Estado del proyecto
 
 **Fase 0 (Arranque) + Fase 1 (MVP sin LLM), completas. Fase 2 en curso:** agente conversacional (Gemini) con clasificador de hechos y episodios, saliencia completa (novedad + utilidad + prioridad) y consolidación básica. Faltan el tool calling de las 5 herramientas y la resolución de contradicciones por NLI. Ver `docs/decisiones.md`.
