@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Motor de Memoria Cognitiva — memoria tipo humano para agentes LLM"
 readme = "README.md"
 requires-python = ">=3.11"
-authors = [{ name = "Javier Vargas", email = "jvargas@curadeuda.com" }]
+authors = [{ name = "Javier Vargas" }]
 dependencies = [
     "sentence-transformers>=3.0",
     "numpy>=1.26",
