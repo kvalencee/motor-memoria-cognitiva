@@ -137,3 +137,7 @@ En "Cerebro sin LLM", el grafo de la memoria está siempre a un lado del chat, y
 - **Fase 3** — consolidación nocturna (versión básica hecha: patrones de episodios a hechos), destilación de procedimientos, olvido con curva de retención.
 - **Fase 4** — contradicciones con NLI, experimento completo con ablaciones.
 - **Fase 5** — informe experimental, documentación final, demo pulida.
+
+## Licencia
+
+[MIT](LICENSE). Proyecto de Saul Escamilla Lazcano, Kevin Valencia Hernández y Javier Vargas Medina.
